@@ -1,0 +1,417 @@
+// ==========================================
+// Prisma Schema for AgentOS Enterprise
+// ==========================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ------------------------------------------
+// Enums
+// ------------------------------------------
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  AI_ENGINEER
+  VIEWER
+}
+
+enum BotStatus {
+  PUBLISHED
+  DRAFT
+  PAUSED
+}
+
+enum BotCategory {
+  CUSTOMER_SUPPORT
+  SALES_AND_LEADS
+  INTERNAL_OPS
+  ECOMMERCE
+  AI_ASSISTANT
+}
+
+enum SessionStatus {
+  CONTAINED
+  ESCALATED_ZENDESK
+  ABANDONED
+  RESOLVED
+}
+
+enum MessageSender {
+  USER
+  BOT
+  AGENT
+  SYSTEM
+}
+
+enum Sentiment {
+  POSITIVE
+  NEUTRAL
+  FRUSTRATED
+}
+
+// ------------------------------------------
+// 1. Users & Multi-Tenant Workspaces
+// ------------------------------------------
+
+model User {
+  id           String            @id @default(uuid())
+  email        String            @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  role         String            @default("Workspace Owner")
+  organization String?           @default("Easezen Solutions")
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  memberships  WorkspaceMember[]
+}
+
+model Workspace {
+  id           String            @id @default(uuid())
+  name         String
+  slug         String            @unique
+  plan         String            @default("Pro Growth") // Starter, Pro Growth, Enterprise Scale
+  billingCycle String            @default("monthly")    // monthly, yearly
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  members      WorkspaceMember[]
+  bots         Bot[]
+  byokKeys     LLMProviderKey[]
+  integrations IntegrationConfig[]
+  usage        WorkspaceUsage?
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(AI_ENGINEER)
+  status      String        @default("Active") // Active, Pending Invite
+  joinedDate  DateTime      @default(now())
+
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+}
+
+model WorkspaceUsage {
+  id                  String    @id @default(uuid())
+  workspaceId         String    @unique
+  monthlyActiveUsers  Int       @default(0)
+  maxMonthlyActiveUsers Int     @default(5000)
+  aiTokensUsed        Int       @default(0)
+  maxAiTokens         Int       @default(1000000)
+  activeBotsCount     Int       @default(0)
+  maxBots             Int       @default(10)
+  knowledgeStorageBytes BigInt  @default(0)
+  maxKnowledgeStorageBytes BigInt @default(524288000) // 500MB
+  webhookCallsCount   Int       @default(0)
+  maxWebhookCalls     Int       @default(50000)
+  updatedAt           DateTime  @updatedAt
+
+  workspace           Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+// ------------------------------------------
+// 2. Bots & Analytics
+// ------------------------------------------
+
+model Bot {
+  id           String         @id @default(uuid())
+  workspaceId  String
+  name         String
+  slug         String         @unique
+  description  String         @db.Text
+  status       BotStatus      @default(DRAFT)
+  category     BotCategory    @default(CUSTOMER_SUPPORT)
+  avatarColor  String         @default("from-[#a53231] to-[#8a2828]")
+  avatarIcon   String?        @default("Bot")
+  version      String         @default("v1.0.0")
+  channels     Json           @default("[\"webchat\"]") // ['webchat', 'zendesk', 'slack', 'whatsapp']
+  isAutonomous Boolean        @default(false)
+  instructions String?        @db.Text
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  workspace    Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  flows        Flow[]
+  tables       CustomTable[]
+  knowledgeDocs KnowledgeDocument[]
+  learningItems LearningExperience[]
+  sessions     ConversationSession[]
+  webchatConfig WebchatConfig?
+  webhookEndpoint WebhookEndpoint?
+  analytics    BotAnalyticsRollup[]
+}
+
+model BotAnalyticsRollup {
+  id               String   @id @default(uuid())
+  botId            String
+  totalSessions30d Int      @default(0)
+  containmentRate  Float    @default(0)
+  handoffCount     Int      @default(0)
+  avgCsat          Float    @default(0)
+  totalMessages    Int      @default(0)
+  fallbackRate     Float    @default(0)
+  costUsd          Float    @default(0)
+  updatedAt        DateTime @updatedAt
+
+  bot              Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+
+  @@unique([botId])
+}
+
+// ------------------------------------------
+// 3. Flows & Version Snapshots
+// ------------------------------------------
+
+model Flow {
+  id             String        @id @default(uuid())
+  botId          String
+  name           String
+  description    String?
+  isDefault      Boolean       @default(false)
+  currentVersion Int           @default(1)
+  nodes          Json          // Array of CustomNode (@xyflow/react)
+  edges          Json          // Array of CustomEdge (@xyflow/react)
+  variables      Json          // Array of FlowVariable
+  viewport       Json?         // { x, y, zoom }
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  bot            Bot           @relation(fields: [botId], references: [id], onDelete: Cascade)
+  versions       FlowVersion[]
+}
+
+model FlowVersion {
+  id          String   @id @default(uuid())
+  flowId      String
+  version     Int
+  nodes       Json
+  edges       Json
+  variables   Json
+  changelog   String?
+  publishedAt DateTime @default(now())
+
+  flow        Flow     @relation(fields: [flowId], references: [id], onDelete: Cascade)
+
+  @@unique([flowId, version])
+}
+
+// ------------------------------------------
+// 4. Bring Your Own Key (BYOK) Manager
+// ------------------------------------------
+
+model LLMProviderKey {
+  id           String    @id @default(uuid())
+  workspaceId  String
+  provider     String    // openai, anthropic, gemini, groq, custom
+  encryptedKey String
+  iv           String
+  authTag      String
+  organizationId String?
+  baseUrl      String?
+  selectedModel String   @default("gpt-4o-mini")
+  isValidated  Boolean   @default(false)
+  lastTestedAt DateTime?
+  errorMessage String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, provider])
+}
+
+// ------------------------------------------
+// 5. Knowledge Base & Learning
+// ------------------------------------------
+
+model KnowledgeDocument {
+  id          String   @id @default(uuid())
+  botId       String
+  title       String
+  content     String   @db.Text
+  tokenCount  Int      @default(0)
+  fileUrl     String?
+  status      String   @default("ready") // indexing, ready, failed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  bot         Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+}
+
+model LearningExperience {
+  id          String   @id @default(uuid())
+  botId       String
+  userQuery   String
+  feedback    String   // positive, negative
+  correction  String?
+  createdAt   DateTime @default(now())
+
+  bot         Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+}
+
+// ------------------------------------------
+// 6. Custom Tables
+// ------------------------------------------
+
+model CustomTable {
+  id          String     @id @default(uuid())
+  botId       String
+  name        String
+  slug        String
+  description String?
+  columns     Json       // Array of TableColumn { id, name, key, type, options, required }
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  bot         Bot        @relation(fields: [botId], references: [id], onDelete: Cascade)
+  rows        TableRow[]
+
+  @@unique([botId, slug])
+}
+
+model TableRow {
+  id        String      @id @default(uuid())
+  tableId   String
+  data      Json        // Record<string, any>
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  table     CustomTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+}
+
+// ------------------------------------------
+// 7. Integrations & Inbound Webhooks
+// ------------------------------------------
+
+model IntegrationConfig {
+  id          String    @id @default(uuid())
+  workspaceId String
+  slug        String    // zendesk, slack, whatsapp, hubspot, zapier
+  name        String
+  isConnected Boolean   @default(false)
+  configValues Json     // Encrypted API keys, subdomains, phone numbers
+  webhookUrl  String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, slug])
+}
+
+model WebhookEndpoint {
+  id          String            @id @default(uuid())
+  botId       String            @unique
+  secretToken String            // Signing secret
+  isEnabled   Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  bot         Bot               @relation(fields: [botId], references: [id], onDelete: Cascade)
+  logs        WebhookEventLog[]
+}
+
+model WebhookEventLog {
+  id          String          @id @default(uuid())
+  endpointId  String
+  eventType   String
+  sourceIp    String
+  status      String          // 200 OK, 400 Bad Request, 202 Accepted
+  payload     Json
+  createdAt   DateTime        @default(now())
+
+  endpoint    WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+}
+
+// ------------------------------------------
+// 8. Webchat Customizer
+// ------------------------------------------
+
+model WebchatConfig {
+  id                  String   @id @default(uuid())
+  botId               String   @unique
+  botName             String   @default("AgentOS Assistant")
+  botAvatar           String   @default("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=160&q=80")
+  botTagline          String   @default("Next-Gen Autonomous Agent")
+  greetingMessage     String   @default("Hello! How can I assist you today?")
+  composerPlaceholder String   @default("Type a message...")
+  
+  // Theme & Colors
+  themeMode           String   @default("dark")
+  primaryColor        String   @default("#a53231")
+  userBubbleColor     String   @default("#a53231")
+  botBubbleColor      String   @default("#18181b")
+  borderRadius        String   @default("rounded-2xl")
+  fontFamily          String   @default("Inter")
+  fontSize            String   @default("14px")
+  headerBackground    String?
+  
+  // Layout
+  windowWidth         Int      @default(400)
+  windowHeight        Int      @default(640)
+  
+  // Launcher
+  launcherPosition    String   @default("bottom-right")
+  launcherStyle       String   @default("pill")
+  launcherLabel       String   @default("Chat with AI")
+  showUnreadBadge     Boolean  @default(true)
+  soundEffects        Boolean  @default(true)
+  enableVoiceInput    Boolean  @default(true)
+  
+  // Custom CSS
+  customCss           String   @default("") @db.Text
+  updatedAt           DateTime @updatedAt
+
+  bot                 Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+}
+
+// ------------------------------------------
+// 9. Conversation Sessions & Message Logs
+// ------------------------------------------
+
+model ConversationSession {
+  id              String        @id @default(uuid())
+  botId           String
+  sessionId       String        @unique
+  userIdentifier  String        @default("anonymous_user")
+  userAvatar      String?
+  channel         String        @default("webchat") // webchat, zendesk, slack, whatsapp, emulator
+  status          SessionStatus @default(CONTAINED)
+  sentiment       Sentiment     @default(NEUTRAL)
+  intent          String        @default("General Query")
+  csatScore       Int?
+  durationSeconds Int           @default(0)
+  variables       Json          @default("{}")
+  startTime       DateTime      @default(now())
+  endTime         DateTime?
+
+  bot             Bot           @relation(fields: [botId], references: [id], onDelete: Cascade)
+  messages        MessageLog[]
+}
+
+model MessageLog {
+  id          String              @id @default(uuid())
+  sessionId   String
+  sender      MessageSender
+  text        String              @db.Text
+  actionBadge String?
+  nodeName    String?
+  payload     Json?               // choices, carousels
+  tokensUsed  Int?
+  createdAt   DateTime            @default(now())
+
+  session     ConversationSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
