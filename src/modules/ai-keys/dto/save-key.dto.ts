@@ -7,15 +7,15 @@ export class SaveKeyDto {
   @IsOptional()
   workspaceId?: string;
 
-  @ApiProperty({ example: 'openai', description: 'Provider name: openai, anthropic, gemini, groq, custom' })
+  @ApiPropertyOptional({ example: 'openai', description: 'Provider name: openai, anthropic, gemini, groq, custom' })
   @IsString()
-  @IsNotEmpty()
-  provider: string;
+  @IsOptional()
+  provider?: string;
 
-  @ApiProperty({ example: 'sk-proj-xxxxxx', description: 'Raw API key to be encrypted' })
+  @ApiPropertyOptional({ example: 'sk-proj-xxxxxx', description: 'Raw API key to be encrypted (omit when updating model/org only)' })
   @IsString()
-  @IsNotEmpty()
-  apiKey: string;
+  @IsOptional()
+  apiKey?: string;
 
   @ApiPropertyOptional({ example: 'org-12345' })
   @IsString()

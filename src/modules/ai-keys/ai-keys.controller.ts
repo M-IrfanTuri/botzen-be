@@ -47,8 +47,12 @@ export class AiKeysController {
 
   @Post(':provider/test')
   @ApiOperation({ summary: 'Test provider credentials with a test query' })
-  testConnection(@Param('provider') provider: string, @Body() dto: TestKeyDto) {
-    return this.aiKeysService.testConnection(provider, dto.apiKey, dto.model);
+  testConnection(
+    @Param('provider') provider: string,
+    @Body() dto: TestKeyDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.aiKeysService.testConnectionForUser(user, provider, dto);
   }
 
   @Delete(':provider')

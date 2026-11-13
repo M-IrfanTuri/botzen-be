@@ -1,4 +1,4 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
@@ -175,69 +175,161 @@ export class AiKeysService implements OnModuleInit {
     });
   }
 
+  private maskSecret(rawKey: string): string {
+    if (!rawKey || rawKey === '********') return '********';
+    return rawKey.length > 8
+      ? `${rawKey.slice(0, 4)}...${rawKey.slice(-4)}`
+      : '********';
+  }
+
+  private isMaskedPlaceholder(val?: string): boolean {
+    if (!val) return false;
+    const trimmed = val.trim();
+    return trimmed === '********' || (trimmed.includes('...') && trimmed.length <= 16);
+  }
+
   async saveKey(dto: SaveKeyDto) {
-    const { encryptedText, iv, authTag } = this.cryptoService.encrypt(
-      dto.apiKey,
-    );
-    const provider = dto.provider.toLowerCase();
+    const provider = (dto.provider || '').toLowerCase();
+    if (!provider) {
+      throw new BadRequestException('Provider is required');
+    }
+
+    const rawKey = dto.apiKey?.trim();
+    if (rawKey && this.isMaskedPlaceholder(rawKey)) {
+      throw new BadRequestException('Invalid API key placeholder');
+    }
+
+    const workspaceId = dto.workspaceId || '';
     const nowIso = new Date().toISOString();
 
     if (this.usePrisma) {
       try {
-        return await this.prisma.lLMProviderKey.upsert({
+        const existing = await this.prisma.lLMProviderKey.findUnique({
           where: {
             workspaceId_provider: {
-              workspaceId: dto.workspaceId,
+              workspaceId,
+              provider,
+            },
+          },
+        });
+
+        if (!rawKey && !existing) {
+          throw new BadRequestException('API key is required');
+        }
+
+        const encrypted = rawKey
+          ? this.cryptoService.encrypt(rawKey)
+          : {
+              encryptedText: existing!.encryptedKey,
+              iv: existing!.iv,
+              authTag: existing!.authTag,
+            };
+
+        const saved = await this.prisma.lLMProviderKey.upsert({
+          where: {
+            workspaceId_provider: {
+              workspaceId,
               provider,
             },
           },
           update: {
-            encryptedKey: encryptedText,
-            iv,
-            authTag,
-            organizationId: dto.organizationId,
-            baseUrl: dto.baseUrl,
-            selectedModel: dto.selectedModel || 'gpt-4o-mini',
-            isValidated: true,
-            lastTestedAt: new Date(),
-            errorMessage: null,
+            encryptedKey: encrypted.encryptedText,
+            iv: encrypted.iv,
+            authTag: encrypted.authTag,
+            ...(dto.organizationId !== undefined
+              ? { organizationId: dto.organizationId || null }
+              : {}),
+            ...(dto.baseUrl !== undefined ? { baseUrl: dto.baseUrl || null } : {}),
+            ...(dto.selectedModel ? { selectedModel: dto.selectedModel } : {}),
+            ...(rawKey ? { isValidated: false, errorMessage: null } : {}),
           },
           create: {
-            workspaceId: dto.workspaceId,
+            workspaceId,
             provider,
-            encryptedKey: encryptedText,
-            iv,
-            authTag,
-            organizationId: dto.organizationId,
-            baseUrl: dto.baseUrl,
+            encryptedKey: encrypted.encryptedText,
+            iv: encrypted.iv,
+            authTag: encrypted.authTag,
+            organizationId: dto.organizationId || null,
+            baseUrl: dto.baseUrl || null,
             selectedModel: dto.selectedModel || 'gpt-4o-mini',
-            isValidated: true,
-            lastTestedAt: new Date(),
+            isValidated: false,
           },
         });
-      } catch {
+
+        let masked = '********';
+        if (rawKey) {
+          masked = this.maskSecret(rawKey);
+        } else {
+          try {
+            masked = this.maskSecret(
+              this.cryptoService.decrypt(
+                saved.encryptedKey,
+                saved.iv,
+                saved.authTag,
+              ),
+            );
+          } catch {
+            masked = '********';
+          }
+        }
+
+        return {
+          id: saved.id,
+          workspaceId: saved.workspaceId,
+          provider: saved.provider,
+          apiKey: masked,
+          hasKey: true,
+          organizationId: saved.organizationId,
+          baseUrl: saved.baseUrl,
+          selectedModel: saved.selectedModel,
+          isValidated: saved.isValidated,
+          lastTestedAt: saved.lastTestedAt ? saved.lastTestedAt.toISOString() : null,
+          errorMessage: saved.errorMessage,
+        };
+      } catch (err) {
+        if (err instanceof BadRequestException) throw err;
         this.prisma.isDatabaseConnected = false;
       }
     }
 
     const idx = this.keysVault.findIndex(
-      (k) => k.workspaceId === dto.workspaceId && k.provider === provider,
+      (k) => k.workspaceId === workspaceId && k.provider === provider,
     );
+    const existingVault = idx !== -1 ? this.keysVault[idx] : null;
+
+    if (!rawKey && !existingVault) {
+      throw new BadRequestException('API key is required');
+    }
+
+    const encrypted = rawKey
+      ? this.cryptoService.encrypt(rawKey)
+      : {
+          encryptedText: existingVault!.encryptedKey,
+          iv: existingVault!.iv,
+          authTag: existingVault!.authTag,
+        };
 
     const record: StoredProviderKey = {
-      id: idx !== -1 ? this.keysVault[idx].id : crypto.randomUUID(),
-      workspaceId: dto.workspaceId,
+      id: existingVault ? existingVault.id : crypto.randomUUID(),
+      workspaceId,
       provider,
-      encryptedKey: encryptedText,
-      iv,
-      authTag,
-      organizationId: dto.organizationId || null,
-      baseUrl: dto.baseUrl || null,
-      selectedModel: dto.selectedModel || 'gpt-4o-mini',
-      isValidated: true,
-      lastTestedAt: nowIso,
-      errorMessage: null,
-      createdAt: idx !== -1 ? this.keysVault[idx].createdAt : nowIso,
+      encryptedKey: encrypted.encryptedText,
+      iv: encrypted.iv,
+      authTag: encrypted.authTag,
+      organizationId:
+        dto.organizationId !== undefined
+          ? dto.organizationId || null
+          : existingVault?.organizationId || null,
+      baseUrl:
+        dto.baseUrl !== undefined
+          ? dto.baseUrl || null
+          : existingVault?.baseUrl || null,
+      selectedModel:
+        dto.selectedModel || existingVault?.selectedModel || 'gpt-4o-mini',
+      isValidated: rawKey ? false : Boolean(existingVault?.isValidated),
+      lastTestedAt: rawKey ? null : existingVault?.lastTestedAt || null,
+      errorMessage: rawKey ? null : existingVault?.errorMessage || null,
+      createdAt: existingVault ? existingVault.createdAt : nowIso,
       updatedAt: nowIso,
     };
 
@@ -252,10 +344,150 @@ export class AiKeysService implements OnModuleInit {
       id: record.id,
       workspaceId: record.workspaceId,
       provider: record.provider,
+      apiKey: rawKey ? this.maskSecret(rawKey) : '********',
+      hasKey: true,
+      organizationId: record.organizationId,
+      baseUrl: record.baseUrl,
       selectedModel: record.selectedModel,
       isValidated: record.isValidated,
       lastTestedAt: record.lastTestedAt,
+      errorMessage: record.errorMessage,
     };
+  }
+
+  async testConnectionForUser(
+    user: AuthenticatedUser,
+    provider: string,
+    dto: { apiKey?: string; model?: string; workspaceId?: string },
+  ) {
+    const { workspace } =
+      await this.workspacesService.resolveAuthorizedWorkspace(
+        user,
+        dto.workspaceId,
+      );
+    const normalized = provider.toLowerCase();
+    let apiKeyToTest = dto.apiKey?.trim();
+    let modelToTest = dto.model;
+
+    if (!apiKeyToTest || this.isMaskedPlaceholder(apiKeyToTest)) {
+      const stored = await this.getStoredRecord(workspace.id, normalized);
+      if (!stored) {
+        return {
+          valid: false,
+          success: false,
+          model: modelToTest || 'gpt-4o-mini',
+          message: 'No API key found for this provider. Enter a key first.',
+        };
+      }
+      try {
+        apiKeyToTest = this.cryptoService.decrypt(
+          stored.encryptedKey,
+          stored.iv,
+          stored.authTag,
+        );
+      } catch {
+        return {
+          valid: false,
+          success: false,
+          model: modelToTest || stored.selectedModel,
+          message: 'Unable to decrypt stored API key. Please re-enter your key.',
+        };
+      }
+      if (!modelToTest) {
+        modelToTest = stored.selectedModel;
+      }
+    }
+
+    const result = await this.testConnection(
+      normalized,
+      apiKeyToTest,
+      modelToTest,
+    );
+
+    await this.updateValidationStatus(
+      workspace.id,
+      normalized,
+      result.success,
+      result.success ? null : result.message,
+    );
+
+    return result;
+  }
+
+  private async getStoredRecord(
+    workspaceId: string,
+    provider: string,
+  ): Promise<StoredProviderKey | null> {
+    if (this.usePrisma) {
+      try {
+        const found = await this.prisma.lLMProviderKey.findUnique({
+          where: {
+            workspaceId_provider: { workspaceId, provider },
+          },
+        });
+        if (!found) return null;
+        return {
+          id: found.id,
+          workspaceId: found.workspaceId,
+          provider: found.provider,
+          encryptedKey: found.encryptedKey,
+          iv: found.iv,
+          authTag: found.authTag,
+          organizationId: found.organizationId,
+          baseUrl: found.baseUrl,
+          selectedModel: found.selectedModel,
+          isValidated: found.isValidated,
+          lastTestedAt: found.lastTestedAt ? found.lastTestedAt.toISOString() : null,
+          errorMessage: found.errorMessage,
+          createdAt: found.createdAt.toISOString(),
+          updatedAt: found.updatedAt.toISOString(),
+        };
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+    return (
+      this.keysVault.find(
+        (k) => k.workspaceId === workspaceId && k.provider === provider,
+      ) || null
+    );
+  }
+
+  private async updateValidationStatus(
+    workspaceId: string,
+    provider: string,
+    isValidated: boolean,
+    errorMessage: string | null,
+  ) {
+    if (this.usePrisma) {
+      try {
+        await this.prisma.lLMProviderKey.updateMany({
+          where: { workspaceId, provider },
+          data: {
+            isValidated,
+            lastTestedAt: new Date(),
+            errorMessage,
+          },
+        });
+        return;
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    const idx = this.keysVault.findIndex(
+      (k) => k.workspaceId === workspaceId && k.provider === provider,
+    );
+    if (idx !== -1) {
+      this.keysVault[idx] = {
+        ...this.keysVault[idx],
+        isValidated,
+        lastTestedAt: new Date().toISOString(),
+        errorMessage,
+        updatedAt: new Date().toISOString(),
+      };
+      this.persistVault();
+    }
   }
 
   async testConnection(provider: string, apiKey: string, model?: string) {

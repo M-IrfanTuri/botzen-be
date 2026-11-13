@@ -1325,6 +1325,40 @@ export class AuthRepository implements OnModuleInit {
     this.persistVaultToDisk();
   }
 
+  async listAuditLogs(userId: string, limit = 15): Promise<StoredAuditLog[]> {
+    const take = Math.max(1, Math.min(limit, 50));
+
+    if (this.usePrisma) {
+      try {
+        const logs = await this.prisma.authAuditLog.findMany({
+          where: { userId },
+          orderBy: { createdAt: 'desc' },
+          take,
+        });
+        return logs.map((l) => ({
+          id: l.id,
+          userId: l.userId,
+          email: l.email,
+          event: l.event,
+          ipAddress: l.ipAddress,
+          userAgent: l.userAgent,
+          metadata: (l.metadata as Record<string, any> | null) || null,
+          createdAt: l.createdAt.toISOString(),
+        }));
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    return this.vault.auditLogs
+      .filter((l) => l.userId === userId)
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      )
+      .slice(0, take);
+  }
+
   private formatWorkspaceRole(role: string): string {
     switch (role) {
       case 'OWNER':

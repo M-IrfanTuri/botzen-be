@@ -120,6 +120,21 @@ export class AuthController {
   }
 
   @ApiBearerAuth()
+  @Get('audit-logs')
+  @ApiOperation({ summary: 'List recent security and authentication audit logs for the current user' })
+  getAuditLogs(
+    @CurrentUser() user: AuthenticatedUser | null,
+    @Query('limit') limit?: string,
+  ) {
+    const authUser = this.requireUser(user);
+    const parsedLimit = limit ? Number.parseInt(limit, 10) : 15;
+    return this.authService.getAuditLogs(
+      authUser.id,
+      Number.isFinite(parsedLimit) ? parsedLimit : 15,
+    );
+  }
+
+  @ApiBearerAuth()
   @Delete('sessions/:sessionId')
   @ApiOperation({ summary: 'Revoke a specific active device session' })
   revokeSession(

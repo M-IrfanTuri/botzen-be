@@ -308,6 +308,17 @@ export class AuthService implements OnModuleInit {
     }));
   }
 
+  async getAuditLogs(userId: string, limit = 15) {
+    const logs = await this.repo.listAuditLogs(userId, limit);
+    return logs.map((l) => ({
+      id: l.id,
+      event: l.event,
+      ipAddress: l.ipAddress || 'Unknown IP',
+      deviceName: this.parseUserAgent(l.userAgent).deviceName,
+      createdAt: l.createdAt,
+    }));
+  }
+
   async revokeSession(userId: string, targetSessionId: string) {
     const session = await this.repo.findSessionById(targetSessionId);
     if (!session || session.userId !== userId) {

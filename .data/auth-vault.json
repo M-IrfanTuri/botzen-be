@@ -30,11 +30,11 @@
       "twoFactorEnabled": false,
       "failedLoginAttempts": 0,
       "lockedUntil": null,
-      "lastLoginAt": "2026-11-13T11:39:20.061Z",
-      "lastLoginIp": null,
+      "lastLoginAt": "2026-11-13T13:27:34.101Z",
+      "lastLoginIp": "::1",
       "passwordChangedAt": "2026-11-13T11:39:20.061Z",
       "createdAt": "2026-11-13T11:39:20.061Z",
-      "updatedAt": "2026-11-13T11:39:20.061Z"
+      "updatedAt": "2026-11-13T13:27:34.103Z"
     }
   ],
   "workspaces": [
@@ -115,18 +115,34 @@
     {
       "id": "cfc255bd-a941-46b6-bf83-ab5b76f74f38",
       "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
-      "refreshTokenHash": "086ebcaa4f5192cd54e6be9dc72e83a86f97b537e7df9e07ec2b84eb50fa15db",
+      "refreshTokenHash": "df729e39d5ed03c02fe6ab212319ac853a1263fde2d6b3ab89199db7478dc44f",
       "tokenFamily": "1d68e5c8-b6bf-4e43-81ae-96780eddb139",
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
       "deviceName": "Windows PC • Chrome",
       "deviceType": "desktop",
       "ipAddress": "::1",
       "rememberMe": true,
-      "lastActiveAt": "2026-11-13T12:26:00.845Z",
-      "expiresAt": "2026-12-13T12:26:00.845Z",
+      "lastActiveAt": "2026-11-13T12:44:03.020Z",
+      "expiresAt": "2026-12-13T12:44:03.020Z",
       "revokedAt": null,
       "revokedReason": null,
       "createdAt": "2026-11-13T11:39:20.068Z"
+    },
+    {
+      "id": "1190922a-e425-47e0-9d7e-107ead5a8406",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "refreshTokenHash": "64bcfaac700cc0c2e0cc8cd3b9001b67e5acc1ec7b7433ad2864ca9904c6d77d",
+      "tokenFamily": "665fa4b3-5446-4a3c-bae0-517e6bbba75c",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T13:27:34.129Z",
+      "expiresAt": "2026-12-13T13:27:34.128Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-13T13:27:34.129Z"
     }
   ],
   "resetTokens": [],
@@ -247,6 +263,46 @@
         "templateId": "tpl-support"
       },
       "createdAt": "2026-11-13T11:54:24.704Z"
+    },
+    {
+      "id": "2a7d95df-c12a-4e2e-bf82-da262f414faf",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "2FA_ENABLED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": null,
+      "createdAt": "2026-11-13T12:44:28.495Z"
+    },
+    {
+      "id": "a56cc39e-37a8-45ed-8a65-01eed800f6a6",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "2FA_DISABLED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": null,
+      "createdAt": "2026-11-13T12:44:30.619Z"
+    },
+    {
+      "id": "25556e44-b401-4ee8-bce0-f87ea8824fa9",
+      "userId": null,
+      "email": "kshfkhl@gmai.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T13:27:25.984Z"
+    },
+    {
+      "id": "56cf41e3-0372-447b-8672-ae5fd79ff85b",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T13:27:34.117Z"
     }
   ]
 }
