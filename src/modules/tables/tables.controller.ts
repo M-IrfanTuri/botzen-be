@@ -21,6 +21,15 @@ export class TablesController {
     return this.tablesService.createTable(dto);
   }
 
+  @Patch(':tableId/columns')
+  @ApiOperation({ summary: 'Update columns schema for a custom table' })
+  updateColumns(
+    @Param('tableId') tableId: string,
+    @Body() body: { columns: any[] },
+  ) {
+    return this.tablesService.updateColumns(tableId, body.columns || []);
+  }
+
   @Post(':tableId/rows')
   @ApiOperation({ summary: 'Insert a new row into custom table' })
   addRow(@Param('tableId') tableId: string, @Body() body: Record<string, any>) {

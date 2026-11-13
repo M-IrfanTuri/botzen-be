@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Body, Param, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { FlowsService } from './flows.service';
 import { SaveFlowDto } from './dto/save-flow.dto';
@@ -26,13 +26,19 @@ export class FlowsController {
   @Post()
   @ApiOperation({ summary: 'Create or update flow canvas' })
   save(@Body() dto: SaveFlowDto, @Query('id') id?: string) {
-    return this.flowsService.save(id || null, dto);
+    return this.flowsService.save(id || dto.id || null, dto);
   }
 
   @Post(':id/publish')
   @ApiOperation({ summary: 'Publish current flow state as a version snapshot' })
   publish(@Param('id') id: string, @Body() dto: PublishFlowDto) {
     return this.flowsService.publish(id, dto?.changelog);
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Delete a flow by ID' })
+  remove(@Param('id') id: string) {
+    return this.flowsService.remove(id);
   }
 
   @Post('copilot')

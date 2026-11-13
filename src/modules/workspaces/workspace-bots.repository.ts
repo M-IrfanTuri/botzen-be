@@ -80,6 +80,31 @@ export interface StoredBotAnalytics {
   updatedAt: string;
 }
 
+export interface StoredBotSettings {
+  defaultProvider?: string;
+  personaTone?: string;
+  safetyGuardrails?: string;
+  sessionTimeoutMinutes?: number;
+}
+
+export interface StoredKnowledgeDoc {
+  id: string;
+  name: string;
+  sourceType: 'file' | 'url' | 'text';
+  contentSnippet: string;
+  size?: string;
+  status: 'indexed' | 'indexing' | 'error';
+  updatedAt: string;
+}
+
+export interface StoredBotIntegrationConfig {
+  isInstalled: boolean;
+  isConnected: boolean;
+  configValues: Record<string, any>;
+  webhookUrl?: string;
+  updatedAt: string;
+}
+
 export interface StoredBot {
   id: string;
   workspaceId: string;
@@ -99,6 +124,9 @@ export interface StoredBot {
   channels: string[];
   isAutonomous: boolean;
   instructions: string | null;
+  settings?: StoredBotSettings;
+  knowledgeDocs?: StoredKnowledgeDoc[];
+  integrationsConfig?: Record<string, StoredBotIntegrationConfig>;
   createdAt: string;
   updatedAt: string;
 }
@@ -137,6 +165,14 @@ interface WorkspaceVaultData {
   bots: StoredBot[];
   analytics: StoredBotAnalytics[];
   flows: StoredFlow[];
+  botExtras?: Record<
+    string,
+    {
+      settings?: StoredBotSettings;
+      knowledgeDocs?: StoredKnowledgeDoc[];
+      integrationsConfig?: Record<string, StoredBotIntegrationConfig>;
+    }
+  >;
 }
 
 export interface BotTemplateDefinition {
@@ -613,10 +649,15 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     flowsCount: number;
     nodesCount: number;
   }> {
-    const initialFlowBlueprint = this.buildInitialFlowBlueprint(
-      params.name,
-      params.templateId,
-    );
+    const shouldSeedInitialFlow = Boolean(params.templateId);
+    const initialFlowBlueprint = shouldSeedInitialFlow
+      ? this.buildInitialFlowBlueprint(params.name, params.templateId)
+      : {
+          description: '',
+          variables: [],
+          nodes: [],
+          edges: [],
+        };
     const nowIso = new Date().toISOString();
 
     if (this.usePrisma) {
@@ -651,27 +692,31 @@ export class WorkspaceBotsRepository implements OnModuleInit {
                 greetingMessage: `Hi! I'm ${params.name}. How can I help you today?`,
               },
             },
-            flows: {
-              create: {
-                name: 'Main Conversation Flow',
-                description: initialFlowBlueprint.description,
-                isDefault: true,
-                currentVersion: 1,
-                nodes: initialFlowBlueprint.nodes,
-                edges: initialFlowBlueprint.edges,
-                variables: initialFlowBlueprint.variables,
-                viewport: { x: 0, y: 0, zoom: 0.9 },
-                versions: {
-                  create: {
-                    version: 1,
-                    changelog: 'v1.0.0 - Initial Architecture',
-                    nodes: initialFlowBlueprint.nodes,
-                    edges: initialFlowBlueprint.edges,
-                    variables: initialFlowBlueprint.variables,
+            ...(shouldSeedInitialFlow
+              ? {
+                  flows: {
+                    create: {
+                      name: 'Main Conversation Flow',
+                      description: initialFlowBlueprint.description,
+                      isDefault: true,
+                      currentVersion: 1,
+                      nodes: initialFlowBlueprint.nodes,
+                      edges: initialFlowBlueprint.edges,
+                      variables: initialFlowBlueprint.variables,
+                      viewport: { x: 0, y: 0, zoom: 0.9 },
+                      versions: {
+                        create: {
+                          version: 1,
+                          changelog: 'v1.0.0 - Initial Architecture',
+                          nodes: initialFlowBlueprint.nodes,
+                          edges: initialFlowBlueprint.edges,
+                          variables: initialFlowBlueprint.variables,
+                        },
+                      },
+                    },
                   },
-                },
-              },
-            },
+                }
+              : {}),
           },
           include: {
             analytics: true,
@@ -733,38 +778,42 @@ export class WorkspaceBotsRepository implements OnModuleInit {
       updatedAt: nowIso,
     };
 
-    const flow: StoredFlow = {
-      id: flowId,
-      botId,
-      name: 'Main Conversation Flow',
-      description: initialFlowBlueprint.description,
-      isDefault: true,
-      currentVersion: 1,
-      nodes: initialFlowBlueprint.nodes,
-      edges: initialFlowBlueprint.edges,
-      variables: initialFlowBlueprint.variables,
-      viewport: { x: 0, y: 0, zoom: 0.9 },
-      createdAt: nowIso,
-      updatedAt: nowIso,
-      versions: [
-        {
-          id: crypto.randomUUID(),
-          flowId,
-          versionNumber: 1,
-          label: 'v1.0.0 - Initial Architecture',
-          author: params.authorName || 'Workspace Owner',
-          notes: 'Provisioned initial conversation flow.',
-          nodes: initialFlowBlueprint.nodes,
-          edges: initialFlowBlueprint.edges,
-          variables: initialFlowBlueprint.variables,
-          publishedAt: nowIso,
-        },
-      ],
-    };
-
     this.vault.bots.push(bot);
     this.vault.analytics.push(analytics);
-    this.vault.flows.push(flow);
+
+    const createdFlows: StoredFlow[] = [];
+    if (shouldSeedInitialFlow) {
+      const flow: StoredFlow = {
+        id: flowId,
+        botId,
+        name: 'Main Conversation Flow',
+        description: initialFlowBlueprint.description,
+        isDefault: true,
+        currentVersion: 1,
+        nodes: initialFlowBlueprint.nodes,
+        edges: initialFlowBlueprint.edges,
+        variables: initialFlowBlueprint.variables,
+        viewport: { x: 0, y: 0, zoom: 0.9 },
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        versions: [
+          {
+            id: crypto.randomUUID(),
+            flowId,
+            versionNumber: 1,
+            label: 'v1.0.0 - Initial Architecture',
+            author: params.authorName || 'Workspace Owner',
+            notes: 'Provisioned initial conversation flow.',
+            nodes: initialFlowBlueprint.nodes,
+            edges: initialFlowBlueprint.edges,
+            variables: initialFlowBlueprint.variables,
+            publishedAt: nowIso,
+          },
+        ],
+      };
+      this.vault.flows.push(flow);
+      createdFlows.push(flow);
+    }
 
     const usage = this.vault.usages.find(
       (u) => u.workspaceId === params.workspaceId,
@@ -781,9 +830,9 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     return {
       bot,
       analytics,
-      flows: [flow],
-      flowsCount: 1,
-      nodesCount: flow.nodes.length,
+      flows: createdFlows,
+      flowsCount: createdFlows.length,
+      nodesCount: createdFlows.reduce((acc, f) => acc + f.nodes.length, 0),
     };
   }
 
@@ -800,6 +849,9 @@ export class WorkspaceBotsRepository implements OnModuleInit {
       isAutonomous: boolean;
       instructions: string | null;
       version: string;
+      settings: StoredBotSettings;
+      knowledgeDocs: StoredKnowledgeDoc[];
+      integrationsConfig: Record<string, StoredBotIntegrationConfig>;
     }>,
   ): Promise<{
     bot: StoredBot;
@@ -809,14 +861,46 @@ export class WorkspaceBotsRepository implements OnModuleInit {
   } | null> {
     if (this.usePrisma) {
       try {
-        const updated = await this.prisma.bot.update({
-          where: { id: botId },
-          data: patch,
-          include: {
-            analytics: true,
-            flows: { select: { id: true, nodes: true } },
-          },
-        });
+        const {
+          settings,
+          knowledgeDocs,
+          integrationsConfig,
+          ...prismaPatch
+        } = patch;
+        if (
+          settings !== undefined ||
+          knowledgeDocs !== undefined ||
+          integrationsConfig !== undefined
+        ) {
+          if (!this.vault.botExtras) {
+            this.vault.botExtras = {};
+          }
+          const prevExtras = this.vault.botExtras[botId] || {};
+          this.vault.botExtras[botId] = {
+            ...prevExtras,
+            ...(settings !== undefined ? { settings } : {}),
+            ...(knowledgeDocs !== undefined ? { knowledgeDocs } : {}),
+            ...(integrationsConfig !== undefined ? { integrationsConfig } : {}),
+          };
+          this.persistVaultToDisk();
+        }
+        const updated = Object.keys(prismaPatch).length > 0
+          ? await this.prisma.bot.update({
+              where: { id: botId },
+              data: prismaPatch,
+              include: {
+                analytics: true,
+                flows: { select: { id: true, nodes: true } },
+              },
+            })
+          : await this.prisma.bot.findUnique({
+              where: { id: botId },
+              include: {
+                analytics: true,
+                flows: { select: { id: true, nodes: true } },
+              },
+            });
+        if (!updated) return null;
         const nodesCount = updated.flows.reduce(
           (acc, f) => acc + (Array.isArray(f.nodes) ? f.nodes.length : 0),
           0,
@@ -858,6 +942,13 @@ export class WorkspaceBotsRepository implements OnModuleInit {
         ? { instructions: patch.instructions }
         : {}),
       ...(patch.version !== undefined ? { version: patch.version } : {}),
+      ...(patch.settings !== undefined ? { settings: patch.settings } : {}),
+      ...(patch.knowledgeDocs !== undefined
+        ? { knowledgeDocs: patch.knowledgeDocs }
+        : {}),
+      ...(patch.integrationsConfig !== undefined
+        ? { integrationsConfig: patch.integrationsConfig }
+        : {}),
       updatedAt: new Date().toISOString(),
     };
 
@@ -1171,27 +1262,50 @@ export class WorkspaceBotsRepository implements OnModuleInit {
   ): Promise<StoredFlow | null> {
     if (this.usePrisma) {
       try {
-        const updated = await this.prisma.flow.update({
-          where: { id: flowId },
-          data: {
-            ...(data.name ? { name: data.name } : {}),
-            ...(data.description ? { description: data.description } : {}),
-            nodes: data.nodes,
-            edges: data.edges,
-            ...(data.variables ? { variables: data.variables } : {}),
-            ...(data.viewport ? { viewport: data.viewport } : {}),
-          },
-          include: {
-            versions: { orderBy: { version: 'desc' } },
-          },
-        });
+        const existing = flowId
+          ? await this.prisma.flow.findUnique({ where: { id: flowId } })
+          : null;
+
+        const saved = existing
+          ? await this.prisma.flow.update({
+              where: { id: flowId },
+              data: {
+                ...(data.name ? { name: data.name } : {}),
+                ...(data.description !== undefined
+                  ? { description: data.description }
+                  : {}),
+                nodes: data.nodes,
+                edges: data.edges,
+                ...(data.variables ? { variables: data.variables } : {}),
+                ...(data.viewport ? { viewport: data.viewport } : {}),
+              },
+              include: {
+                versions: { orderBy: { version: 'desc' } },
+              },
+            })
+          : await this.prisma.flow.create({
+              data: {
+                botId,
+                name: data.name || 'Main Conversation Flow',
+                description: data.description || 'Primary conversation flow',
+                isDefault: false,
+                nodes: data.nodes ?? [],
+                edges: data.edges ?? [],
+                variables: data.variables ?? [],
+                viewport: data.viewport ?? { x: 0, y: 0, zoom: 0.9 },
+              },
+              include: {
+                versions: { orderBy: { version: 'desc' } },
+              },
+            });
+
         await this.prisma.bot
           .update({
             where: { id: botId },
             data: { updatedAt: new Date() },
           })
           .catch(() => {});
-        return this.mapPrismaFlow(updated);
+        return this.mapPrismaFlow(saved);
       } catch {
         this.prisma.isDatabaseConnected = false;
       }
@@ -1208,7 +1322,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
         botId,
         name: data.name || 'Main Conversation Flow',
         description: data.description || 'Primary conversation flow',
-        isDefault: true,
+        isDefault: false,
         currentVersion: 1,
         nodes: data.nodes || [],
         edges: data.edges || [],
@@ -1244,6 +1358,29 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     if (bot) bot.updatedAt = nowIso;
     this.persistVaultToDisk();
     return updated;
+  }
+
+  async deleteBotFlow(flowId: string): Promise<boolean> {
+    if (this.usePrisma) {
+      try {
+        const existing = await this.prisma.flow.findUnique({
+          where: { id: flowId },
+        });
+        if (!existing) return false;
+        await this.prisma.flow.delete({ where: { id: flowId } });
+        return true;
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    const before = this.vault.flows.length;
+    this.vault.flows = this.vault.flows.filter((f) => f.id !== flowId);
+    if (this.vault.flows.length !== before) {
+      this.persistVaultToDisk();
+      return true;
+    }
+    return false;
   }
 
   async publishBotFlowVersion(
@@ -1514,40 +1651,46 @@ export class WorkspaceBotsRepository implements OnModuleInit {
       nodes: [
         {
           id: 'node-start',
-          type: 'startNode',
-          position: { x: 100, y: 200 },
-          data: { label: 'Start Trigger', triggerType: 'Conversation Opened' },
-        },
-        {
-          id: 'node-welcome',
-          type: 'messageNode',
-          position: { x: 400, y: 180 },
+          type: 'entryNode',
+          position: { x: 100, y: 180 },
           data: {
-            label: 'Welcome Greeting',
-            message: `Hello! I'm ${botName}. How can I assist you today?`,
+            label: 'Start Trigger',
+            isEntry: true,
+            category: 'flow',
+            description: 'Conversation entry point',
+            cards: [],
           },
         },
         {
-          id: 'node-capture',
-          type: 'captureNode',
-          position: { x: 720, y: 180 },
+          id: 'node-welcome',
+          type: 'standardNode',
+          position: { x: 430, y: 160 },
           data: {
-            label: 'Capture User Input',
-            variableName: 'user_query',
-            entityType: 'Raw Text',
-            prompt: 'Ask me anything...',
+            label: 'Welcome Greeting',
+            category: 'flow',
+            cards: [
+              {
+                id: 'card-welcome-msg',
+                type: 'text_message',
+                title: 'Send Welcome',
+                enabled: true,
+                config: {
+                  message: `Hello! I'm ${botName}. How can I assist you today?`,
+                  typingDelayMs: 400,
+                },
+              },
+            ],
           },
         },
         {
           id: 'node-ai',
-          type: 'aiTaskNode',
-          position: { x: 1040, y: 180 },
+          type: 'autonomousNode',
+          position: { x: 780, y: 150 },
           data: {
             label: 'Autonomous AI Agent',
-            model: 'gpt-4o',
-            temperature: 0.3,
-            systemPrompt: `You are ${botName}, a helpful and accurate enterprise AI assistant.`,
-            outputVariable: 'ai_resolution_summary',
+            category: 'ai',
+            instructions: `You are ${botName}, a helpful and accurate AI assistant. Answer questions clearly and concisely.`,
+            cards: [],
           },
         },
       ],
@@ -1556,17 +1699,14 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           id: 'e-1',
           source: 'node-start',
           target: 'node-welcome',
+          type: 'customEdge',
           animated: true,
         },
         {
           id: 'e-2',
           source: 'node-welcome',
-          target: 'node-capture',
-        },
-        {
-          id: 'e-3',
-          source: 'node-capture',
           target: 'node-ai',
+          type: 'customEdge',
           animated: true,
         },
       ],
@@ -1578,6 +1718,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
   // ============================================================================
 
   private mapPrismaBot(record: any): StoredBot {
+    const extras = this.vault.botExtras?.[record.id];
     return {
       id: record.id,
       workspaceId: record.workspaceId,
@@ -1592,6 +1733,11 @@ export class WorkspaceBotsRepository implements OnModuleInit {
       channels: Array.isArray(record.channels) ? record.channels : ['webchat'],
       isAutonomous: Boolean(record.isAutonomous),
       instructions: record.instructions || null,
+      ...(extras?.settings ? { settings: extras.settings } : {}),
+      ...(extras?.knowledgeDocs ? { knowledgeDocs: extras.knowledgeDocs } : {}),
+      ...(extras?.integrationsConfig
+        ? { integrationsConfig: extras.integrationsConfig }
+        : {}),
       createdAt: record.createdAt.toISOString(),
       updatedAt: record.updatedAt.toISOString(),
     };

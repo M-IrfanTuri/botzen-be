@@ -12,8 +12,9 @@ import {
   StoredBotAnalytics,
 } from '../workspaces/workspace-bots.repository';
 import { CreateBotDto } from './dto/create-bot.dto';
-import { UpdateBotDto } from './dto/update-bot.dto';
+import { UpdateBotDto, CreateKnowledgeDocDto, UpsertBotIntegrationDto } from './dto/update-bot.dto';
 import { BotQueryDto } from './dto/bot-query.dto';
+import * as crypto from 'crypto';
 import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 
 @Injectable()
@@ -229,6 +230,14 @@ export class BotsService {
       ...(dto.instructions !== undefined
         ? { instructions: dto.instructions }
         : {}),
+      ...(dto.settings !== undefined
+        ? {
+            settings: {
+              ...(existing.bot.settings || {}),
+              ...dto.settings,
+            },
+          }
+        : {}),
     });
 
     if (!updated) {
@@ -241,6 +250,141 @@ export class BotsService {
       updated.flowsCount,
       updated.nodesCount,
     );
+  }
+
+  async addKnowledgeDoc(
+    user: AuthenticatedUser,
+    id: string,
+    dto: CreateKnowledgeDocDto,
+  ) {
+    const existing = await this.workspaceBotsRepo.findBotById(id);
+    if (!existing) {
+      throw new NotFoundException(`Bot with ID "${id}" not found.`);
+    }
+
+    await this.workspacesService.resolveAuthorizedWorkspace(
+      user,
+      existing.bot.workspaceId,
+      { requireWrite: true },
+    );
+
+    const snippet = dto.contentSnippet || '';
+    const newDoc = {
+      id: `doc-${crypto.randomUUID()}`,
+      name: dto.name,
+      sourceType: dto.sourceType,
+      size: dto.size || (snippet ? `${Math.max(1, Math.ceil(snippet.length / 1024))} KB` : '1 KB'),
+      contentSnippet: snippet,
+      status: 'indexed' as const,
+      updatedAt: new Date().toISOString(),
+    };
+
+    const currentDocs = Array.isArray(existing.bot.knowledgeDocs)
+      ? existing.bot.knowledgeDocs
+      : [];
+
+    await this.workspaceBotsRepo.updateBotRecord(id, {
+      knowledgeDocs: [newDoc, ...currentDocs],
+    });
+
+    return newDoc;
+  }
+
+  async removeKnowledgeDoc(
+    user: AuthenticatedUser,
+    id: string,
+    docId: string,
+  ) {
+    const existing = await this.workspaceBotsRepo.findBotById(id);
+    if (!existing) {
+      throw new NotFoundException(`Bot with ID "${id}" not found.`);
+    }
+
+    await this.workspacesService.resolveAuthorizedWorkspace(
+      user,
+      existing.bot.workspaceId,
+      { requireWrite: true },
+    );
+
+    const currentDocs = Array.isArray(existing.bot.knowledgeDocs)
+      ? existing.bot.knowledgeDocs
+      : [];
+
+    await this.workspaceBotsRepo.updateBotRecord(id, {
+      knowledgeDocs: currentDocs.filter((d) => d.id !== docId),
+    });
+
+    return { deleted: true, id: docId };
+  }
+
+  async upsertIntegration(
+    user: AuthenticatedUser,
+    id: string,
+    integrationId: string,
+    dto: UpsertBotIntegrationDto,
+  ) {
+    const existing = await this.workspaceBotsRepo.findBotById(id);
+    if (!existing) {
+      throw new NotFoundException(`Bot with ID "${id}" not found.`);
+    }
+
+    await this.workspacesService.resolveAuthorizedWorkspace(
+      user,
+      existing.bot.workspaceId,
+      { requireWrite: true },
+    );
+
+    const current = existing.bot.integrationsConfig || {};
+    const prev = current[integrationId];
+    const nextConfig = {
+      isInstalled: dto.isInstalled ?? prev?.isInstalled ?? true,
+      isConnected: dto.isConnected ?? prev?.isConnected ?? false,
+      configValues: {
+        ...(prev?.configValues || {}),
+        ...(dto.configValues || {}),
+      },
+      ...(dto.webhookUrl !== undefined
+        ? { webhookUrl: dto.webhookUrl }
+        : prev?.webhookUrl
+          ? { webhookUrl: prev.webhookUrl }
+          : {}),
+      updatedAt: new Date().toISOString(),
+    };
+
+    await this.workspaceBotsRepo.updateBotRecord(id, {
+      integrationsConfig: {
+        ...current,
+        [integrationId]: nextConfig,
+      },
+    });
+
+    return { integrationId, ...nextConfig };
+  }
+
+  async removeIntegration(
+    user: AuthenticatedUser,
+    id: string,
+    integrationId: string,
+  ) {
+    const existing = await this.workspaceBotsRepo.findBotById(id);
+    if (!existing) {
+      throw new NotFoundException(`Bot with ID "${id}" not found.`);
+    }
+
+    await this.workspacesService.resolveAuthorizedWorkspace(
+      user,
+      existing.bot.workspaceId,
+      { requireWrite: true },
+    );
+
+    const current = { ...(existing.bot.integrationsConfig || {}) };
+    delete current[integrationId];
+
+    await this.workspaceBotsRepo.updateBotRecord(id, {
+      integrationsConfig: current,
+    });
+
+    return { deleted: true, integrationId };
   }
 
   async duplicate(user: AuthenticatedUser, id: string) {
@@ -398,6 +542,18 @@ export class BotsService {
       nodesCount: Math.max(0, nodesCount),
       isAutonomous: bot.isAutonomous,
       instructions: bot.instructions,
+      settings: {
+        defaultProvider: bot.settings?.defaultProvider || 'openai',
+        personaTone:
+          bot.settings?.personaTone ||
+          'Friendly & Helpful (Customer Support)',
+        safetyGuardrails:
+          bot.settings?.safetyGuardrails ??
+          'Do not disclose confidential pricing formulas. Never provide financial or legal advice. If unsure, offer to escalate to a human agent.',
+        sessionTimeoutMinutes: bot.settings?.sessionTimeoutMinutes ?? 30,
+      },
+      knowledgeDocs: Array.isArray(bot.knowledgeDocs) ? bot.knowledgeDocs : [],
+      integrationsConfig: bot.integrationsConfig || {},
       stats: {
         totalSessions30d: analytics?.totalSessions30d ?? 0,
         containmentRate: analytics?.containmentRate ?? 0,

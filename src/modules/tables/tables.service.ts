@@ -17,7 +17,7 @@ interface StoredTableRow {
   updatedAt: string;
 }
 
-interface StoredCustomTable {
+export interface StoredCustomTable {
   id: string;
   botId: string;
   name: string;
@@ -172,6 +172,32 @@ export class TablesService implements OnModuleInit {
     this.tables.unshift(created);
     this.persistVault();
     return { ...created, rows: [] };
+  }
+
+  async updateColumns(tableId: string, columns: any[]) {
+    if (this.usePrisma) {
+      try {
+        const updated = await this.prisma.customTable.update({
+          where: { id: tableId },
+          data: { columns },
+        });
+        return updated;
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    const idx = this.tables.findIndex((t) => t.id === tableId);
+    if (idx === -1) {
+      throw new NotFoundException(`Table ${tableId} not found`);
+    }
+    this.tables[idx] = {
+      ...this.tables[idx],
+      columns: Array.isArray(columns) ? columns : [],
+      updatedAt: new Date().toISOString(),
+    };
+    this.persistVault();
+    return this.tables[idx];
   }
 
   async addRow(tableId: string, rowData: Record<string, any>) {

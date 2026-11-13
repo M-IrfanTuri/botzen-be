@@ -28,7 +28,22 @@
       "maxKnowledgeStorageBytes": 524288000,
       "webhookCallsCount": 0,
       "maxWebhookCalls": 100000,
-      "updatedAt": "2026-11-13T11:54:24.701Z"
+      "updatedAt": "2026-11-13T14:25:06.947Z"
+    },
+    {
+      "id": "12dee49e-a550-46bb-bf67-c42a9804d234",
+      "workspaceId": "9e768a9e-363c-4523-aef1-ccbbf5345442",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 0,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-13T13:29:42.153Z"
     }
   ],
   "bots": [
@@ -54,25 +69,23 @@
       "updatedAt": "2026-11-13T11:33:11.426Z"
     },
     {
-      "id": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "id": "1375eafc-c86f-447a-ba77-a9bfac66013d",
       "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
-      "name": "24/7 Customer Support",
-      "slug": "24-7-customer-support-mwex5pa4",
-      "description": "Deflects 80%+ of Tier-1 tickets using RAG Knowledge Bases, collects order IDs, and escalates complex cases to live Zendesk agents with full context.",
+      "name": "Kashan",
+      "slug": "kashan-mwf2jibl",
+      "description": "sales",
       "status": "DRAFT",
-      "category": "CUSTOMER_SUPPORT",
+      "category": "AI_ASSISTANT",
       "avatarColor": "from-[#a53231] to-[#8a2828]",
-      "avatarIcon": "Headphones",
+      "avatarIcon": "Bot",
       "version": "v1.0.0",
       "channels": [
-        "webchat",
-        "zendesk",
-        "whatsapp"
+        "webchat"
       ],
       "isAutonomous": true,
       "instructions": null,
-      "createdAt": "2026-11-13T11:54:24.701Z",
-      "updatedAt": "2026-11-13T12:26:01.077Z"
+      "createdAt": "2026-11-13T14:25:06.947Z",
+      "updatedAt": "2026-11-13T14:25:06.947Z"
     }
   ],
   "analytics": [
@@ -89,8 +102,8 @@
       "updatedAt": "2026-11-13T11:33:11.426Z"
     },
     {
-      "id": "75663f43-9d7a-464a-95a7-cc16be37dbb0",
-      "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "id": "0fa20ed1-68df-4893-b2bf-1bf5c0d2ea05",
+      "botId": "1375eafc-c86f-447a-ba77-a9bfac66013d",
       "totalSessions30d": 0,
       "containmentRate": 0,
       "handoffCount": 0,
@@ -98,7 +111,7 @@
       "totalMessages": 0,
       "fallbackRate": 0,
       "costUsd": 0,
-      "updatedAt": "2026-11-13T11:54:24.701Z"
+      "updatedAt": "2026-11-13T14:25:06.947Z"
     }
   ],
   "flows": [
@@ -367,102 +380,80 @@
       ]
     },
     {
-      "id": "59ce537b-a65e-4c3a-88a1-361baaf1690c",
-      "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "id": "1d1b7a97-d9db-4163-b0ff-409c51ecd9bd",
+      "botId": "1375eafc-c86f-447a-ba77-a9bfac66013d",
       "name": "Main Conversation Flow",
-      "description": "24/7 Customer Support RAG pipeline with order lookup and Zendesk escalation.",
+      "description": "Primary autonomous conversation workflow for Kashan.",
       "isDefault": true,
       "currentVersion": 1,
       "nodes": [
         {
           "id": "node-start",
-          "type": "startNode",
+          "type": "entryNode",
           "position": {
-            "x": 80,
-            "y": 200
+            "x": 100,
+            "y": 180
           },
           "data": {
             "label": "Start Trigger",
-            "triggerType": "Conversation Opened"
+            "isEntry": true,
+            "category": "flow",
+            "description": "Conversation entry point",
+            "cards": []
           }
         },
         {
           "id": "node-welcome",
-          "type": "messageNode",
+          "type": "standardNode",
           "position": {
-            "x": 380,
-            "y": 180
+            "x": 430,
+            "y": 160
           },
           "data": {
-            "label": "Welcome & Triage",
-            "message": "Welcome to 24/7 Customer Support! How can I help you with your account or order today?"
+            "label": "Welcome Greeting",
+            "category": "flow",
+            "cards": [
+              {
+                "id": "card-welcome-msg",
+                "type": "text_message",
+                "title": "Send Welcome",
+                "enabled": true,
+                "config": {
+                  "message": "Hello! I'm Kashan. How can I assist you today?",
+                  "typingDelayMs": 400
+                }
+              }
+            ]
           }
         },
         {
-          "id": "node-capture",
-          "type": "captureNode",
+          "id": "node-ai",
+          "type": "autonomousNode",
           "position": {
-            "x": 700,
-            "y": 180
+            "x": 780,
+            "y": 150
           },
           "data": {
-            "label": "Capture Inquiry",
-            "variableName": "user_query",
-            "entityType": "Raw Text",
-            "prompt": "Please describe your question or share your order number."
-          }
-        },
-        {
-          "id": "node-rag",
-          "type": "knowledgeNode",
-          "position": {
-            "x": 1020,
-            "y": 140
-          },
-          "data": {
-            "label": "Knowledge Base RAG",
-            "queryVariable": "user_query",
-            "topK": 4,
-            "confidenceThreshold": 0.78
-          }
-        },
-        {
-          "id": "node-ai-router",
-          "type": "aiTaskNode",
-          "position": {
-            "x": 1340,
-            "y": 180
-          },
-          "data": {
-            "label": "Resolution Synthesizer",
-            "model": "gpt-4o",
-            "temperature": 0.2,
-            "systemPrompt": "You are 24/7 Customer Support, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
-            "outputVariable": "ai_resolution_summary"
+            "label": "Autonomous AI Agent",
+            "category": "ai",
+            "instructions": "You are Kashan, a helpful and accurate AI assistant. Answer questions clearly and concisely.",
+            "cards": []
           }
         }
       ],
       "edges": [
         {
-          "id": "e-start-welcome",
+          "id": "e-1",
           "source": "node-start",
           "target": "node-welcome",
+          "type": "customEdge",
           "animated": true
         },
         {
-          "id": "e-welcome-capture",
+          "id": "e-2",
           "source": "node-welcome",
-          "target": "node-capture"
-        },
-        {
-          "id": "e-capture-rag",
-          "source": "node-capture",
-          "target": "node-rag"
-        },
-        {
-          "id": "e-rag-ai",
-          "source": "node-rag",
-          "target": "node-ai-router",
+          "target": "node-ai",
+          "type": "customEdge",
           "animated": true
         }
       ],
@@ -497,12 +488,12 @@
         "y": 0,
         "zoom": 0.9
       },
-      "createdAt": "2026-11-13T11:54:24.701Z",
-      "updatedAt": "2026-11-13T11:54:24.701Z",
+      "createdAt": "2026-11-13T14:25:06.947Z",
+      "updatedAt": "2026-11-13T14:25:06.947Z",
       "versions": [
         {
-          "id": "2857e7ca-c649-49c7-bb6d-3fe92736ed09",
-          "flowId": "59ce537b-a65e-4c3a-88a1-361baaf1690c",
+          "id": "dcd1bed1-abeb-48b7-a1b2-ca4e01a9e988",
+          "flowId": "1d1b7a97-d9db-4163-b0ff-409c51ecd9bd",
           "versionNumber": 1,
           "label": "v1.0.0 - Initial Architecture",
           "author": "Engr Kashan",
@@ -510,93 +501,71 @@
           "nodes": [
             {
               "id": "node-start",
-              "type": "startNode",
+              "type": "entryNode",
               "position": {
-                "x": 80,
-                "y": 200
+                "x": 100,
+                "y": 180
               },
               "data": {
                 "label": "Start Trigger",
-                "triggerType": "Conversation Opened"
+                "isEntry": true,
+                "category": "flow",
+                "description": "Conversation entry point",
+                "cards": []
               }
             },
             {
               "id": "node-welcome",
-              "type": "messageNode",
+              "type": "standardNode",
               "position": {
-                "x": 380,
-                "y": 180
+                "x": 430,
+                "y": 160
               },
               "data": {
-                "label": "Welcome & Triage",
-                "message": "Welcome to 24/7 Customer Support! How can I help you with your account or order today?"
+                "label": "Welcome Greeting",
+                "category": "flow",
+                "cards": [
+                  {
+                    "id": "card-welcome-msg",
+                    "type": "text_message",
+                    "title": "Send Welcome",
+                    "enabled": true,
+                    "config": {
+                      "message": "Hello! I'm Kashan. How can I assist you today?",
+                      "typingDelayMs": 400
+                    }
+                  }
+                ]
               }
             },
             {
-              "id": "node-capture",
-              "type": "captureNode",
+              "id": "node-ai",
+              "type": "autonomousNode",
               "position": {
-                "x": 700,
-                "y": 180
+                "x": 780,
+                "y": 150
               },
               "data": {
-                "label": "Capture Inquiry",
-                "variableName": "user_query",
-                "entityType": "Raw Text",
-                "prompt": "Please describe your question or share your order number."
-              }
-            },
-            {
-              "id": "node-rag",
-              "type": "knowledgeNode",
-              "position": {
-                "x": 1020,
-                "y": 140
-              },
-              "data": {
-                "label": "Knowledge Base RAG",
-                "queryVariable": "user_query",
-                "topK": 4,
-                "confidenceThreshold": 0.78
-              }
-            },
-            {
-              "id": "node-ai-router",
-              "type": "aiTaskNode",
-              "position": {
-                "x": 1340,
-                "y": 180
-              },
-              "data": {
-                "label": "Resolution Synthesizer",
-                "model": "gpt-4o",
-                "temperature": 0.2,
-                "systemPrompt": "You are 24/7 Customer Support, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
-                "outputVariable": "ai_resolution_summary"
+                "label": "Autonomous AI Agent",
+                "category": "ai",
+                "instructions": "You are Kashan, a helpful and accurate AI assistant. Answer questions clearly and concisely.",
+                "cards": []
               }
             }
           ],
           "edges": [
             {
-              "id": "e-start-welcome",
+              "id": "e-1",
               "source": "node-start",
               "target": "node-welcome",
+              "type": "customEdge",
               "animated": true
             },
             {
-              "id": "e-welcome-capture",
+              "id": "e-2",
               "source": "node-welcome",
-              "target": "node-capture"
-            },
-            {
-              "id": "e-capture-rag",
-              "source": "node-capture",
-              "target": "node-rag"
-            },
-            {
-              "id": "e-rag-ai",
-              "source": "node-rag",
-              "target": "node-ai-router",
+              "target": "node-ai",
+              "type": "customEdge",
               "animated": true
             }
           ],
@@ -626,43 +595,9 @@
               "description": "Generated resolution or handoff summary"
             }
           ],
-          "publishedAt": "2026-11-13T11:54:24.701Z"
+          "publishedAt": "2026-11-13T14:25:06.947Z"
         }
       ]
-    },
-    {
-      "id": "b91ded35-7ec9-484a-b942-957783442fd0",
-      "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
-      "name": "Error Handler",
-      "description": "Catches unhandled execution exceptions and alerts on-call personnel.",
-      "isDefault": true,
-      "currentVersion": 1,
-      "nodes": [
-        [],
-        [],
-        [],
-        []
-      ],
-      "edges": [
-        [],
-        [],
-        []
-      ],
-      "variables": [
-        [],
-        [],
-        [],
-        [],
-        []
-      ],
-      "viewport": {
-        "x": 0,
-        "y": 0,
-        "zoom": 0.9
-      },
-      "createdAt": "2026-11-13T12:26:01.077Z",
-      "updatedAt": "2026-11-13T12:26:01.077Z",
-      "versions": []
     }
   ]
 }

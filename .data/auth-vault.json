@@ -30,11 +30,11 @@
       "twoFactorEnabled": false,
       "failedLoginAttempts": 0,
       "lockedUntil": null,
-      "lastLoginAt": "2026-11-13T13:27:34.101Z",
+      "lastLoginAt": "2026-11-13T13:56:19.723Z",
       "lastLoginIp": "::1",
       "passwordChangedAt": "2026-11-13T11:39:20.061Z",
       "createdAt": "2026-11-13T11:39:20.061Z",
-      "updatedAt": "2026-11-13T13:27:34.103Z"
+      "updatedAt": "2026-11-13T13:56:19.724Z"
     }
   ],
   "workspaces": [
@@ -55,6 +55,15 @@
       "billingCycle": "monthly",
       "createdAt": "2026-11-13T11:39:20.061Z",
       "updatedAt": "2026-11-13T11:39:20.061Z"
+    },
+    {
+      "id": "9e768a9e-363c-4523-aef1-ccbbf5345442",
+      "name": "Kashan",
+      "slug": "kashan-mwf0k8vt",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-13T13:29:42.142Z",
+      "updatedAt": "2026-11-13T13:29:42.142Z"
     }
   ],
   "members": [
@@ -77,6 +86,16 @@
       "role": "OWNER",
       "status": "Active",
       "joinedDate": "2026-11-13T11:39:20.061Z"
+    },
+    {
+      "id": "82c65e70-f047-40f9-abcf-f114c4fa6ae1",
+      "workspaceId": "9e768a9e-363c-4523-aef1-ccbbf5345442",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "name": "Engr Kashan",
+      "email": "kshfkhl@gmail.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-13T13:29:42.142Z"
     }
   ],
   "sessions": [
@@ -140,9 +159,41 @@
       "rememberMe": true,
       "lastActiveAt": "2026-11-13T13:27:34.129Z",
       "expiresAt": "2026-12-13T13:27:34.128Z",
+      "revokedAt": "2026-11-13T13:30:31.175Z",
+      "revokedReason": "User logged out",
+      "createdAt": "2026-11-13T13:27:34.129Z"
+    },
+    {
+      "id": "6b6db413-5833-4571-81df-27365a653184",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "refreshTokenHash": "9e5034af14b27ce91c9671eefc056f33eabf198908c8042df708973309cab55c",
+      "tokenFamily": "ae023dbd-1c72-4693-be00-a9ccaef7b466",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T13:52:28.941Z",
+      "expiresAt": "2026-12-13T13:52:28.941Z",
       "revokedAt": null,
       "revokedReason": null,
-      "createdAt": "2026-11-13T13:27:34.129Z"
+      "createdAt": "2026-11-13T13:37:22.418Z"
+    },
+    {
+      "id": "c5c5dbed-eb72-45fe-9f2c-0f946be7fd6c",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "refreshTokenHash": "0d99448b0655e94349b05c83ba61b43c8919621ee9d649bff4819995e586bebf",
+      "tokenFamily": "ab111e9d-af40-4152-ac1b-b6c775690d47",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T14:12:39.155Z",
+      "expiresAt": "2026-12-13T14:12:39.155Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-13T13:56:19.763Z"
     }
   ],
   "resetTokens": [],
@@ -303,6 +354,94 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
       "metadata": null,
       "createdAt": "2026-11-13T13:27:34.117Z"
+    },
+    {
+      "id": "20e248da-6e1d-48e6-b12a-8115df440310",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "WORKSPACE_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "9e768a9e-363c-4523-aef1-ccbbf5345442",
+        "name": "Kashan",
+        "plan": "Pro Growth"
+      },
+      "createdAt": "2026-11-13T13:29:42.165Z"
+    },
+    {
+      "id": "d918e905-779d-44cb-a50a-da3c5ac2629f",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": null,
+      "event": "LOGOUT",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "sessionId": "1190922a-e425-47e0-9d7e-107ead5a8406"
+      },
+      "createdAt": "2026-11-13T13:30:31.207Z"
+    },
+    {
+      "id": "9df44d3f-2b8b-4acb-a35c-e6f4c5800c03",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": null,
+      "event": "TOKEN_REUSE_DETECTED",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": {
+        "sessionId": "1190922a-e425-47e0-9d7e-107ead5a8406",
+        "tokenFamily": "665fa4b3-5446-4a3c-bae0-517e6bbba75c"
+      },
+      "createdAt": "2026-11-13T13:30:31.695Z"
+    },
+    {
+      "id": "36510c79-6730-45fd-923f-108d3671b31e",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T13:37:22.414Z"
+    },
+    {
+      "id": "4b3f8e4e-3415-4646-b0ae-129b97d81bc0",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T13:56:19.729Z"
+    },
+    {
+      "id": "d39e5076-4e7d-403a-83ec-e783c984cc8f",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "BOT_DELETED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+        "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+        "name": "24/7 Customer Support"
+      },
+      "createdAt": "2026-11-13T14:24:29.898Z"
+    },
+    {
+      "id": "b800ac9d-d748-4700-afd1-37729b64173c",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+        "botId": "1375eafc-c86f-447a-ba77-a9bfac66013d",
+        "name": "Kashan",
+        "templateId": "tpl-blank"
+      },
+      "createdAt": "2026-11-13T14:25:06.949Z"
     }
   ]
 }

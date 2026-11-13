@@ -2,6 +2,11 @@ import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class SaveFlowDto {
+  @ApiPropertyOptional({ example: 'flow-uuid' })
+  @IsString()
+  @IsOptional()
+  id?: string;
+
   @ApiProperty({ example: 'bot-support-id' })
   @IsString()
   @IsNotEmpty()

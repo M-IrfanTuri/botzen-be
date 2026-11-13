@@ -11,7 +11,61 @@ export class FlowsService {
   ) {}
 
   async findByBot(botId: string) {
-    return this.workspaceBotsRepo.listBotFlows(botId);
+    const flows = await this.workspaceBotsRepo.listBotFlows(botId);
+    if (flows.length > 0) {
+      return flows;
+    }
+
+    // Auto-initialize a starter flow if this bot has none yet
+    const starter = await this.workspaceBotsRepo.saveBotFlow(botId, '', {
+      name: 'Main Conversation Flow',
+      description: 'Default conversation workflow',
+      nodes: [
+        {
+          id: 'node-start',
+          type: 'entryNode',
+          position: { x: 100, y: 180 },
+          data: {
+            label: 'Start',
+            category: 'flow',
+            description: 'Conversation entry point',
+            cards: [],
+          },
+        },
+        {
+          id: 'node-welcome',
+          type: 'standardNode',
+          position: { x: 420, y: 160 },
+          data: {
+            label: 'Welcome Message',
+            category: 'flow',
+            description: 'Greet the user and offer assistance',
+            cards: [
+              {
+                id: 'card-welcome-text',
+                type: 'text',
+                title: 'Send Welcome Greeting',
+                enabled: true,
+                config: {
+                  text: 'Hi there! How can I help you today?',
+                },
+              },
+            ],
+          },
+        },
+      ],
+      edges: [
+        {
+          id: 'edge-start-welcome',
+          source: 'node-start',
+          target: 'node-welcome',
+          type: 'smoothstep',
+        },
+      ],
+      variables: [],
+    });
+
+    return starter ? [starter] : [];
   }
 
   async findOne(flowId: string) {
@@ -52,6 +106,14 @@ export class FlowsService {
       throw new NotFoundException(`Flow ${flowId} not found`);
     }
     return published;
+  }
+
+  async remove(flowId: string) {
+    const deleted = await this.workspaceBotsRepo.deleteBotFlow(flowId);
+    if (!deleted) {
+      throw new NotFoundException(`Flow ${flowId} not found`);
+    }
+    return { success: true, id: flowId };
   }
 
   async generateCopilotFlow(prompt: string) {
