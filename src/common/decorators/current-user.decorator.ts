@@ -7,6 +7,7 @@ export interface AuthenticatedUser {
   role?: string;
   organization?: string;
   activeWorkspaceId?: string;
+  sessionId?: string;
 }
 
 export const CurrentUser = createParamDecorator(
@@ -21,4 +22,3 @@ export const CurrentUser = createParamDecorator(
     return data ? user[data] : user;
   },
 );
-

@@ -1,47 +1,58 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-
-export enum BotCategoryEnum {
-  CUSTOMER_SUPPORT = 'CUSTOMER_SUPPORT',
-  SALES_AND_LEADS = 'SALES_AND_LEADS',
-  INTERNAL_OPS = 'INTERNAL_OPS',
-  ECOMMERCE = 'ECOMMERCE',
-  AI_ASSISTANT = 'AI_ASSISTANT',
-}
+import {
+  IsString,
+  IsNotEmpty,
+  IsOptional,
+  IsArray,
+  IsBoolean,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
+import { Transform } from 'class-transformer';
 
 export class CreateBotDto {
-  @ApiPropertyOptional({ example: 'default-workspace' })
-  @IsString()
   @IsOptional()
+  @IsString()
   workspaceId?: string;
 
-  @ApiProperty({ example: 'Customer Support Agent' })
   @IsString()
-  @IsNotEmpty()
+  @IsNotEmpty({ message: 'Agent name is required' })
+  @MinLength(2, { message: 'Agent name must be at least 2 characters' })
+  @MaxLength(80, { message: 'Agent name cannot exceed 80 characters' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   name: string;
 
-  @ApiProperty({ example: 'Autonomous tier-1 support agent with real-time live agent handoff.' })
-  @IsString()
-  @IsNotEmpty()
-  description: string;
-
-  @ApiProperty({ enum: BotCategoryEnum, example: BotCategoryEnum.CUSTOMER_SUPPORT })
-  @IsEnum(BotCategoryEnum)
-  category: BotCategoryEnum;
-
-  @ApiPropertyOptional({ example: 'from-[#a53231] to-[#8a2828]' })
-  @IsString()
   @IsOptional()
+  @IsString()
+  @MaxLength(500, { message: 'Description cannot exceed 500 characters' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  description?: string;
+
+  @IsOptional()
+  @IsString()
+  category?: string;
+
+  @IsOptional()
+  @IsString()
   avatarColor?: string;
 
-  @ApiPropertyOptional({ example: 'Headphones' })
-  @IsString()
   @IsOptional()
+  @IsString()
   avatarIcon?: string;
 
-  @ApiPropertyOptional({ example: 'tpl-customer-support' })
-  @IsString()
   @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  channels?: string[];
+
+  @IsOptional()
+  @IsBoolean()
+  isAutonomous?: boolean;
+
+  @IsOptional()
+  @IsString()
+  instructions?: string;
+
+  @IsOptional()
+  @IsString()
   templateId?: string;
 }
-

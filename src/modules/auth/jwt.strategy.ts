@@ -1,12 +1,18 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { ConfigService } from '@nestjs/config';
-import { PrismaService } from '../../prisma/prisma.service';
+import { AuthConfigService } from './auth.config';
+import { AuthService } from './auth.service';
 
 export interface JwtPayload {
   sub: string;
   email: string;
+  sid?: string;
+  role?: string;
+  workspaceId?: string;
+  type?: string;
+  iss?: string;
+  aud?: string;
   iat?: number;
   exp?: number;
 }
@@ -14,45 +20,19 @@ export interface JwtPayload {
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
-    private configService: ConfigService,
-    private prisma: PrismaService,
+    private readonly authConfig: AuthConfigService,
+    private readonly authService: AuthService,
   ) {
-    const jwtSecret = configService.get<string>('JWT_SECRET');
-    if (!jwtSecret) {
-      throw new Error('FATAL: JWT_SECRET environment variable is missing in JwtStrategy configuration.');
-    }
-
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: jwtSecret,
+      secretOrKey: authConfig.jwtSecret,
+      issuer: authConfig.jwtIssuer,
+      audience: authConfig.jwtAudience,
     });
   }
 
   async validate(payload: JwtPayload) {
-    const user = await this.prisma.user.findUnique({
-      where: { id: payload.sub },
-      include: {
-        memberships: {
-          include: { workspace: true },
-          take: 1,
-        },
-      },
-    });
-
-    if (!user) {
-      throw new UnauthorizedException('User is not authorized or account no longer exists');
-    }
-
-    const primaryWorkspace = user.memberships[0]?.workspace;
-
-    return {
-      id: user.id,
-      email: user.email,
-      name: user.name,
-      role: user.role,
-      organization: user.organization,
-      activeWorkspaceId: primaryWorkspace?.id,
-    };
+    return this.authService.validateJwtSession(payload);
   }
 }

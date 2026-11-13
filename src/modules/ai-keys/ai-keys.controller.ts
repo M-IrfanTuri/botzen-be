@@ -1,9 +1,21 @@
-import { Controller, Get, Put, Post, Delete, Body, Param, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Put,
+  Post,
+  Delete,
+  Body,
+  Param,
+  Query,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { AiKeysService } from './ai-keys.service';
 import { SaveKeyDto } from './dto/save-key.dto';
 import { TestKeyDto } from './dto/test-key.dto';
-import { CurrentUser, AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import {
+  CurrentUser,
+  AuthenticatedUser,
+} from '../../common/decorators/current-user.decorator';
 
 @ApiTags('AI Keys (BYOK)')
 @ApiBearerAuth()
@@ -14,11 +26,10 @@ export class AiKeysController {
   @Get()
   @ApiOperation({ summary: 'List configured provider keys (masked)' })
   findAll(
-    @CurrentUser() user: AuthenticatedUser | null,
+    @CurrentUser() user: AuthenticatedUser,
     @Query('workspaceId') workspaceId?: string,
   ) {
-    const targetWorkspaceId = workspaceId || user?.activeWorkspaceId || 'default-workspace';
-    return this.aiKeysService.findAll(targetWorkspaceId);
+    return this.aiKeysService.findAllForUser(user, workspaceId);
   }
 
   @Put(':provider')
@@ -26,13 +37,11 @@ export class AiKeysController {
   saveKey(
     @Param('provider') provider: string,
     @Body() dto: SaveKeyDto,
-    @CurrentUser() user: AuthenticatedUser | null,
+    @CurrentUser() user: AuthenticatedUser,
   ) {
-    const targetWorkspaceId = dto.workspaceId || user?.activeWorkspaceId || 'default-workspace';
-    return this.aiKeysService.saveKey({
+    return this.aiKeysService.saveKeyForUser(user, {
       ...dto,
       provider,
-      workspaceId: targetWorkspaceId,
     });
   }
 
@@ -46,10 +55,9 @@ export class AiKeysController {
   @ApiOperation({ summary: 'Delete provider key' })
   remove(
     @Param('provider') provider: string,
-    @CurrentUser() user: AuthenticatedUser | null,
+    @CurrentUser() user: AuthenticatedUser,
     @Query('workspaceId') workspaceId?: string,
   ) {
-    const targetWorkspaceId = workspaceId || user?.activeWorkspaceId || 'default-workspace';
-    return this.aiKeysService.removeKey(targetWorkspaceId, provider);
+    return this.aiKeysService.removeKeyForUser(user, provider, workspaceId);
   }
 }

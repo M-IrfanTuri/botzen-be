@@ -1,43 +1,83 @@
-import { Controller, Get, Post, Body, Param } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Patch,
+  Delete,
+  Body,
+  Param,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
 import { WorkspacesService } from './workspaces.service';
-import { CreateWorkspaceDto } from './dto/create-workspace.dto';
+import {
+  CreateWorkspaceDto,
+  UpdateWorkspaceDto,
+} from './dto/create-workspace.dto';
 import { UpgradePlanDto } from './dto/upgrade-plan.dto';
-import { CurrentUser, AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import {
+  CurrentUser,
+  AuthenticatedUser,
+} from '../../common/decorators/current-user.decorator';
 
-@ApiTags('Workspaces')
-@ApiBearerAuth()
 @Controller('workspaces')
 export class WorkspacesController {
   constructor(private readonly workspacesService: WorkspacesService) {}
 
   @Get()
-  @ApiOperation({ summary: 'List all workspaces accessible to current user' })
-  findAll(@CurrentUser() user: AuthenticatedUser | null) {
-    return this.workspacesService.findAll(user?.id);
+  findAll(@CurrentUser() user: AuthenticatedUser) {
+    return this.workspacesService.findAllForUser(user);
   }
 
   @Post()
-  @ApiOperation({ summary: 'Create a new workspace' })
+  @HttpCode(HttpStatus.CREATED)
   create(
+    @CurrentUser() user: AuthenticatedUser,
     @Body() dto: CreateWorkspaceDto,
-    @CurrentUser() user: AuthenticatedUser | null,
   ) {
-    return this.workspacesService.create(dto.name, user?.id);
+    return this.workspacesService.create(user, dto);
+  }
+
+  @Get(':id')
+  findOne(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.workspacesService.findOne(user, id);
+  }
+
+  @Patch(':id')
+  update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() dto: UpdateWorkspaceDto,
+  ) {
+    return this.workspacesService.update(user, id, dto);
+  }
+
+  @Delete(':id')
+  remove(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.workspacesService.remove(user, id);
   }
 
   @Get(':id/usage')
-  @ApiOperation({ summary: 'Get workspace resource limits and usage quotas' })
-  getUsage(@Param('id') id: string) {
-    return this.workspacesService.getUsage(id);
+  getUsage(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.workspacesService.getUsage(user, id);
   }
 
   @Post(':id/plan')
-  @ApiOperation({ summary: 'Upgrade workspace subscription tier' })
+  @HttpCode(HttpStatus.OK)
   upgradePlan(
+    @CurrentUser() user: AuthenticatedUser,
     @Param('id') id: string,
     @Body() dto: UpgradePlanDto,
   ) {
-    return this.workspacesService.upgradePlan(id, dto.plan, dto.billingCycle);
+    return this.workspacesService.upgradePlan(user, id, dto);
   }
 }

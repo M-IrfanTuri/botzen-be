@@ -7,78 +7,91 @@ import {
   Body,
   Param,
   Query,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { BotsService } from './bots.service';
 import { CreateBotDto } from './dto/create-bot.dto';
 import { UpdateBotDto } from './dto/update-bot.dto';
 import { BotQueryDto } from './dto/bot-query.dto';
-import { CurrentUser, AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import {
+  CurrentUser,
+  AuthenticatedUser,
+} from '../../common/decorators/current-user.decorator';
 
-@ApiTags('Bots')
-@ApiBearerAuth()
 @Controller('bots')
 export class BotsController {
   constructor(private readonly botsService: BotsService) {}
 
-  @Get()
-  @ApiOperation({ summary: 'List all bots for a workspace with optional filters' })
-  findAll(
-    @Query() query: BotQueryDto,
-    @CurrentUser() user: AuthenticatedUser | null,
-  ) {
-    const workspaceId = query.workspaceId || user?.activeWorkspaceId || 'default-workspace';
-    return this.botsService.findAll({
-      workspaceId,
-      search: query.search,
-      category: query.category,
-      status: query.status,
-    });
+  @Get('templates')
+  getTemplates() {
+    return this.botsService.getTemplates();
   }
 
-  @Post()
-  @ApiOperation({ summary: 'Create a new bot' })
-  create(
-    @Body() dto: CreateBotDto,
-    @CurrentUser() user: AuthenticatedUser | null,
+  @Get()
+  findAll(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query() query: BotQueryDto,
   ) {
-    const workspaceId = dto.workspaceId || user?.activeWorkspaceId || 'default-workspace';
-    return this.botsService.create({ ...dto, workspaceId });
+    return this.botsService.findAll(user, query);
   }
 
   @Get(':id')
-  @ApiOperation({ summary: 'Get a bot by ID' })
-  findOne(@Param('id') id: string) {
-    return this.botsService.findOne(id);
+  findOne(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.botsService.findOne(user, id);
+  }
+
+  @Post()
+  @HttpCode(HttpStatus.CREATED)
+  create(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() createBotDto: CreateBotDto,
+  ) {
+    return this.botsService.create(user, createBotDto);
   }
 
   @Patch(':id')
-  @ApiOperation({ summary: 'Update bot metadata or status' })
-  update(@Param('id') id: string, @Body() dto: UpdateBotDto) {
-    return this.botsService.update(id, dto);
+  update(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() updateBotDto: UpdateBotDto,
+  ) {
+    return this.botsService.update(user, id, updateBotDto);
   }
 
   @Post(':id/duplicate')
-  @ApiOperation({ summary: 'Duplicate a bot with all flows' })
-  duplicate(@Param('id') id: string) {
-    return this.botsService.duplicate(id);
+  @HttpCode(HttpStatus.CREATED)
+  duplicate(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.botsService.duplicate(user, id);
   }
 
   @Delete(':id')
-  @ApiOperation({ summary: 'Delete a bot' })
-  remove(@Param('id') id: string) {
-    return this.botsService.remove(id);
+  remove(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.botsService.remove(user, id);
   }
 
   @Get(':id/analytics')
-  @ApiOperation({ summary: 'Get 30-day analytics rollup for a bot' })
-  getAnalytics(@Param('id') id: string) {
-    return this.botsService.getAnalytics(id);
+  getAnalytics(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.botsService.getAnalytics(user, id);
   }
 
   @Get(':id/transcripts')
-  @ApiOperation({ summary: 'Get recent conversation session transcripts' })
-  getTranscripts(@Param('id') id: string) {
-    return this.botsService.getTranscripts(id);
+  getTranscripts(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.botsService.getTranscripts(user, id);
   }
 }

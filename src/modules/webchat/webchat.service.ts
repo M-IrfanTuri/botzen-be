@@ -1,30 +1,137 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import * as fs from 'fs';
+import * as path from 'path';
+import * as crypto from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
 
 @Injectable()
-export class WebchatService {
-  constructor(private prisma: PrismaService) {}
+export class WebchatService implements OnModuleInit {
+  private readonly logger = new Logger(WebchatService.name);
+  private readonly vaultFilePath = path.join(
+    process.cwd(),
+    '.data',
+    'webchat-vault.json',
+  );
+  private configs: Record<string, any> = {};
+
+  constructor(private readonly prisma: PrismaService) {}
+
+  onModuleInit() {
+    this.loadVault();
+  }
+
+  private get usePrisma(): boolean {
+    return this.prisma.isDatabaseConnected;
+  }
+
+  private loadVault() {
+    try {
+      const dir = path.dirname(this.vaultFilePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      if (fs.existsSync(this.vaultFilePath)) {
+        const parsed = JSON.parse(fs.readFileSync(this.vaultFilePath, 'utf8'));
+        this.configs = parsed.configs || {};
+      }
+    } catch (err: any) {
+      this.logger.warn(`Failed to load webchat vault: ${err.message}`);
+    }
+  }
+
+  private persistVault() {
+    try {
+      const dir = path.dirname(this.vaultFilePath);
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+      const tempPath = `${this.vaultFilePath}.tmp`;
+      fs.writeFileSync(
+        tempPath,
+        JSON.stringify({ configs: this.configs }, null, 2),
+        'utf8',
+      );
+      fs.renameSync(tempPath, this.vaultFilePath);
+    } catch (err: any) {
+      this.logger.warn(`Failed to persist webchat vault: ${err.message}`);
+    }
+  }
 
   async getConfig(botId: string) {
-    let config = await this.prisma.webchatConfig.findUnique({
-      where: { botId },
-    });
+    if (this.usePrisma) {
+      try {
+        let config = await this.prisma.webchatConfig.findUnique({
+          where: { botId },
+        });
 
-    if (!config) {
-      config = await this.prisma.webchatConfig.create({
-        data: { botId },
-      });
+        if (!config) {
+          config = await this.prisma.webchatConfig.create({
+            data: { botId },
+          });
+        }
+
+        return config;
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
     }
 
-    return config;
+    if (!this.configs[botId]) {
+      this.configs[botId] = {
+        id: crypto.randomUUID(),
+        botId,
+        botName: 'AgentOS Assistant',
+        botAvatar: '',
+        botTagline: 'Next-Gen Autonomous Agent',
+        greetingMessage: 'Hello! How can I assist you today?',
+        composerPlaceholder: 'Type a message...',
+        themeMode: 'dark',
+        primaryColor: '#a53231',
+        userBubbleColor: '#a53231',
+        botBubbleColor: '#18181b',
+        borderRadius: 'rounded-2xl',
+        fontFamily: 'Inter',
+        fontSize: '14px',
+        windowWidth: 400,
+        windowHeight: 640,
+        launcherPosition: 'bottom-right',
+        launcherStyle: 'pill',
+        launcherLabel: 'Chat with AI',
+        showUnreadBadge: true,
+        soundEffects: true,
+        enableVoiceInput: true,
+        customCss: '',
+        updatedAt: new Date().toISOString(),
+      };
+      this.persistVault();
+    }
+
+    return this.configs[botId];
   }
 
   async updateConfig(botId: string, patch: any) {
-    return this.prisma.webchatConfig.upsert({
-      where: { botId },
-      update: patch,
-      create: { botId, ...patch },
-    });
+    if (this.usePrisma) {
+      try {
+        return await this.prisma.webchatConfig.upsert({
+          where: { botId },
+          update: patch,
+          create: { botId, ...patch },
+        });
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    const current = await this.getConfig(botId);
+    const updated = {
+      ...current,
+      ...patch,
+      botId,
+      updatedAt: new Date().toISOString(),
+    };
+    this.configs[botId] = updated;
+    this.persistVault();
+    return updated;
   }
 
   generateWidgetJs(botId: string, host: string): string {
@@ -54,4 +161,3 @@ export class WebchatService {
     `.trim();
   }
 }
-

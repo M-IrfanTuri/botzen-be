@@ -24,7 +24,7 @@ Thumbs.db
 .vscode/
 *.suo
 *.ntvs*
-*.njsproj
+*.njsproj       
 *.sln
 *.sw?
 

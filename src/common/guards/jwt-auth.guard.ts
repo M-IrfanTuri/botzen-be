@@ -2,7 +2,6 @@ import {
   ExecutionContext,
   Injectable,
   UnauthorizedException,
-  Logger,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { AuthGuard } from '@nestjs/passport';
@@ -11,8 +10,6 @@ import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
 @Injectable()
 export class JwtAuthGuard extends AuthGuard('jwt') {
-  private readonly logger = new Logger(JwtAuthGuard.name);
-
   constructor(
     private reflector: Reflector,
     private configService: ConfigService,
@@ -33,25 +30,17 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     const request = context.switchToHttp().getRequest();
     const authHeader = request.headers?.authorization;
 
-    if (!authHeader) {
-      const nodeEnv = this.configService.get<string>('NODE_ENV') || 'development';
-      const requireAuth = this.configService.get<string>('REQUIRE_AUTH') === 'true';
-
-      if (nodeEnv !== 'production' && !requireAuth) {
-        // Safe development fallback when running in local development mode
-        request.user = {
-          id: 'demo-user',
-          email: 'developer@agentos.internal',
-          name: 'AgentOS Developer',
-          role: 'Workspace Owner',
-          activeWorkspaceId: 'default-workspace',
-        };
-        return true;
-      }
-
-      throw new UnauthorizedException('Authorization Bearer token is required');
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      throw new UnauthorizedException('Authentication required: Bearer token is missing');
     }
 
     return super.canActivate(context);
+  }
+
+  handleRequest(err: any, user: any) {
+    if (err || !user) {
+      throw err || new UnauthorizedException('Invalid, expired, or revoked access token');
+    }
+    return user;
   }
 }

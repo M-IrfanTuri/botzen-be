@@ -1,25 +1,28 @@
-import { IsOptional, IsString } from 'class-validator';
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { IsOptional, IsString, IsIn } from 'class-validator';
 
 export class BotQueryDto {
-  @ApiPropertyOptional({ example: 'default-workspace' })
-  @IsString()
   @IsOptional()
+  @IsString()
   workspaceId?: string;
 
-  @ApiPropertyOptional({ example: 'support' })
-  @IsString()
   @IsOptional()
+  @IsString()
   search?: string;
 
-  @ApiPropertyOptional({ example: 'CUSTOMER_SUPPORT' })
-  @IsString()
   @IsOptional()
+  @IsString()
   category?: string;
 
-  @ApiPropertyOptional({ example: 'PUBLISHED' })
-  @IsString()
   @IsOptional()
+  @IsString()
   status?: string;
-}
 
+  @IsOptional()
+  @IsString()
+  channel?: string;
+
+  @IsOptional()
+  @IsString()
+  @IsIn(['edited', 'traffic', 'csat', 'name'])
+  sortBy?: 'edited' | 'traffic' | 'csat' | 'name';
+}

@@ -1,15 +1,13 @@
-import { IsIn, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsString, IsNotEmpty, IsOptional, IsIn } from 'class-validator';
 
 export class UpgradePlanDto {
-  @ApiProperty({ enum: ['Starter', 'Pro Growth', 'Enterprise Scale'], example: 'Pro Growth' })
-  @IsIn(['Starter', 'Pro Growth', 'Enterprise Scale'])
+  @IsString()
   @IsNotEmpty()
-  plan: string;
+  @IsIn(['Starter', 'Pro Growth', 'Enterprise Scale'])
+  plan: 'Starter' | 'Pro Growth' | 'Enterprise Scale';
 
-  @ApiPropertyOptional({ enum: ['monthly', 'yearly'], example: 'monthly' })
-  @IsIn(['monthly', 'yearly'])
   @IsOptional()
-  billingCycle?: string;
+  @IsString()
+  @IsIn(['monthly', 'yearly'])
+  billingCycle?: 'monthly' | 'yearly';
 }
-

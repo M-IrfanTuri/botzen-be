@@ -61,17 +61,79 @@ enum Sentiment {
 // ------------------------------------------
 
 model User {
-  id           String            @id @default(uuid())
-  email        String            @unique
-  passwordHash String
-  name         String
-  avatarUrl    String?
-  role         String            @default("Workspace Owner")
-  organization String?           @default("Easezen Solutions")
-  createdAt    DateTime          @default(now())
-  updatedAt    DateTime          @updatedAt
+  id                  String               @id @default(uuid())
+  email               String               @unique
+  passwordHash        String
+  name                String
+  avatarUrl           String?
+  role                String               @default("Workspace Owner")
+  organization        String?              @default("Easezen Solutions")
+  emailVerified       Boolean              @default(false)
+  twoFactorEnabled    Boolean              @default(false)
+  failedLoginAttempts Int                  @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  lastLoginIp         String?
+  passwordChangedAt   DateTime             @default(now())
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
 
-  memberships  WorkspaceMember[]
+  memberships         WorkspaceMember[]
+  sessions            AuthSession[]
+  resetTokens         PasswordResetToken[]
+  auditLogs           AuthAuditLog[]
+}
+
+model AuthSession {
+  id               String    @id @default(uuid())
+  userId           String
+  refreshTokenHash String    @unique
+  tokenFamily      String
+  userAgent        String?
+  deviceName       String    @default("Unknown Device")
+  deviceType       String    @default("desktop") // desktop, mobile, tablet
+  ipAddress        String?
+  rememberMe       Boolean   @default(false)
+  lastActiveAt     DateTime  @default(now())
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  revokedReason    String?
+  createdAt        DateTime  @default(now())
+
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenFamily])
+}
+
+model PasswordResetToken {
+  id          String    @id @default(uuid())
+  userId      String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  requestedIp String?
+  createdAt   DateTime  @default(now())
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuthAuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  email     String?
+  event     String
+  ipAddress String?
+  userAgent String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([email])
 }
 
 model Workspace {

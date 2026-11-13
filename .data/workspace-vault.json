@@ -1,0 +1,322 @@
+{
+  "usages": [
+    {
+      "id": "9a786fdf-f1d3-4870-9f1a-10f22bdc553a",
+      "workspaceId": "6281890a-7110-49ed-8336-651cc74c1956",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 1,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-13T11:33:11.426Z"
+    }
+  ],
+  "bots": [
+    {
+      "id": "b6978161-c85f-4dea-9c7c-29a6a5a910e5",
+      "workspaceId": "6281890a-7110-49ed-8336-651cc74c1956",
+      "name": "Kashan",
+      "slug": "kashan-mweweetc",
+      "description": "Hello",
+      "status": "DRAFT",
+      "category": "SALES_AND_LEADS",
+      "avatarColor": "from-[#a53231] to-[#8a2828]",
+      "avatarIcon": "Headphones",
+      "version": "v1.0.0",
+      "channels": [
+        "webchat",
+        "zendesk",
+        "whatsapp"
+      ],
+      "isAutonomous": true,
+      "instructions": null,
+      "createdAt": "2026-11-13T11:33:11.426Z",
+      "updatedAt": "2026-11-13T11:33:11.426Z"
+    }
+  ],
+  "analytics": [
+    {
+      "id": "0218c6c6-bd92-4b4a-b72b-89c49b4ca65e",
+      "botId": "b6978161-c85f-4dea-9c7c-29a6a5a910e5",
+      "totalSessions30d": 0,
+      "containmentRate": 0,
+      "handoffCount": 0,
+      "avgCsat": 0,
+      "totalMessages": 0,
+      "fallbackRate": 0,
+      "costUsd": 0,
+      "updatedAt": "2026-11-13T11:33:11.426Z"
+    }
+  ],
+  "flows": [
+    {
+      "id": "adc572dc-6542-41ac-9226-6fbb049399ff",
+      "botId": "b6978161-c85f-4dea-9c7c-29a6a5a910e5",
+      "name": "Main Conversation Flow",
+      "description": "24/7 Customer Support RAG pipeline with order lookup and Zendesk escalation.",
+      "isDefault": true,
+      "currentVersion": 1,
+      "nodes": [
+        {
+          "id": "node-start",
+          "type": "startNode",
+          "position": {
+            "x": 80,
+            "y": 200
+          },
+          "data": {
+            "label": "Start Trigger",
+            "triggerType": "Conversation Opened"
+          }
+        },
+        {
+          "id": "node-welcome",
+          "type": "messageNode",
+          "position": {
+            "x": 380,
+            "y": 180
+          },
+          "data": {
+            "label": "Welcome & Triage",
+            "message": "Welcome to Kashan! How can I help you with your account or order today?"
+          }
+        },
+        {
+          "id": "node-capture",
+          "type": "captureNode",
+          "position": {
+            "x": 700,
+            "y": 180
+          },
+          "data": {
+            "label": "Capture Inquiry",
+            "variableName": "user_query",
+            "entityType": "Raw Text",
+            "prompt": "Please describe your question or share your order number."
+          }
+        },
+        {
+          "id": "node-rag",
+          "type": "knowledgeNode",
+          "position": {
+            "x": 1020,
+            "y": 140
+          },
+          "data": {
+            "label": "Knowledge Base RAG",
+            "queryVariable": "user_query",
+            "topK": 4,
+            "confidenceThreshold": 0.78
+          }
+        },
+        {
+          "id": "node-ai-router",
+          "type": "aiTaskNode",
+          "position": {
+            "x": 1340,
+            "y": 180
+          },
+          "data": {
+            "label": "Resolution Synthesizer",
+            "model": "gpt-4o",
+            "temperature": 0.2,
+            "systemPrompt": "You are Kashan, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+            "outputVariable": "ai_resolution_summary"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-start-welcome",
+          "source": "node-start",
+          "target": "node-welcome",
+          "animated": true
+        },
+        {
+          "id": "e-welcome-capture",
+          "source": "node-welcome",
+          "target": "node-capture"
+        },
+        {
+          "id": "e-capture-rag",
+          "source": "node-capture",
+          "target": "node-rag"
+        },
+        {
+          "id": "e-rag-ai",
+          "source": "node-rag",
+          "target": "node-ai-router",
+          "animated": true
+        }
+      ],
+      "variables": [
+        {
+          "id": "var-user-query",
+          "name": "user_query",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Latest message received from the user"
+        },
+        {
+          "id": "var-user-email",
+          "name": "user_email",
+          "scope": "user",
+          "type": "string",
+          "value": "",
+          "description": "Verified customer email address"
+        },
+        {
+          "id": "var-ai-summary",
+          "name": "ai_resolution_summary",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Generated resolution or handoff summary"
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-11-13T11:33:11.426Z",
+      "updatedAt": "2026-11-13T11:33:11.426Z",
+      "versions": [
+        {
+          "id": "43eb29f3-5c7d-4413-8e25-52cfcc02a144",
+          "flowId": "adc572dc-6542-41ac-9226-6fbb049399ff",
+          "versionNumber": 1,
+          "label": "v1.0.0 - Initial Architecture",
+          "author": "Quisquam itaque voluptas nihil sequi",
+          "notes": "Provisioned initial conversation flow.",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "startNode",
+              "position": {
+                "x": 80,
+                "y": 200
+              },
+              "data": {
+                "label": "Start Trigger",
+                "triggerType": "Conversation Opened"
+              }
+            },
+            {
+              "id": "node-welcome",
+              "type": "messageNode",
+              "position": {
+                "x": 380,
+                "y": 180
+              },
+              "data": {
+                "label": "Welcome & Triage",
+                "message": "Welcome to Kashan! How can I help you with your account or order today?"
+              }
+            },
+            {
+              "id": "node-capture",
+              "type": "captureNode",
+              "position": {
+                "x": 700,
+                "y": 180
+              },
+              "data": {
+                "label": "Capture Inquiry",
+                "variableName": "user_query",
+                "entityType": "Raw Text",
+                "prompt": "Please describe your question or share your order number."
+              }
+            },
+            {
+              "id": "node-rag",
+              "type": "knowledgeNode",
+              "position": {
+                "x": 1020,
+                "y": 140
+              },
+              "data": {
+                "label": "Knowledge Base RAG",
+                "queryVariable": "user_query",
+                "topK": 4,
+                "confidenceThreshold": 0.78
+              }
+            },
+            {
+              "id": "node-ai-router",
+              "type": "aiTaskNode",
+              "position": {
+                "x": 1340,
+                "y": 180
+              },
+              "data": {
+                "label": "Resolution Synthesizer",
+                "model": "gpt-4o",
+                "temperature": 0.2,
+                "systemPrompt": "You are Kashan, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+                "outputVariable": "ai_resolution_summary"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-start-welcome",
+              "source": "node-start",
+              "target": "node-welcome",
+              "animated": true
+            },
+            {
+              "id": "e-welcome-capture",
+              "source": "node-welcome",
+              "target": "node-capture"
+            },
+            {
+              "id": "e-capture-rag",
+              "source": "node-capture",
+              "target": "node-rag"
+            },
+            {
+              "id": "e-rag-ai",
+              "source": "node-rag",
+              "target": "node-ai-router",
+              "animated": true
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-11-13T11:33:11.426Z"
+        }
+      ]
+    }
+  ]
+}

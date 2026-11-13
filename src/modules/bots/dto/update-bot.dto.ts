@@ -1,42 +1,57 @@
-import { IsEnum, IsOptional, IsString } from 'class-validator';
-import { ApiPropertyOptional } from '@nestjs/swagger';
-import { BotCategoryEnum } from './create-bot.dto';
-
-export enum BotStatusEnum {
-  DRAFT = 'DRAFT',
-  PUBLISHED = 'PUBLISHED',
-  PAUSED = 'PAUSED',
-}
+import {
+  IsString,
+  IsOptional,
+  IsArray,
+  IsBoolean,
+  MaxLength,
+  MinLength,
+} from 'class-validator';
+import { Transform } from 'class-transformer';
 
 export class UpdateBotDto {
-  @ApiPropertyOptional({ example: 'Customer Support Bot Pro' })
-  @IsString()
   @IsOptional()
+  @IsString()
+  @MinLength(2, { message: 'Agent name must be at least 2 characters' })
+  @MaxLength(80, { message: 'Agent name cannot exceed 80 characters' })
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   name?: string;
 
-  @ApiPropertyOptional({ example: 'Updated bot description' })
-  @IsString()
   @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
   description?: string;
 
-  @ApiPropertyOptional({ enum: BotStatusEnum, example: BotStatusEnum.PUBLISHED })
-  @IsEnum(BotStatusEnum)
   @IsOptional()
-  status?: BotStatusEnum;
-
-  @ApiPropertyOptional({ enum: BotCategoryEnum })
-  @IsEnum(BotCategoryEnum)
-  @IsOptional()
-  category?: BotCategoryEnum;
-
-  @ApiPropertyOptional()
   @IsString()
+  status?: string; // 'Published' | 'Draft' | 'Paused' | 'PUBLISHED' | 'DRAFT' | 'PAUSED'
+
   @IsOptional()
+  @IsString()
+  category?: string;
+
+  @IsOptional()
+  @IsString()
   avatarColor?: string;
 
-  @ApiPropertyOptional()
-  @IsString()
   @IsOptional()
+  @IsString()
   avatarIcon?: string;
-}
 
+  @IsOptional()
+  @IsString()
+  version?: string;
+
+  @IsOptional()
+  @IsArray()
+  @IsString({ each: true })
+  channels?: string[];
+
+  @IsOptional()
+  @IsBoolean()
+  isAutonomous?: boolean;
+
+  @IsOptional()
+  @IsString()
+  instructions?: string;
+}

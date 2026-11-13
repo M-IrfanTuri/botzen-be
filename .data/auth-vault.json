@@ -1,0 +1,130 @@
+{
+  "users": [
+    {
+      "id": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "email": "qyjosado@mailinator.com",
+      "passwordHash": "$2b$12$n6UiFgnSjkBKvSX939UKv.ldTrp8W.QuCN2ETLmAQ7MES0FAkzasi",
+      "name": "Quisquam itaque voluptas nihil sequi",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "Id sit iure aut pariatur Sed dolore est nulla dolores nisi dolor officiis officiis fugit nesciunt",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-13T11:32:33.639Z",
+      "lastLoginIp": "::1",
+      "passwordChangedAt": "2026-11-13T10:51:01.556Z",
+      "createdAt": "2026-11-13T10:51:01.556Z",
+      "updatedAt": "2026-11-13T11:32:33.640Z"
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "6281890a-7110-49ed-8336-651cc74c1956",
+      "name": "Id sit iure aut pariatur Sed dolore est nulla dolores nisi dolor officiis officiis fugit nesciunt",
+      "slug": "id-sit-iure-aut-pariatur-sed-dolore-est--d8e6df04",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-13T10:51:01.556Z",
+      "updatedAt": "2026-11-13T10:51:01.556Z"
+    }
+  ],
+  "members": [
+    {
+      "id": "f9598693-705b-4926-924d-96ae9c2f588b",
+      "workspaceId": "6281890a-7110-49ed-8336-651cc74c1956",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "name": "Quisquam itaque voluptas nihil sequi",
+      "email": "qyjosado@mailinator.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-13T10:51:01.556Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "89cbff76-2491-4ef5-acdd-699c5f82874e",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "refreshTokenHash": "704c6e6023b9ca41cc5f2ec427eb791bbcd3aa9f140f1479b3c1aad01a1938ff",
+      "tokenFamily": "2c2ff16b-46e9-48d3-b09f-7eba1f9cd8ad",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T11:12:38.681Z",
+      "expiresAt": "2026-12-13T11:12:38.681Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-13T10:51:01.596Z"
+    },
+    {
+      "id": "7b82bcd9-ee6a-4533-8361-5303b657225c",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "refreshTokenHash": "708ec13c6631fc09615b8810eae7ec84a3c0954c4fb3c6c84c4027482fbeacd0",
+      "tokenFamily": "4c208571-7b12-466a-8f2d-e2f35a29a152",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": false,
+      "lastActiveAt": "2026-11-13T11:32:33.650Z",
+      "expiresAt": "2026-11-20T11:32:33.649Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-13T11:32:33.650Z"
+    }
+  ],
+  "resetTokens": [],
+  "auditLogs": [
+    {
+      "id": "f503f8a7-132f-451a-9784-391de1f1c428",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "email": "qyjosado@mailinator.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "6281890a-7110-49ed-8336-651cc74c1956",
+        "organization": "Id sit iure aut pariatur Sed dolore est nulla dolores nisi dolor officiis officiis fugit nesciunt"
+      },
+      "createdAt": "2026-11-13T10:51:01.562Z"
+    },
+    {
+      "id": "1b1c0ced-f20b-4043-a3ce-f08a70d6109b",
+      "userId": null,
+      "email": "lerihefal@mailinator.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T11:15:50.417Z"
+    },
+    {
+      "id": "af86f60b-61c0-4dc2-b444-d735135242ce",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "email": "qyjosado@mailinator.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T11:32:33.645Z"
+    },
+    {
+      "id": "e4e1233f-7f68-40c5-abe1-7d817faf47f7",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "email": "qyjosado@mailinator.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "6281890a-7110-49ed-8336-651cc74c1956",
+        "botId": "b6978161-c85f-4dea-9c7c-29a6a5a910e5",
+        "name": "Kashan",
+        "templateId": "tpl-support"
+      },
+      "createdAt": "2026-11-13T11:33:11.430Z"
+    }
+  ]
+}
