@@ -194,7 +194,7 @@ export const BOT_TEMPLATES_CATALOG: BotTemplateDefinition[] = [
     description:
       'Deflects 80%+ of Tier-1 tickets using RAG Knowledge Bases, collects order IDs, and escalates complex cases to live Zendesk agents with full context.',
     category: 'Customer Support',
-    nodesCount: 16,
+    nodesCount: 5,
     channels: ['webchat', 'zendesk', 'whatsapp'],
     featured: true,
     avatarColor: 'from-[#a53231] to-[#8a2828]',
@@ -206,7 +206,7 @@ export const BOT_TEMPLATES_CATALOG: BotTemplateDefinition[] = [
     description:
       'Qualifies inbound visitors on budget, authority, and timeline, enriches company firmographics via webhook, and books discovery calls automatically.',
     category: 'Sales & Leads',
-    nodesCount: 12,
+    nodesCount: 4,
     channels: ['webchat', 'slack'],
     featured: true,
     avatarColor: 'from-[#2563eb] to-[#1d4ed8]',
@@ -218,7 +218,7 @@ export const BOT_TEMPLATES_CATALOG: BotTemplateDefinition[] = [
     description:
       'Pure autonomous knowledge agent grounded strictly on your uploaded PDFs, URLs, and Notion docs with zero-hallucination citation guardrails.',
     category: 'AI Assistant',
-    nodesCount: 8,
+    nodesCount: 3,
     channels: ['webchat', 'slack'],
     avatarColor: 'from-[#0d9488] to-[#0f766e]',
     avatarIcon: 'BookOpen',
@@ -229,7 +229,7 @@ export const BOT_TEMPLATES_CATALOG: BotTemplateDefinition[] = [
     description:
       'Authenticates customers via OTP, queries Shopify/ERP order status in real time, and processes instant return labels on WhatsApp.',
     category: 'E-Commerce',
-    nodesCount: 19,
+    nodesCount: 3,
     channels: ['whatsapp', 'webchat'],
     avatarColor: 'from-[#16a34a] to-[#15803d]',
     avatarIcon: 'ShoppingBag',
@@ -240,7 +240,7 @@ export const BOT_TEMPLATES_CATALOG: BotTemplateDefinition[] = [
     description:
       'Start from a clean slate with a pre-configured Start Trigger, User Input Capture, and Autonomous LLM Router.',
     category: 'AI Assistant',
-    nodesCount: 4,
+    nodesCount: 3,
     channels: ['webchat'],
     avatarColor: 'from-[#4f46e5] to-[#4338ca]',
     avatarIcon: 'Bot',
@@ -1504,13 +1504,13 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-start',
             type: 'startNode',
-            position: { x: 80, y: 200 },
+            position: { x: 80, y: 180 },
             data: { label: 'Start Trigger', triggerType: 'Conversation Opened' },
           },
           {
             id: 'node-welcome',
             type: 'messageNode',
-            position: { x: 380, y: 180 },
+            position: { x: 500, y: 180 },
             data: {
               label: 'Welcome & Triage',
               message: `Welcome to ${botName}! How can I help you with your account or order today?`,
@@ -1519,7 +1519,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-capture',
             type: 'captureNode',
-            position: { x: 700, y: 180 },
+            position: { x: 920, y: 180 },
             data: {
               label: 'Capture Inquiry',
               variableName: 'user_query',
@@ -1530,7 +1530,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-rag',
             type: 'knowledgeNode',
-            position: { x: 1020, y: 140 },
+            position: { x: 1340, y: 180 },
             data: {
               label: 'Knowledge Base RAG',
               queryVariable: 'user_query',
@@ -1541,7 +1541,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-ai-router',
             type: 'aiTaskNode',
-            position: { x: 1340, y: 180 },
+            position: { x: 1760, y: 180 },
             data: {
               label: 'Resolution Synthesizer',
               model: 'gpt-4o',
@@ -1587,13 +1587,13 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-start',
             type: 'startNode',
-            position: { x: 80, y: 200 },
+            position: { x: 80, y: 180 },
             data: { label: 'Inbound Visitor', triggerType: 'Conversation Opened' },
           },
           {
             id: 'node-greeting',
             type: 'messageNode',
-            position: { x: 380, y: 180 },
+            position: { x: 500, y: 180 },
             data: {
               label: 'Executive Greeting',
               message: `Hi there! I'm ${botName}. Are you exploring solutions for your team or looking to book a tailored product walkthrough?`,
@@ -1602,7 +1602,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-capture-email',
             type: 'captureNode',
-            position: { x: 700, y: 180 },
+            position: { x: 920, y: 180 },
             data: {
               label: 'Capture Work Email',
               variableName: 'user_email',
@@ -1613,7 +1613,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           {
             id: 'node-qualify',
             type: 'aiTaskNode',
-            position: { x: 1040, y: 180 },
+            position: { x: 1340, y: 180 },
             data: {
               label: 'BANT Lead Scorer',
               model: 'gpt-4o',
@@ -1652,7 +1652,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
         {
           id: 'node-start',
           type: 'entryNode',
-          position: { x: 100, y: 180 },
+          position: { x: 80, y: 180 },
           data: {
             label: 'Start Trigger',
             isEntry: true,
@@ -1664,7 +1664,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
         {
           id: 'node-welcome',
           type: 'standardNode',
-          position: { x: 430, y: 160 },
+          position: { x: 500, y: 180 },
           data: {
             label: 'Welcome Greeting',
             category: 'flow',
@@ -1685,7 +1685,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
         {
           id: 'node-ai',
           type: 'autonomousNode',
-          position: { x: 780, y: 150 },
+          position: { x: 920, y: 180 },
           data: {
             label: 'Autonomous AI Agent',
             category: 'ai',

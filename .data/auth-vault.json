@@ -35,6 +35,60 @@
       "passwordChangedAt": "2026-11-13T11:39:20.061Z",
       "createdAt": "2026-11-13T11:39:20.061Z",
       "updatedAt": "2026-11-13T13:56:19.724Z"
+    },
+    {
+      "id": "51392670-9eda-4298-af2d-60509e588304",
+      "email": "qa_1794580300@example.com",
+      "passwordHash": "$2b$12$Vta37Xg2IxCksqW4KnTb9OqMx1hedQn822QBCappBYK0CZMSNjjwm",
+      "name": "Test QA User",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "QA Test Org",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-13T14:32:04.838Z",
+      "lastLoginIp": null,
+      "passwordChangedAt": "2026-11-13T14:32:04.838Z",
+      "createdAt": "2026-11-13T14:32:04.838Z",
+      "updatedAt": "2026-11-13T14:32:04.838Z"
+    },
+    {
+      "id": "940113ab-d888-4e0e-9982-9bea21acba7a",
+      "email": "qa_retest_1794581430@example.com",
+      "passwordHash": "$2b$12$O7gm2GuH1BJJdJgMV0aC7OQxxUPqbtKsEa46/Fm5wP96bkjEZ8lNC",
+      "name": "QA Retest User",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "QA Retest Org",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-13T14:55:26.501Z",
+      "lastLoginIp": null,
+      "passwordChangedAt": "2026-11-13T14:55:26.501Z",
+      "createdAt": "2026-11-13T14:55:26.501Z",
+      "updatedAt": "2026-11-13T14:55:26.501Z"
+    },
+    {
+      "id": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "email": "qa_20261113_1958@example.com",
+      "passwordHash": "$2b$12$U/Y9HyLdLBNiB0E/OpOztep8MR5PsKvTjhWaK8Xe8W6fM2P9Sbfqy",
+      "name": "QA ReTest User",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "QA ReTest Org",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-13T15:22:48.949Z",
+      "lastLoginIp": "::1",
+      "passwordChangedAt": "2026-11-13T14:58:09.989Z",
+      "createdAt": "2026-11-13T14:58:09.989Z",
+      "updatedAt": "2026-11-13T15:22:48.950Z"
     }
   ],
   "workspaces": [
@@ -64,6 +118,33 @@
       "billingCycle": "monthly",
       "createdAt": "2026-11-13T13:29:42.142Z",
       "updatedAt": "2026-11-13T13:29:42.142Z"
+    },
+    {
+      "id": "434aebc9-c9cc-4ca1-a151-e8701761558b",
+      "name": "QA Test Org",
+      "slug": "qa-test-org-ccc5d096",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-13T14:32:04.838Z",
+      "updatedAt": "2026-11-13T14:32:04.838Z"
+    },
+    {
+      "id": "05b6fa5a-d7dc-4a94-8121-7252e150757d",
+      "name": "QA Retest Org",
+      "slug": "qa-retest-org-90d8da1f",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-13T14:55:26.501Z",
+      "updatedAt": "2026-11-13T14:55:26.501Z"
+    },
+    {
+      "id": "555b2a20-dfcc-4639-8853-846302903506",
+      "name": "QA ReTest Org",
+      "slug": "qa-retest-org-1cd61343",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-13T14:58:09.989Z",
+      "updatedAt": "2026-11-13T14:58:09.989Z"
     }
   ],
   "members": [
@@ -96,6 +177,36 @@
       "role": "OWNER",
       "status": "Active",
       "joinedDate": "2026-11-13T13:29:42.142Z"
+    },
+    {
+      "id": "be42b6ee-8314-4272-9319-9b1dd7aafee9",
+      "workspaceId": "434aebc9-c9cc-4ca1-a151-e8701761558b",
+      "userId": "51392670-9eda-4298-af2d-60509e588304",
+      "name": "Test QA User",
+      "email": "qa_1794580300@example.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-13T14:32:04.838Z"
+    },
+    {
+      "id": "753ba531-d454-44f9-80af-872c260a4c5e",
+      "workspaceId": "05b6fa5a-d7dc-4a94-8121-7252e150757d",
+      "userId": "940113ab-d888-4e0e-9982-9bea21acba7a",
+      "name": "QA Retest User",
+      "email": "qa_retest_1794581430@example.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-13T14:55:26.501Z"
+    },
+    {
+      "id": "cce45783-269d-4af1-87c6-e99c362c6c8a",
+      "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "name": "QA ReTest User",
+      "email": "qa_20261113_1958@example.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-13T14:58:09.989Z"
     }
   ],
   "sessions": [
@@ -182,18 +293,82 @@
     {
       "id": "c5c5dbed-eb72-45fe-9f2c-0f946be7fd6c",
       "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
-      "refreshTokenHash": "0d99448b0655e94349b05c83ba61b43c8919621ee9d649bff4819995e586bebf",
+      "refreshTokenHash": "636f468dfaacea83e14beb0124166e50d70b37ae8f6f4bd18922096133007fe6",
       "tokenFamily": "ab111e9d-af40-4152-ac1b-b6c775690d47",
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
       "deviceName": "Windows PC • Chrome",
       "deviceType": "desktop",
       "ipAddress": "::1",
       "rememberMe": true,
-      "lastActiveAt": "2026-11-13T14:12:39.155Z",
-      "expiresAt": "2026-12-13T14:12:39.155Z",
+      "lastActiveAt": "2026-11-13T14:29:15.397Z",
+      "expiresAt": "2026-12-13T14:29:15.397Z",
+      "revokedAt": "2026-11-13T14:31:24.898Z",
+      "revokedReason": "User logged out",
+      "createdAt": "2026-11-13T13:56:19.763Z"
+    },
+    {
+      "id": "d18cb4c2-4fb7-4d10-95aa-047eb1afec59",
+      "userId": "51392670-9eda-4298-af2d-60509e588304",
+      "refreshTokenHash": "7b2df2311a19da8bc13e60cf9a17f731b7421d22e7116eaafec5669bebdc6495",
+      "tokenFamily": "0782e9f6-dfe7-4747-b754-1c33886e930b",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T14:32:04.842Z",
+      "expiresAt": "2026-12-13T14:32:04.841Z",
       "revokedAt": null,
       "revokedReason": null,
-      "createdAt": "2026-11-13T13:56:19.763Z"
+      "createdAt": "2026-11-13T14:32:04.842Z"
+    },
+    {
+      "id": "3252ccad-fde0-4e4d-a125-99cf16783b97",
+      "userId": "940113ab-d888-4e0e-9982-9bea21acba7a",
+      "refreshTokenHash": "7840f34a81b63059b619b975a39ae70adf7da8b8fc39df5f3d8d2ea5e26b75a7",
+      "tokenFamily": "74afbca7-b770-4bfc-bffa-b5cf27a4b020",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T14:55:26.530Z",
+      "expiresAt": "2026-12-13T14:55:26.529Z",
+      "revokedAt": "2026-11-13T14:57:45.369Z",
+      "revokedReason": "User logged out",
+      "createdAt": "2026-11-13T14:55:26.530Z"
+    },
+    {
+      "id": "9bce8e04-815d-4a38-b886-ffcfaddee6bd",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "refreshTokenHash": "2f906f6491519ac4b06f8f43e8649681af2b3c86ad483fe1ab910a7293d195c7",
+      "tokenFamily": "bc6c204a-0201-486c-a781-f1722b2c3517",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T15:15:49.391Z",
+      "expiresAt": "2026-12-13T15:15:49.391Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-13T14:58:10.002Z"
+    },
+    {
+      "id": "4333ff5e-82a0-47b9-af32-fca305cab668",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "refreshTokenHash": "b7c81b4a39d1daf323b0428fe48cb107695e9e95f3c9b6c124e3fea9c02f00f1",
+      "tokenFamily": "7fa21842-c0b9-4ab5-93f3-56467643d73d",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T15:22:48.963Z",
+      "expiresAt": "2026-12-13T15:22:48.962Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-13T15:22:48.963Z"
     }
   ],
   "resetTokens": [],
@@ -442,6 +617,167 @@
         "templateId": "tpl-blank"
       },
       "createdAt": "2026-11-13T14:25:06.949Z"
+    },
+    {
+      "id": "5d05ee6a-9805-4e7a-b49b-d1f557dde91d",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": null,
+      "event": "LOGOUT",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "sessionId": "c5c5dbed-eb72-45fe-9f2c-0f946be7fd6c"
+      },
+      "createdAt": "2026-11-13T14:31:24.899Z"
+    },
+    {
+      "id": "f5eef02b-30f3-4484-ac1f-84f58ab3ab6b",
+      "userId": "51392670-9eda-4298-af2d-60509e588304",
+      "email": "qa_1794580300@example.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "434aebc9-c9cc-4ca1-a151-e8701761558b",
+        "organization": "QA Test Org"
+      },
+      "createdAt": "2026-11-13T14:32:04.840Z"
+    },
+    {
+      "id": "afdd7891-e728-4164-bba3-e2acbbf2f353",
+      "userId": "51392670-9eda-4298-af2d-60509e588304",
+      "email": "qa_1794580300@example.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "434aebc9-c9cc-4ca1-a151-e8701761558b",
+        "botId": "13bc0a1a-d7a5-4f65-be79-de6a9392aabe",
+        "name": "QA Support Bot",
+        "templateId": "tpl-support"
+      },
+      "createdAt": "2026-11-13T14:32:36.824Z"
+    },
+    {
+      "id": "375eca25-e742-4137-ab93-3f16e77561c5",
+      "userId": "51392670-9eda-4298-af2d-60509e588304",
+      "email": "qa_1794580300@example.com",
+      "event": "BOT_DELETED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "434aebc9-c9cc-4ca1-a151-e8701761558b",
+        "botId": "13bc0a1a-d7a5-4f65-be79-de6a9392aabe",
+        "name": "QA Support Bot"
+      },
+      "createdAt": "2026-11-13T14:34:19.883Z"
+    },
+    {
+      "id": "960c3c62-bf0c-44e7-872d-be58f408ad51",
+      "userId": "940113ab-d888-4e0e-9982-9bea21acba7a",
+      "email": "qa_retest_1794581430@example.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "05b6fa5a-d7dc-4a94-8121-7252e150757d",
+        "organization": "QA Retest Org"
+      },
+      "createdAt": "2026-11-13T14:55:26.511Z"
+    },
+    {
+      "id": "a4cabe42-bec3-4a41-8d11-10b3be8a05dd",
+      "userId": "940113ab-d888-4e0e-9982-9bea21acba7a",
+      "email": "qa_retest_1794581430@example.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "05b6fa5a-d7dc-4a94-8121-7252e150757d",
+        "botId": "e25368c3-d9d0-44c6-8915-e0eb468ed84d",
+        "name": "QA Retest Bot",
+        "templateId": "tpl-support"
+      },
+      "createdAt": "2026-11-13T14:56:42.171Z"
+    },
+    {
+      "id": "7a40e59f-baca-44f2-a97e-d39e5bebcdb8",
+      "userId": "940113ab-d888-4e0e-9982-9bea21acba7a",
+      "email": null,
+      "event": "LOGOUT",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "sessionId": "3252ccad-fde0-4e4d-a125-99cf16783b97"
+      },
+      "createdAt": "2026-11-13T14:57:45.374Z"
+    },
+    {
+      "id": "49e7ef14-71f8-4f11-a4ea-b7ff996e13c5",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "email": "qa_20261113_1958@example.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+        "organization": "QA ReTest Org"
+      },
+      "createdAt": "2026-11-13T14:58:09.996Z"
+    },
+    {
+      "id": "0d86e46d-28be-4a3e-b9b2-49232421c387",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "email": "qa_20261113_1958@example.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+        "botId": "f3eb550f-e168-4317-b5c4-d6b75e8ce563",
+        "name": "24/7 Customer Support",
+        "templateId": "tpl-support"
+      },
+      "createdAt": "2026-11-13T14:58:42.151Z"
+    },
+    {
+      "id": "efa1a04f-b582-4ae7-ac15-6747db3ba7c0",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "email": "qa_20261113_1958@example.com",
+      "event": "BOT_DELETED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+        "botId": "f3eb550f-e168-4317-b5c4-d6b75e8ce563",
+        "name": "24/7 Customer Support"
+      },
+      "createdAt": "2026-11-13T15:08:28.574Z"
+    },
+    {
+      "id": "9932fcc7-bc8f-479a-bc92-e25042d679ed",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "email": "qa_20261113_1958@example.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+        "botId": "a728c5ca-dcfa-4085-ae13-393aa521f32e",
+        "name": "QA Bot 2",
+        "templateId": "tpl-support"
+      },
+      "createdAt": "2026-11-13T15:10:47.136Z"
+    },
+    {
+      "id": "d3ba09ae-401e-4d8a-a9ee-628d8f4d52ca",
+      "userId": "0dbc546c-5593-470f-a96d-f16d6beef5fa",
+      "email": "qa_20261113_1958@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-13T15:22:48.958Z"
     }
   ]
 }

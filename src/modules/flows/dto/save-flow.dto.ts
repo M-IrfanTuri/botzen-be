@@ -1,4 +1,5 @@
-import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsNotEmpty, IsObject, IsOptional, IsString } from 'class-validator';
+import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class SaveFlowDto {
@@ -24,18 +25,26 @@ export class SaveFlowDto {
 
   @ApiProperty({ type: [Object], example: [] })
   @IsArray()
-  nodes: any[];
+  @IsObject({ each: true })
+  @Type(() => Object)
+  nodes: Record<string, any>[];
 
   @ApiProperty({ type: [Object], example: [] })
   @IsArray()
-  edges: any[];
+  @IsObject({ each: true })
+  @Type(() => Object)
+  edges: Record<string, any>[];
 
   @ApiProperty({ type: [Object], example: [] })
   @IsArray()
-  variables: any[];
+  @IsObject({ each: true })
+  @Type(() => Object)
+  variables: Record<string, any>[];
 
   @ApiPropertyOptional({ example: { x: 0, y: 0, zoom: 1 } })
+  @IsObject()
   @IsOptional()
-  viewport?: any;
+  @Type(() => Object)
+  viewport?: { x: number; y: number; zoom: number };
 }
 

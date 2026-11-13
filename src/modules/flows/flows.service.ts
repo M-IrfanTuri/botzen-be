@@ -24,7 +24,7 @@ export class FlowsService {
         {
           id: 'node-start',
           type: 'entryNode',
-          position: { x: 100, y: 180 },
+          position: { x: 80, y: 180 },
           data: {
             label: 'Start',
             category: 'flow',
@@ -35,7 +35,7 @@ export class FlowsService {
         {
           id: 'node-welcome',
           type: 'standardNode',
-          position: { x: 420, y: 160 },
+          position: { x: 500, y: 180 },
           data: {
             label: 'Welcome Message',
             category: 'flow',

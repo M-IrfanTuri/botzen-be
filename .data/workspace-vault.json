@@ -44,6 +44,51 @@
       "webhookCallsCount": 0,
       "maxWebhookCalls": 100000,
       "updatedAt": "2026-11-13T13:29:42.153Z"
+    },
+    {
+      "id": "087ef1d7-2e5f-4aaf-9248-8ae9b0eadb07",
+      "workspaceId": "434aebc9-c9cc-4ca1-a151-e8701761558b",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 0,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-13T14:34:19.878Z"
+    },
+    {
+      "id": "815a2032-ec86-4773-b503-57524d52c49f",
+      "workspaceId": "05b6fa5a-d7dc-4a94-8121-7252e150757d",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 1,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-13T14:56:42.168Z"
+    },
+    {
+      "id": "7d6f42a9-42da-4fb8-a45d-954a6dfa39ca",
+      "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 1,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-13T15:10:47.130Z"
     }
   ],
   "bots": [
@@ -86,6 +131,48 @@
       "instructions": null,
       "createdAt": "2026-11-13T14:25:06.947Z",
       "updatedAt": "2026-11-13T14:25:06.947Z"
+    },
+    {
+      "id": "e25368c3-d9d0-44c6-8915-e0eb468ed84d",
+      "workspaceId": "05b6fa5a-d7dc-4a94-8121-7252e150757d",
+      "name": "QA Retest Bot",
+      "slug": "qa-retest-bot-mwf3o4on",
+      "description": "Retesting all Studio and Workspace modules.",
+      "status": "DRAFT",
+      "category": "CUSTOMER_SUPPORT",
+      "avatarColor": "from-[#2563eb] to-[#1d4ed8]",
+      "avatarIcon": "Headphones",
+      "version": "v1.0.0",
+      "channels": [
+        "webchat",
+        "zendesk",
+        "whatsapp"
+      ],
+      "isAutonomous": true,
+      "instructions": null,
+      "createdAt": "2026-11-13T14:56:42.168Z",
+      "updatedAt": "2026-11-13T14:56:42.168Z"
+    },
+    {
+      "id": "a728c5ca-dcfa-4085-ae13-393aa521f32e",
+      "workspaceId": "555b2a20-dfcc-4639-8853-846302903506",
+      "name": "QA Bot 2",
+      "slug": "qa-bot-2-mwf468nu",
+      "description": "Autonomous AI agent built in AgentOS Studio.",
+      "status": "PUBLISHED",
+      "category": "CUSTOMER_SUPPORT",
+      "avatarColor": "from-[#a53231] to-[#8a2828]",
+      "avatarIcon": "Headphones",
+      "version": "v1.2.0",
+      "channels": [
+        "webchat",
+        "zendesk",
+        "whatsapp"
+      ],
+      "isAutonomous": true,
+      "instructions": null,
+      "createdAt": "2026-11-13T15:10:47.130Z",
+      "updatedAt": "2026-11-13T15:11:21.589Z"
     }
   ],
   "analytics": [
@@ -112,6 +199,30 @@
       "fallbackRate": 0,
       "costUsd": 0,
       "updatedAt": "2026-11-13T14:25:06.947Z"
+    },
+    {
+      "id": "9641ec8a-0ec4-4e9a-9e8e-09027ff94022",
+      "botId": "e25368c3-d9d0-44c6-8915-e0eb468ed84d",
+      "totalSessions30d": 0,
+      "containmentRate": 0,
+      "handoffCount": 0,
+      "avgCsat": 0,
+      "totalMessages": 0,
+      "fallbackRate": 0,
+      "costUsd": 0,
+      "updatedAt": "2026-11-13T14:56:42.168Z"
+    },
+    {
+      "id": "d34fc8b3-acde-4536-bafa-602c2dfd8868",
+      "botId": "a728c5ca-dcfa-4085-ae13-393aa521f32e",
+      "totalSessions30d": 0,
+      "containmentRate": 0,
+      "handoffCount": 0,
+      "avgCsat": 0,
+      "totalMessages": 0,
+      "fallbackRate": 0,
+      "costUsd": 0,
+      "updatedAt": "2026-11-13T15:10:47.130Z"
     }
   ],
   "flows": [
@@ -596,6 +707,460 @@
             }
           ],
           "publishedAt": "2026-11-13T14:25:06.947Z"
+        }
+      ]
+    },
+    {
+      "id": "b6f9729b-586a-4201-b8db-a898a48b2874",
+      "botId": "e25368c3-d9d0-44c6-8915-e0eb468ed84d",
+      "name": "Main Conversation Flow",
+      "description": "24/7 Customer Support RAG pipeline with order lookup and Zendesk escalation.",
+      "isDefault": true,
+      "currentVersion": 1,
+      "nodes": [
+        {
+          "id": "node-start",
+          "type": "startNode",
+          "position": {
+            "x": 80,
+            "y": 200
+          },
+          "data": {
+            "label": "Start Trigger",
+            "triggerType": "Conversation Opened"
+          }
+        },
+        {
+          "id": "node-welcome",
+          "type": "messageNode",
+          "position": {
+            "x": 380,
+            "y": 180
+          },
+          "data": {
+            "label": "Welcome & Triage",
+            "message": "Welcome to QA Retest Bot! How can I help you with your account or order today?"
+          }
+        },
+        {
+          "id": "node-capture",
+          "type": "captureNode",
+          "position": {
+            "x": 700,
+            "y": 180
+          },
+          "data": {
+            "label": "Capture Inquiry",
+            "variableName": "user_query",
+            "entityType": "Raw Text",
+            "prompt": "Please describe your question or share your order number."
+          }
+        },
+        {
+          "id": "node-rag",
+          "type": "knowledgeNode",
+          "position": {
+            "x": 1020,
+            "y": 140
+          },
+          "data": {
+            "label": "Knowledge Base RAG",
+            "queryVariable": "user_query",
+            "topK": 4,
+            "confidenceThreshold": 0.78
+          }
+        },
+        {
+          "id": "node-ai-router",
+          "type": "aiTaskNode",
+          "position": {
+            "x": 1340,
+            "y": 180
+          },
+          "data": {
+            "label": "Resolution Synthesizer",
+            "model": "gpt-4o",
+            "temperature": 0.2,
+            "systemPrompt": "You are QA Retest Bot, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+            "outputVariable": "ai_resolution_summary"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-start-welcome",
+          "source": "node-start",
+          "target": "node-welcome",
+          "animated": true
+        },
+        {
+          "id": "e-welcome-capture",
+          "source": "node-welcome",
+          "target": "node-capture"
+        },
+        {
+          "id": "e-capture-rag",
+          "source": "node-capture",
+          "target": "node-rag"
+        },
+        {
+          "id": "e-rag-ai",
+          "source": "node-rag",
+          "target": "node-ai-router",
+          "animated": true
+        }
+      ],
+      "variables": [
+        {
+          "id": "var-user-query",
+          "name": "user_query",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Latest message received from the user"
+        },
+        {
+          "id": "var-user-email",
+          "name": "user_email",
+          "scope": "user",
+          "type": "string",
+          "value": "",
+          "description": "Verified customer email address"
+        },
+        {
+          "id": "var-ai-summary",
+          "name": "ai_resolution_summary",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Generated resolution or handoff summary"
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-11-13T14:56:42.168Z",
+      "updatedAt": "2026-11-13T14:56:42.168Z",
+      "versions": [
+        {
+          "id": "e801a7b8-84d5-40cc-85ae-a3d357054138",
+          "flowId": "b6f9729b-586a-4201-b8db-a898a48b2874",
+          "versionNumber": 1,
+          "label": "v1.0.0 - Initial Architecture",
+          "author": "QA Retest User",
+          "notes": "Provisioned initial conversation flow.",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "startNode",
+              "position": {
+                "x": 80,
+                "y": 200
+              },
+              "data": {
+                "label": "Start Trigger",
+                "triggerType": "Conversation Opened"
+              }
+            },
+            {
+              "id": "node-welcome",
+              "type": "messageNode",
+              "position": {
+                "x": 380,
+                "y": 180
+              },
+              "data": {
+                "label": "Welcome & Triage",
+                "message": "Welcome to QA Retest Bot! How can I help you with your account or order today?"
+              }
+            },
+            {
+              "id": "node-capture",
+              "type": "captureNode",
+              "position": {
+                "x": 700,
+                "y": 180
+              },
+              "data": {
+                "label": "Capture Inquiry",
+                "variableName": "user_query",
+                "entityType": "Raw Text",
+                "prompt": "Please describe your question or share your order number."
+              }
+            },
+            {
+              "id": "node-rag",
+              "type": "knowledgeNode",
+              "position": {
+                "x": 1020,
+                "y": 140
+              },
+              "data": {
+                "label": "Knowledge Base RAG",
+                "queryVariable": "user_query",
+                "topK": 4,
+                "confidenceThreshold": 0.78
+              }
+            },
+            {
+              "id": "node-ai-router",
+              "type": "aiTaskNode",
+              "position": {
+                "x": 1340,
+                "y": 180
+              },
+              "data": {
+                "label": "Resolution Synthesizer",
+                "model": "gpt-4o",
+                "temperature": 0.2,
+                "systemPrompt": "You are QA Retest Bot, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+                "outputVariable": "ai_resolution_summary"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-start-welcome",
+              "source": "node-start",
+              "target": "node-welcome",
+              "animated": true
+            },
+            {
+              "id": "e-welcome-capture",
+              "source": "node-welcome",
+              "target": "node-capture"
+            },
+            {
+              "id": "e-capture-rag",
+              "source": "node-capture",
+              "target": "node-rag"
+            },
+            {
+              "id": "e-rag-ai",
+              "source": "node-rag",
+              "target": "node-ai-router",
+              "animated": true
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-11-13T14:56:42.168Z"
+        }
+      ]
+    },
+    {
+      "id": "afc0d472-6fa5-4d6f-9690-90639501ca9a",
+      "botId": "a728c5ca-dcfa-4085-ae13-393aa521f32e",
+      "name": "Main Conversation Flow",
+      "description": "24/7 Customer Support RAG pipeline with order lookup and Zendesk escalation.",
+      "isDefault": true,
+      "currentVersion": 2,
+      "nodes": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "edges": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "variables": [
+        [],
+        [],
+        []
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-11-13T15:10:47.130Z",
+      "updatedAt": "2026-11-13T15:11:21.589Z",
+      "versions": [
+        {
+          "id": "ede272aa-3f68-4b88-9fdc-6664358b4b8a",
+          "flowId": "afc0d472-6fa5-4d6f-9690-90639501ca9a",
+          "versionNumber": 2,
+          "label": "v1.2.0",
+          "author": "Workspace Owner",
+          "notes": "Published from Studio Canvas",
+          "nodes": [
+            [],
+            [],
+            [],
+            [],
+            []
+          ],
+          "edges": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "variables": [
+            [],
+            [],
+            []
+          ],
+          "publishedAt": "2026-11-13T15:11:21.589Z"
+        },
+        {
+          "id": "4c587fe4-8e1e-457b-95be-ca05751ca7ed",
+          "flowId": "afc0d472-6fa5-4d6f-9690-90639501ca9a",
+          "versionNumber": 1,
+          "label": "v1.0.0 - Initial Architecture",
+          "author": "QA ReTest User",
+          "notes": "Provisioned initial conversation flow.",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "startNode",
+              "position": {
+                "x": 80,
+                "y": 200
+              },
+              "data": {
+                "label": "Start Trigger",
+                "triggerType": "Conversation Opened"
+              }
+            },
+            {
+              "id": "node-welcome",
+              "type": "messageNode",
+              "position": {
+                "x": 380,
+                "y": 180
+              },
+              "data": {
+                "label": "Welcome & Triage",
+                "message": "Welcome to QA Bot 2! How can I help you with your account or order today?"
+              }
+            },
+            {
+              "id": "node-capture",
+              "type": "captureNode",
+              "position": {
+                "x": 700,
+                "y": 180
+              },
+              "data": {
+                "label": "Capture Inquiry",
+                "variableName": "user_query",
+                "entityType": "Raw Text",
+                "prompt": "Please describe your question or share your order number."
+              }
+            },
+            {
+              "id": "node-rag",
+              "type": "knowledgeNode",
+              "position": {
+                "x": 1020,
+                "y": 140
+              },
+              "data": {
+                "label": "Knowledge Base RAG",
+                "queryVariable": "user_query",
+                "topK": 4,
+                "confidenceThreshold": 0.78
+              }
+            },
+            {
+              "id": "node-ai-router",
+              "type": "aiTaskNode",
+              "position": {
+                "x": 1340,
+                "y": 180
+              },
+              "data": {
+                "label": "Resolution Synthesizer",
+                "model": "gpt-4o",
+                "temperature": 0.2,
+                "systemPrompt": "You are QA Bot 2, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+                "outputVariable": "ai_resolution_summary"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-start-welcome",
+              "source": "node-start",
+              "target": "node-welcome",
+              "animated": true
+            },
+            {
+              "id": "e-welcome-capture",
+              "source": "node-welcome",
+              "target": "node-capture"
+            },
+            {
+              "id": "e-capture-rag",
+              "source": "node-capture",
+              "target": "node-rag"
+            },
+            {
+              "id": "e-rag-ai",
+              "source": "node-rag",
+              "target": "node-ai-router",
+              "animated": true
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-11-13T15:10:47.130Z"
         }
       ]
     }
