@@ -17,6 +17,24 @@
       "passwordChangedAt": "2026-11-13T10:51:01.556Z",
       "createdAt": "2026-11-13T10:51:01.556Z",
       "updatedAt": "2026-11-13T11:32:33.640Z"
+    },
+    {
+      "id": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "passwordHash": "$2b$12$zxcvCh6SUlz5L1gFZNMWqeuVzUwiMZefn17NZF4oYylVqDdui67T2",
+      "name": "Engr Kashan",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "Cashout Earnings",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-13T11:39:20.061Z",
+      "lastLoginIp": null,
+      "passwordChangedAt": "2026-11-13T11:39:20.061Z",
+      "createdAt": "2026-11-13T11:39:20.061Z",
+      "updatedAt": "2026-11-13T11:39:20.061Z"
     }
   ],
   "workspaces": [
@@ -28,6 +46,15 @@
       "billingCycle": "monthly",
       "createdAt": "2026-11-13T10:51:01.556Z",
       "updatedAt": "2026-11-13T10:51:01.556Z"
+    },
+    {
+      "id": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+      "name": "Cashout Earnings",
+      "slug": "cashout-earnings-84c9ce1c",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-13T11:39:20.061Z",
+      "updatedAt": "2026-11-13T11:39:20.061Z"
     }
   ],
   "members": [
@@ -40,6 +67,16 @@
       "role": "OWNER",
       "status": "Active",
       "joinedDate": "2026-11-13T10:51:01.556Z"
+    },
+    {
+      "id": "528bc36b-1a25-4cfb-811d-2a803ddd1ddc",
+      "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "name": "Engr Kashan",
+      "email": "kshfkhl@gmail.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-13T11:39:20.061Z"
     }
   ],
   "sessions": [
@@ -71,9 +108,25 @@
       "rememberMe": false,
       "lastActiveAt": "2026-11-13T11:32:33.650Z",
       "expiresAt": "2026-11-20T11:32:33.649Z",
+      "revokedAt": "2026-11-13T11:38:57.320Z",
+      "revokedReason": "User logged out",
+      "createdAt": "2026-11-13T11:32:33.650Z"
+    },
+    {
+      "id": "cfc255bd-a941-46b6-bf83-ab5b76f74f38",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "refreshTokenHash": "086ebcaa4f5192cd54e6be9dc72e83a86f97b537e7df9e07ec2b84eb50fa15db",
+      "tokenFamily": "1d68e5c8-b6bf-4e43-81ae-96780eddb139",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-13T12:26:00.845Z",
+      "expiresAt": "2026-12-13T12:26:00.845Z",
       "revokedAt": null,
       "revokedReason": null,
-      "createdAt": "2026-11-13T11:32:33.650Z"
+      "createdAt": "2026-11-13T11:39:20.068Z"
     }
   ],
   "resetTokens": [],
@@ -125,6 +178,75 @@
         "templateId": "tpl-support"
       },
       "createdAt": "2026-11-13T11:33:11.430Z"
+    },
+    {
+      "id": "8d95ba6e-9d89-4f5b-998f-9518ede45624",
+      "userId": "24ed44f9-d63e-4fb1-807f-3fad29b7ca42",
+      "email": null,
+      "event": "LOGOUT",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "sessionId": "7b82bcd9-ee6a-4533-8361-5303b657225c"
+      },
+      "createdAt": "2026-11-13T11:38:57.326Z"
+    },
+    {
+      "id": "19c28c84-011c-42bf-aff6-c678e2eefa52",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+        "organization": "Cashout Earnings"
+      },
+      "createdAt": "2026-11-13T11:39:20.064Z"
+    },
+    {
+      "id": "eb8f8948-8c6a-4892-a0dc-134ac7c0ed92",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+        "botId": "476fbd34-7b2a-4d47-af6a-26746dca4551",
+        "name": "B2B Lead Qualification",
+        "templateId": "tpl-leadgen"
+      },
+      "createdAt": "2026-11-13T11:43:02.994Z"
+    },
+    {
+      "id": "9d66f9a2-095d-4455-a0a6-61f6ea26337c",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "BOT_DELETED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+        "botId": "476fbd34-7b2a-4d47-af6a-26746dca4551",
+        "name": "B2B Lead Qualification"
+      },
+      "createdAt": "2026-11-13T11:43:47.920Z"
+    },
+    {
+      "id": "87f8cf33-6854-4e61-a717-58bf9f3388f2",
+      "userId": "72559dae-6114-4897-a8cf-a2e7e64a51f2",
+      "email": "kshfkhl@gmail.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+        "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+        "name": "24/7 Customer Support",
+        "templateId": "tpl-support"
+      },
+      "createdAt": "2026-11-13T11:54:24.704Z"
     }
   ]
 }

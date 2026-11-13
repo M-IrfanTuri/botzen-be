@@ -26,7 +26,7 @@ export class SignupDto {
   name: string;
 
   @ApiProperty({
-    example: "alex.rivera@easezensolutions.com",
+    example: "alex.rivera@agentos.com",
     description: "User corporate email",
   })
   @Transform(({ value }) =>

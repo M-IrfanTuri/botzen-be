@@ -28,3 +28,5 @@ Thumbs.db
 *.sln
 *.sw?
 
+# data/ for local DBs
+.data/

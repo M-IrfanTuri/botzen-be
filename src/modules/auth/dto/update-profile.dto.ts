@@ -17,7 +17,7 @@ export class UpdateProfileDto {
   @MaxLength(80)
   name?: string;
 
-  @ApiPropertyOptional({ example: "alex.rivera@easezensolutions.com" })
+  @ApiPropertyOptional({ example: "alex.rivera@agentos.com" })
   @Transform(({ value }) =>
     typeof value === "string" ? value.trim().toLowerCase() : value,
   )

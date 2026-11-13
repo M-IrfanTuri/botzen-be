@@ -23,7 +23,7 @@ export class RefreshTokenDto {
 }
 
 export class ForgotPasswordDto {
-  @ApiProperty({ example: "alex.rivera@easezensolutions.com" })
+  @ApiProperty({ example: "alex.rivera@agentos.com" })
   @Transform(({ value }) =>
     typeof value === "string" ? value.trim().toLowerCase() : value,
   )
@@ -70,7 +70,7 @@ export class Toggle2FaDto {
 }
 
 export class InviteTeamMemberDto {
-  @ApiProperty({ example: "colleague@easezensolutions.com" })
+  @ApiProperty({ example: "colleague@agentos.com" })
   @Transform(({ value }) =>
     typeof value === "string" ? value.trim().toLowerCase() : value,
   )

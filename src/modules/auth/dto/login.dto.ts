@@ -1,3 +1,5 @@
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { Transform } from "class-transformer";
 import {
   IsBoolean,
   IsEmail,
@@ -6,12 +8,10 @@ import {
   IsString,
   MaxLength,
 } from "class-validator";
-import { Transform } from "class-transformer";
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 
 export class LoginDto {
   @ApiProperty({
-    example: "alex.rivera@easezensolutions.com",
+    example: "alex.rivera@agentos.com",
     description: "Normalized corporate email address",
   })
   @Transform(({ value }) =>

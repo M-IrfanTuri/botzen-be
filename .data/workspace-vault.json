@@ -14,6 +14,21 @@
       "webhookCallsCount": 0,
       "maxWebhookCalls": 100000,
       "updatedAt": "2026-11-13T11:33:11.426Z"
+    },
+    {
+      "id": "66019a14-d611-4e6e-a8b5-4e248c3e70a6",
+      "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 1,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-13T11:54:24.701Z"
     }
   ],
   "bots": [
@@ -37,6 +52,27 @@
       "instructions": null,
       "createdAt": "2026-11-13T11:33:11.426Z",
       "updatedAt": "2026-11-13T11:33:11.426Z"
+    },
+    {
+      "id": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "workspaceId": "034f2a4f-6828-4c91-82a9-f419a77ce7ff",
+      "name": "24/7 Customer Support",
+      "slug": "24-7-customer-support-mwex5pa4",
+      "description": "Deflects 80%+ of Tier-1 tickets using RAG Knowledge Bases, collects order IDs, and escalates complex cases to live Zendesk agents with full context.",
+      "status": "DRAFT",
+      "category": "CUSTOMER_SUPPORT",
+      "avatarColor": "from-[#a53231] to-[#8a2828]",
+      "avatarIcon": "Headphones",
+      "version": "v1.0.0",
+      "channels": [
+        "webchat",
+        "zendesk",
+        "whatsapp"
+      ],
+      "isAutonomous": true,
+      "instructions": null,
+      "createdAt": "2026-11-13T11:54:24.701Z",
+      "updatedAt": "2026-11-13T12:26:01.077Z"
     }
   ],
   "analytics": [
@@ -51,6 +87,18 @@
       "fallbackRate": 0,
       "costUsd": 0,
       "updatedAt": "2026-11-13T11:33:11.426Z"
+    },
+    {
+      "id": "75663f43-9d7a-464a-95a7-cc16be37dbb0",
+      "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "totalSessions30d": 0,
+      "containmentRate": 0,
+      "handoffCount": 0,
+      "avgCsat": 0,
+      "totalMessages": 0,
+      "fallbackRate": 0,
+      "costUsd": 0,
+      "updatedAt": "2026-11-13T11:54:24.701Z"
     }
   ],
   "flows": [
@@ -317,6 +365,304 @@
           "publishedAt": "2026-11-13T11:33:11.426Z"
         }
       ]
+    },
+    {
+      "id": "59ce537b-a65e-4c3a-88a1-361baaf1690c",
+      "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "name": "Main Conversation Flow",
+      "description": "24/7 Customer Support RAG pipeline with order lookup and Zendesk escalation.",
+      "isDefault": true,
+      "currentVersion": 1,
+      "nodes": [
+        {
+          "id": "node-start",
+          "type": "startNode",
+          "position": {
+            "x": 80,
+            "y": 200
+          },
+          "data": {
+            "label": "Start Trigger",
+            "triggerType": "Conversation Opened"
+          }
+        },
+        {
+          "id": "node-welcome",
+          "type": "messageNode",
+          "position": {
+            "x": 380,
+            "y": 180
+          },
+          "data": {
+            "label": "Welcome & Triage",
+            "message": "Welcome to 24/7 Customer Support! How can I help you with your account or order today?"
+          }
+        },
+        {
+          "id": "node-capture",
+          "type": "captureNode",
+          "position": {
+            "x": 700,
+            "y": 180
+          },
+          "data": {
+            "label": "Capture Inquiry",
+            "variableName": "user_query",
+            "entityType": "Raw Text",
+            "prompt": "Please describe your question or share your order number."
+          }
+        },
+        {
+          "id": "node-rag",
+          "type": "knowledgeNode",
+          "position": {
+            "x": 1020,
+            "y": 140
+          },
+          "data": {
+            "label": "Knowledge Base RAG",
+            "queryVariable": "user_query",
+            "topK": 4,
+            "confidenceThreshold": 0.78
+          }
+        },
+        {
+          "id": "node-ai-router",
+          "type": "aiTaskNode",
+          "position": {
+            "x": 1340,
+            "y": 180
+          },
+          "data": {
+            "label": "Resolution Synthesizer",
+            "model": "gpt-4o",
+            "temperature": 0.2,
+            "systemPrompt": "You are 24/7 Customer Support, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+            "outputVariable": "ai_resolution_summary"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-start-welcome",
+          "source": "node-start",
+          "target": "node-welcome",
+          "animated": true
+        },
+        {
+          "id": "e-welcome-capture",
+          "source": "node-welcome",
+          "target": "node-capture"
+        },
+        {
+          "id": "e-capture-rag",
+          "source": "node-capture",
+          "target": "node-rag"
+        },
+        {
+          "id": "e-rag-ai",
+          "source": "node-rag",
+          "target": "node-ai-router",
+          "animated": true
+        }
+      ],
+      "variables": [
+        {
+          "id": "var-user-query",
+          "name": "user_query",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Latest message received from the user"
+        },
+        {
+          "id": "var-user-email",
+          "name": "user_email",
+          "scope": "user",
+          "type": "string",
+          "value": "",
+          "description": "Verified customer email address"
+        },
+        {
+          "id": "var-ai-summary",
+          "name": "ai_resolution_summary",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Generated resolution or handoff summary"
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-11-13T11:54:24.701Z",
+      "updatedAt": "2026-11-13T11:54:24.701Z",
+      "versions": [
+        {
+          "id": "2857e7ca-c649-49c7-bb6d-3fe92736ed09",
+          "flowId": "59ce537b-a65e-4c3a-88a1-361baaf1690c",
+          "versionNumber": 1,
+          "label": "v1.0.0 - Initial Architecture",
+          "author": "Engr Kashan",
+          "notes": "Provisioned initial conversation flow.",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "startNode",
+              "position": {
+                "x": 80,
+                "y": 200
+              },
+              "data": {
+                "label": "Start Trigger",
+                "triggerType": "Conversation Opened"
+              }
+            },
+            {
+              "id": "node-welcome",
+              "type": "messageNode",
+              "position": {
+                "x": 380,
+                "y": 180
+              },
+              "data": {
+                "label": "Welcome & Triage",
+                "message": "Welcome to 24/7 Customer Support! How can I help you with your account or order today?"
+              }
+            },
+            {
+              "id": "node-capture",
+              "type": "captureNode",
+              "position": {
+                "x": 700,
+                "y": 180
+              },
+              "data": {
+                "label": "Capture Inquiry",
+                "variableName": "user_query",
+                "entityType": "Raw Text",
+                "prompt": "Please describe your question or share your order number."
+              }
+            },
+            {
+              "id": "node-rag",
+              "type": "knowledgeNode",
+              "position": {
+                "x": 1020,
+                "y": 140
+              },
+              "data": {
+                "label": "Knowledge Base RAG",
+                "queryVariable": "user_query",
+                "topK": 4,
+                "confidenceThreshold": 0.78
+              }
+            },
+            {
+              "id": "node-ai-router",
+              "type": "aiTaskNode",
+              "position": {
+                "x": 1340,
+                "y": 180
+              },
+              "data": {
+                "label": "Resolution Synthesizer",
+                "model": "gpt-4o",
+                "temperature": 0.2,
+                "systemPrompt": "You are 24/7 Customer Support, an enterprise support specialist. Resolve the customer's question grounded strictly in the retrieved Knowledge Base context. Escalate to Zendesk if human billing approval is required.",
+                "outputVariable": "ai_resolution_summary"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-start-welcome",
+              "source": "node-start",
+              "target": "node-welcome",
+              "animated": true
+            },
+            {
+              "id": "e-welcome-capture",
+              "source": "node-welcome",
+              "target": "node-capture"
+            },
+            {
+              "id": "e-capture-rag",
+              "source": "node-capture",
+              "target": "node-rag"
+            },
+            {
+              "id": "e-rag-ai",
+              "source": "node-rag",
+              "target": "node-ai-router",
+              "animated": true
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-11-13T11:54:24.701Z"
+        }
+      ]
+    },
+    {
+      "id": "b91ded35-7ec9-484a-b942-957783442fd0",
+      "botId": "1312cdc3-841c-4c19-9847-9c497639324e",
+      "name": "Error Handler",
+      "description": "Catches unhandled execution exceptions and alerts on-call personnel.",
+      "isDefault": true,
+      "currentVersion": 1,
+      "nodes": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "edges": [
+        [],
+        [],
+        []
+      ],
+      "variables": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-11-13T12:26:01.077Z",
+      "updatedAt": "2026-11-13T12:26:01.077Z",
+      "versions": []
     }
   ]
 }
