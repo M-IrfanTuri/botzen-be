@@ -1,16 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AiService } from '../ai/ai.service';
+import { AiKeysService } from '../ai-keys/ai-keys.service';
 import { WorkspaceBotsRepository } from '../workspaces/workspace-bots.repository';
+import { WorkspacesService } from '../workspaces/workspaces.service';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 import { SaveFlowDto } from './dto/save-flow.dto';
 
 @Injectable()
 export class FlowsService {
   constructor(
     private readonly aiService: AiService,
+    private readonly aiKeysService: AiKeysService,
     private readonly workspaceBotsRepo: WorkspaceBotsRepository,
+    private readonly workspacesService: WorkspacesService,
   ) {}
 
-  async findByBot(botId: string) {
+  async findByBot(user: AuthenticatedUser, botId: string) {
+    await this.workspacesService.authorizeBotAccess(user, botId);
     const flows = await this.workspaceBotsRepo.listBotFlows(botId);
     if (flows.length > 0) {
       return flows;
@@ -68,15 +74,19 @@ export class FlowsService {
     return starter ? [starter] : [];
   }
 
-  async findOne(flowId: string) {
+  async findOne(user: AuthenticatedUser, flowId: string) {
     const flow = await this.workspaceBotsRepo.findFlowById(flowId);
     if (!flow) {
       throw new NotFoundException(`Flow ${flowId} not found`);
     }
+    await this.workspacesService.authorizeBotAccess(user, flow.botId);
     return flow;
   }
 
-  async save(flowId: string | null, dto: SaveFlowDto) {
+  async save(user: AuthenticatedUser, flowId: string | null, dto: SaveFlowDto) {
+    await this.workspacesService.authorizeBotAccess(user, dto.botId, {
+      requireWrite: true,
+    });
     const saved = await this.workspaceBotsRepo.saveBotFlow(
       dto.botId,
       flowId || '',
@@ -95,7 +105,14 @@ export class FlowsService {
     return saved;
   }
 
-  async publish(flowId: string, changelog?: string) {
+  async publish(user: AuthenticatedUser, flowId: string, changelog?: string) {
+    const flow = await this.workspaceBotsRepo.findFlowById(flowId);
+    if (!flow) {
+      throw new NotFoundException(`Flow ${flowId} not found`);
+    }
+    await this.workspacesService.authorizeBotAccess(user, flow.botId, {
+      requireWrite: true,
+    });
     const published = await this.workspaceBotsRepo.publishBotFlowVersion(
       flowId,
       {
@@ -108,7 +125,14 @@ export class FlowsService {
     return published;
   }
 
-  async remove(flowId: string) {
+  async remove(user: AuthenticatedUser, flowId: string) {
+    const flow = await this.workspaceBotsRepo.findFlowById(flowId);
+    if (!flow) {
+      throw new NotFoundException(`Flow ${flowId} not found`);
+    }
+    await this.workspacesService.authorizeBotAccess(user, flow.botId, {
+      requireWrite: true,
+    });
     const deleted = await this.workspaceBotsRepo.deleteBotFlow(flowId);
     if (!deleted) {
       throw new NotFoundException(`Flow ${flowId} not found`);
@@ -116,13 +140,33 @@ export class FlowsService {
     return { success: true, id: flowId };
   }
 
-  async generateCopilotFlow(prompt: string) {
+  async generateCopilotFlow(user: AuthenticatedUser, prompt: string, botId?: string) {
+    let workspaceId: string | undefined;
+    if (botId) {
+      const auth = await this.workspacesService.authorizeBotAccess(user, botId, {
+        requireWrite: true,
+      });
+      workspaceId = auth.workspace.id;
+    } else {
+      const auth = await this.workspacesService.resolveAuthorizedWorkspace(user);
+      workspaceId = auth.workspace.id;
+    }
+
+    const byok = workspaceId
+      ? await this.aiKeysService.getDecryptedProviderConfig(workspaceId)
+      : null;
+
     const systemPrompt = `You are AgentOS Studio Copilot. Convert the user's natural language request into a JSON workflow object containing "nodes" (array of ReactFlow nodes with id, type, position, data) and "edges" (array of ReactFlow edges with id, source, target). Return ONLY valid JSON.`;
     try {
       const raw = await this.aiService.runPrompt({
         systemPrompt,
         userPrompt: prompt,
         temperature: 0.3,
+        provider: byok?.provider,
+        model: byok?.selectedModel,
+        providerKey: byok?.apiKey,
+        baseUrl: byok?.baseUrl || undefined,
+        organizationId: byok?.organizationId || undefined,
       });
       const cleaned = raw.replace(/```json|```/g, '').trim();
       return JSON.parse(cleaned);

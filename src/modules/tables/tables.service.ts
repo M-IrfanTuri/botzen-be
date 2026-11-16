@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Injectable,
   Logger,
   NotFoundException,
@@ -8,6 +9,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
+import { WorkspacesService } from '../workspaces/workspaces.service';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 
 interface StoredTableRow {
   id: string;
@@ -39,7 +42,89 @@ export class TablesService implements OnModuleInit {
   private tables: StoredCustomTable[] = [];
   private rows: StoredTableRow[] = [];
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly workspacesService: WorkspacesService,
+  ) {}
+
+  private async authorizeTableAccess(
+    user: AuthenticatedUser,
+    tableId: string,
+    requireWrite = false,
+  ) {
+    let botId: string | null = null;
+    if (this.usePrisma) {
+      try {
+        const table = await this.prisma.customTable.findUnique({
+          where: { id: tableId },
+          select: { botId: true },
+        });
+        if (table) {
+          botId = table.botId;
+        }
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    if (!botId) {
+      const local = this.tables.find((t) => t.id === tableId);
+      if (local) {
+        botId = local.botId;
+      }
+    }
+
+    if (!botId) {
+      throw new NotFoundException(`Table ${tableId} not found`);
+    }
+
+    await this.workspacesService.authorizeBotAccess(user, botId, {
+      requireWrite,
+    });
+  }
+
+  private async validateRowAgainstSchema(
+    tableId: string,
+    rowData: Record<string, any>,
+    isPartial = false,
+  ): Promise<void> {
+    if (!rowData || typeof rowData !== 'object' || Array.isArray(rowData)) {
+      throw new BadRequestException('Row payload must be a JSON object');
+    }
+
+    let columns: any[] = [];
+    if (this.usePrisma) {
+      try {
+        const table = await this.prisma.customTable.findUnique({
+          where: { id: tableId },
+          select: { columns: true },
+        });
+        if (table && Array.isArray(table.columns)) {
+          columns = table.columns as any[];
+        }
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+    if (columns.length === 0) {
+      const local = this.tables.find((t) => t.id === tableId);
+      if (local && Array.isArray(local.columns)) {
+        columns = local.columns;
+      }
+    }
+
+    for (const col of columns) {
+      const key = col?.name || col?.key;
+      if (!key) continue;
+      const val = rowData[key];
+      if (!isPartial && col?.required && (val === undefined || val === null || val === '')) {
+        throw new BadRequestException(`Missing required column "${key}"`);
+      }
+      if (val !== undefined && val !== null && col?.type === 'number' && Number.isNaN(Number(val))) {
+        throw new BadRequestException(`Column "${key}" must be a valid number`);
+      }
+    }
+  }
 
   onModuleInit() {
     this.loadVault();
@@ -83,7 +168,8 @@ export class TablesService implements OnModuleInit {
     }
   }
 
-  async findByBot(botId: string) {
+  async findByBot(user: AuthenticatedUser, botId: string) {
+    await this.workspacesService.authorizeBotAccess(user, botId);
     if (this.usePrisma) {
       try {
         const tables = await this.prisma.customTable.findMany({
@@ -130,12 +216,18 @@ export class TablesService implements OnModuleInit {
     }));
   }
 
-  async createTable(data: {
-    botId: string;
-    name: string;
-    description?: string;
-    columns: any[];
-  }) {
+  async createTable(
+    user: AuthenticatedUser,
+    data: {
+      botId: string;
+      name: string;
+      description?: string;
+      columns: any[];
+    },
+  ) {
+    await this.workspacesService.authorizeBotAccess(user, data.botId, {
+      requireWrite: true,
+    });
     const slug =
       data.name.toLowerCase().replace(/[^a-z0-9]/g, '_') +
       '_' +
@@ -174,7 +266,8 @@ export class TablesService implements OnModuleInit {
     return { ...created, rows: [] };
   }
 
-  async updateColumns(tableId: string, columns: any[]) {
+  async updateColumns(user: AuthenticatedUser, tableId: string, columns: any[]) {
+    await this.authorizeTableAccess(user, tableId, true);
     if (this.usePrisma) {
       try {
         const updated = await this.prisma.customTable.update({
@@ -200,7 +293,9 @@ export class TablesService implements OnModuleInit {
     return this.tables[idx];
   }
 
-  async addRow(tableId: string, rowData: Record<string, any>) {
+  async addRow(user: AuthenticatedUser, tableId: string, rowData: Record<string, any>) {
+    await this.authorizeTableAccess(user, tableId, true);
+    await this.validateRowAgainstSchema(tableId, rowData, false);
     if (this.usePrisma) {
       try {
         const row = await this.prisma.tableRow.create({
@@ -239,11 +334,18 @@ export class TablesService implements OnModuleInit {
     };
   }
 
-  async updateRow(tableId: string, rowId: string, rowData: Record<string, any>) {
+  async updateRow(
+    user: AuthenticatedUser,
+    tableId: string,
+    rowId: string,
+    rowData: Record<string, any>,
+  ) {
+    await this.authorizeTableAccess(user, tableId, true);
+    await this.validateRowAgainstSchema(tableId, rowData, true);
     if (this.usePrisma) {
       try {
-        const existing = await this.prisma.tableRow.findUnique({
-          where: { id: rowId },
+        const existing = await this.prisma.tableRow.findFirst({
+          where: { id: rowId, tableId },
         });
         if (!existing) throw new NotFoundException('Row not found');
 
@@ -265,7 +367,7 @@ export class TablesService implements OnModuleInit {
       }
     }
 
-    const idx = this.rows.findIndex((r) => r.id === rowId);
+    const idx = this.rows.findIndex((r) => r.id === rowId && r.tableId === tableId);
     if (idx === -1) throw new NotFoundException('Row not found');
 
     const current = this.rows[idx];
@@ -282,23 +384,32 @@ export class TablesService implements OnModuleInit {
     };
   }
 
-  async deleteRow(rowId: string) {
+  async deleteRow(user: AuthenticatedUser, tableId: string, rowId: string) {
+    await this.authorizeTableAccess(user, tableId, true);
     if (this.usePrisma) {
       try {
+        const existing = await this.prisma.tableRow.findFirst({
+          where: { id: rowId, tableId },
+        });
+        if (!existing) throw new NotFoundException('Row not found');
         return await this.prisma.tableRow.delete({
           where: { id: rowId },
         });
-      } catch {
+      } catch (err) {
+        if (err instanceof NotFoundException) throw err;
         this.prisma.isDatabaseConnected = false;
       }
     }
 
-    this.rows = this.rows.filter((r) => r.id !== rowId);
+    const idx = this.rows.findIndex((r) => r.id === rowId && r.tableId === tableId);
+    if (idx === -1) throw new NotFoundException('Row not found');
+    this.rows.splice(idx, 1);
     this.persistVault();
     return { success: true, id: rowId };
   }
 
-  async deleteTable(tableId: string) {
+  async deleteTable(user: AuthenticatedUser, tableId: string) {
+    await this.authorizeTableAccess(user, tableId, true);
     if (this.usePrisma) {
       try {
         return await this.prisma.customTable.delete({

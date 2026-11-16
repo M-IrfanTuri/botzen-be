@@ -914,6 +914,7 @@ export class AuthRepository implements OnModuleInit {
   async updateWorkspaceMemberRole(
     memberId: string,
     role: 'Admin' | 'AI Engineer' | 'Viewer',
+    workspaceId?: string,
   ): Promise<{ id: string; role: string; isOwner?: boolean } | null> {
     const dbRole = this.toPrismaWorkspaceRole(role);
 
@@ -922,7 +923,9 @@ export class AuthRepository implements OnModuleInit {
         const existing = await this.prisma.workspaceMember.findUnique({
           where: { id: memberId },
         });
-        if (!existing) return null;
+        if (!existing || (workspaceId && existing.workspaceId !== workspaceId)) {
+          return null;
+        }
         if (existing.role === 'OWNER') {
           return { id: existing.id, role: 'Owner', isOwner: true };
         }
@@ -939,7 +942,9 @@ export class AuthRepository implements OnModuleInit {
       }
     }
 
-    const member = this.vault.members.find((m) => m.id === memberId);
+    const member = this.vault.members.find(
+      (m) => m.id === memberId && (!workspaceId || m.workspaceId === workspaceId),
+    );
     if (!member) return null;
     if (member.role === 'OWNER') {
       return { id: member.id, role: 'Owner', isOwner: true };
@@ -954,13 +959,16 @@ export class AuthRepository implements OnModuleInit {
 
   async removeWorkspaceMember(
     memberId: string,
+    workspaceId?: string,
   ): Promise<{ removed: boolean; isOwner?: boolean }> {
     if (this.usePrisma) {
       try {
         const existing = await this.prisma.workspaceMember.findUnique({
           where: { id: memberId },
         });
-        if (!existing) return { removed: false };
+        if (!existing || (workspaceId && existing.workspaceId !== workspaceId)) {
+          return { removed: false };
+        }
         if (existing.role === 'OWNER') return { removed: false, isOwner: true };
         await this.prisma.workspaceMember.delete({ where: { id: memberId } });
         return { removed: true };
@@ -969,7 +977,9 @@ export class AuthRepository implements OnModuleInit {
       }
     }
 
-    const idx = this.vault.members.findIndex((m) => m.id === memberId);
+    const idx = this.vault.members.findIndex(
+      (m) => m.id === memberId && (!workspaceId || m.workspaceId === workspaceId),
+    );
     if (idx === -1) return { removed: false };
     if (this.vault.members[idx].role === 'OWNER') {
       return { removed: false, isOwner: true };

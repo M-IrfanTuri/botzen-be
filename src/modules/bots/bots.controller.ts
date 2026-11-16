@@ -84,8 +84,9 @@ export class BotsController {
   getAnalytics(
     @CurrentUser() user: AuthenticatedUser,
     @Param('id') id: string,
+    @Query('range') range?: string,
   ) {
-    return this.botsService.getAnalytics(user, id);
+    return this.botsService.getAnalytics(user, id, range);
   }
 
   @Get(':id/transcripts')
@@ -123,6 +124,48 @@ export class BotsController {
     @Body() dto: UpsertBotIntegrationDto,
   ) {
     return this.botsService.upsertIntegration(user, id, integrationId, dto);
+  }
+
+  @Post(':id/integrations/:integrationId/test')
+  @HttpCode(HttpStatus.OK)
+  testIntegration(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Param('integrationId') integrationId: string,
+    @Body() body: { configValues?: Record<string, any> },
+  ) {
+    return this.botsService.testIntegration(
+      user,
+      id,
+      integrationId,
+      body?.configValues,
+    );
+  }
+
+  @Post(':id/integrations/zendesk/sync-kb')
+  @HttpCode(HttpStatus.OK)
+  syncZendeskKb(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+  ) {
+    return this.botsService.syncZendeskKnowledgeBase(user, id);
+  }
+
+  @Post(':id/integrations/:integrationId/execute')
+  @HttpCode(HttpStatus.OK)
+  executeIntegrationAction(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Param('integrationId') integrationId: string,
+    @Body() body: { action: string; params?: Record<string, any> },
+  ) {
+    return this.botsService.executeIntegrationAction(
+      user,
+      id,
+      integrationId,
+      body.action,
+      body.params || {},
+    );
   }
 
   @Delete(':id/integrations/:integrationId')

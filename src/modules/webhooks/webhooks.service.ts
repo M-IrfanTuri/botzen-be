@@ -8,6 +8,10 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
+import { WorkspacesService } from '../workspaces/workspaces.service';
+import { WorkspaceBotsRepository } from '../workspaces/workspace-bots.repository';
+import { EngineService } from '../engine/engine.service';
+import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 
 interface StoredWebhookEndpoint {
   id: string;
@@ -40,7 +44,12 @@ export class WebhooksService implements OnModuleInit {
   private endpoints: StoredWebhookEndpoint[] = [];
   private logs: StoredWebhookLog[] = [];
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly workspacesService: WorkspacesService,
+    private readonly workspaceBotsRepo: WorkspaceBotsRepository,
+    private readonly engineService: EngineService,
+  ) {}
 
   onModuleInit() {
     this.loadVault();
@@ -86,7 +95,12 @@ export class WebhooksService implements OnModuleInit {
     }
   }
 
-  async getEndpointConfig(botId: string) {
+  async getEndpointConfig(user: AuthenticatedUser, botId: string) {
+    await this.workspacesService.authorizeBotAccess(user, botId);
+    return this.getOrCreateEndpointConfig(botId);
+  }
+
+  private async getOrCreateEndpointConfig(botId: string) {
     if (this.usePrisma) {
       try {
         let endpoint = await this.prisma.webhookEndpoint.findUnique({
@@ -134,7 +148,10 @@ export class WebhooksService implements OnModuleInit {
     };
   }
 
-  async regenerateSecret(botId: string) {
+  async regenerateSecret(user: AuthenticatedUser, botId: string) {
+    await this.workspacesService.authorizeBotAccess(user, botId, {
+      requireWrite: true,
+    });
     const newSecret = `whsec_${crypto.randomBytes(16).toString('hex')}`;
 
     if (this.usePrisma) {
@@ -184,7 +201,7 @@ export class WebhooksService implements OnModuleInit {
     ip: string,
     signatureHeader?: string,
   ) {
-    const config = await this.getEndpointConfig(botId);
+    const config = await this.getOrCreateEndpointConfig(botId);
     if (!config || !config.isEnabled) {
       return {
         success: false,
@@ -192,7 +209,10 @@ export class WebhooksService implements OnModuleInit {
       };
     }
 
-    if (signatureHeader && config.secretToken) {
+    if (config.secretToken) {
+      if (!signatureHeader) {
+        throw new UnauthorizedException('Missing webhook signature header');
+      }
       const payloadString =
         typeof payload === 'string' ? payload : JSON.stringify(payload);
       const expectedSignature = crypto
@@ -216,6 +236,38 @@ export class WebhooksService implements OnModuleInit {
     const eventType = payload?.event || payload?.type || 'webhook.received';
     const status = '200 OK';
 
+    // Trigger the bot's primary flow with the inbound webhook payload
+    let flowExecuted = false;
+    let outputsCount = 0;
+    try {
+      const flows = await this.workspaceBotsRepo.listBotFlows(botId);
+      const botRecord = await this.workspaceBotsRepo.findBotById(botId);
+      if (flows.length > 0 && Array.isArray(flows[0].nodes) && flows[0].nodes.length > 0) {
+        const result = await this.engineService.step(
+          flows[0].nodes,
+          flows[0].edges || [],
+          {
+            sessionId: `wh-${crypto.randomUUID()}`,
+            flowId: flows[0].id,
+            botId,
+            workspaceId: botRecord?.bot.workspaceId,
+            currentNodeId: '',
+            cardIndex: 0,
+            variables: {
+              'event.type': eventType,
+              'event.payload': payload,
+              webhookPayload: payload,
+            },
+            isWaitingForInput: false,
+          },
+        );
+        flowExecuted = true;
+        outputsCount = result.outputs.length;
+      }
+    } catch (err: any) {
+      this.logger.warn(`Webhook flow trigger failed for bot ${botId}: ${err?.message}`);
+    }
+
     if (this.usePrisma) {
       try {
         const endpoint = await this.prisma.webhookEndpoint.findUnique({
@@ -236,6 +288,8 @@ export class WebhooksService implements OnModuleInit {
           success: true,
           receivedAt: new Date().toISOString(),
           eventType,
+          flowExecuted,
+          outputsCount,
         };
       } catch {
         this.prisma.isDatabaseConnected = false;
@@ -262,10 +316,57 @@ export class WebhooksService implements OnModuleInit {
       success: true,
       receivedAt: new Date().toISOString(),
       eventType,
+      flowExecuted,
+      outputsCount,
     };
   }
 
-  async getLogs(botId: string) {
+  async testWebhook(
+    user: AuthenticatedUser,
+    botId: string,
+    payload: any,
+    ip: string,
+  ) {
+    await this.workspacesService.authorizeBotAccess(user, botId, {
+      requireWrite: true,
+    });
+    const config = await this.getOrCreateEndpointConfig(botId);
+    const payloadStr =
+      typeof payload === 'string' ? payload : JSON.stringify(payload);
+    const sig = config.secretToken
+      ? `sha256=${crypto
+          .createHmac('sha256', config.secretToken)
+          .update(payloadStr)
+          .digest('hex')}`
+      : undefined;
+    return this.handleInbound(botId, payload, ip, sig);
+  }
+
+  async clearLogs(user: AuthenticatedUser, botId: string) {
+    await this.workspacesService.authorizeBotAccess(user, botId, {
+      requireWrite: true,
+    });
+    if (this.usePrisma) {
+      try {
+        const endpoint = await this.prisma.webhookEndpoint.findUnique({
+          where: { botId },
+        });
+        if (endpoint) {
+          await this.prisma.webhookEventLog.deleteMany({
+            where: { endpointId: endpoint.id },
+          });
+        }
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+    this.logs = this.logs.filter((l) => l.botId !== botId);
+    this.persistVault();
+    return { success: true };
+  }
+
+  async getLogs(user: AuthenticatedUser, botId: string) {
+    await this.workspacesService.authorizeBotAccess(user, botId);
     if (this.usePrisma) {
       try {
         const endpoint = await this.prisma.webhookEndpoint.findUnique({

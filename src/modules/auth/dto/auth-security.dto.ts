@@ -118,10 +118,10 @@ export class DeleteAccountDto {
   })
   confirmation: string;
 
-  @ApiPropertyOptional({
-    description: "Optional current password verification",
+  @ApiProperty({
+    description: "Current password verification",
   })
   @IsString()
-  @IsOptional()
-  password?: string;
+  @IsNotEmpty({ message: "Current password is required to delete your account" })
+  password: string;
 }

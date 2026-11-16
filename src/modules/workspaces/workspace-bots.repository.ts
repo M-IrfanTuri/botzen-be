@@ -1758,6 +1758,165 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     };
   }
 
+  async recordConversationTurn(params: {
+    botId: string;
+    sessionId: string;
+    channel?: string;
+    userMessage?: string;
+    botMessages?: string[];
+    variables?: Record<string, any>;
+  }): Promise<void> {
+    const nowIso = new Date().toISOString();
+    const channel = params.channel || 'webchat';
+    const newMsgs: Array<{ sender: 'user' | 'bot'; text: string; timestamp: string }> = [];
+    if (params.userMessage && params.userMessage.trim()) {
+      newMsgs.push({ sender: 'user', text: params.userMessage.trim(), timestamp: nowIso });
+    }
+    for (const m of params.botMessages || []) {
+      if (m && m.trim()) {
+        newMsgs.push({ sender: 'bot', text: m.trim(), timestamp: nowIso });
+      }
+    }
+
+    if (this.usePrisma) {
+      try {
+        let session = await this.prisma.conversationSession.findUnique({
+          where: { sessionId: params.sessionId },
+        });
+        const isNew = !session;
+        if (!session) {
+          session = await this.prisma.conversationSession.create({
+            data: {
+              sessionId: params.sessionId,
+              botId: params.botId,
+              channel,
+              status: 'RESOLVED',
+              variables: params.variables || {},
+            },
+          });
+        } else {
+          await this.prisma.conversationSession.update({
+            where: { id: session.id },
+            data: {
+              variables: params.variables || {},
+              endTime: new Date(),
+            },
+          });
+        }
+
+        if (newMsgs.length > 0) {
+          await this.prisma.messageLog.createMany({
+            data: newMsgs.map((m) => ({
+              sessionId: session!.id,
+              sender: m.sender === 'user' ? 'USER' : 'BOT',
+              text: m.text,
+            })),
+          });
+        }
+
+        await this.prisma.botAnalyticsRollup.upsert({
+          where: { botId: params.botId },
+          update: {
+            totalSessions30d: { increment: isNew ? 1 : 0 },
+            totalMessages: { increment: newMsgs.length },
+          },
+          create: {
+            botId: params.botId,
+            totalSessions30d: 1,
+            totalMessages: newMsgs.length,
+            containmentRate: 100,
+          },
+        });
+        return;
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    // Vault fallback for transcripts
+    const anyVault = this.vault as any;
+    if (!Array.isArray(anyVault.transcripts)) {
+      anyVault.transcripts = [];
+    }
+    let existing = anyVault.transcripts.find(
+      (t: any) => t.id === params.sessionId && t.botId === params.botId,
+    );
+    const isNew = !existing;
+    if (!existing) {
+      existing = {
+        id: params.sessionId,
+        botId: params.botId,
+        channel,
+        user: 'Visitor',
+        status: 'Resolved',
+        sentiment: 'Positive',
+        startedAt: nowIso,
+        updatedAt: nowIso,
+        variables: params.variables || {},
+        messages: [],
+      };
+      anyVault.transcripts.unshift(existing);
+    }
+    existing.updatedAt = nowIso;
+    if (params.variables) {
+      existing.variables = { ...existing.variables, ...params.variables };
+    }
+    existing.messages.push(...newMsgs);
+    if (anyVault.transcripts.length > 200) {
+      anyVault.transcripts = anyVault.transcripts.slice(0, 200);
+    }
+
+    const analyticsIdx = this.vault.analytics.findIndex((a) => a.botId === params.botId);
+    if (analyticsIdx !== -1) {
+      const a = this.vault.analytics[analyticsIdx];
+      this.vault.analytics[analyticsIdx] = {
+        ...a,
+        totalSessions30d: a.totalSessions30d + (isNew ? 1 : 0),
+        totalMessages: a.totalMessages + newMsgs.length,
+        updatedAt: nowIso,
+      };
+    }
+
+    this.persistVaultToDisk();
+  }
+
+  async listBotTranscripts(botId: string): Promise<any[]> {
+    if (this.usePrisma) {
+      try {
+        const sessions = await this.prisma.conversationSession.findMany({
+          where: { botId },
+          include: {
+            messages: { orderBy: { createdAt: 'asc' } },
+          },
+          orderBy: { startTime: 'desc' },
+          take: 50,
+        });
+        return sessions.map((s) => ({
+          id: s.sessionId || s.id,
+          botId: s.botId,
+          channel: s.channel,
+          user: s.userIdentifier || 'Visitor',
+          status: String(s.status) === 'HANDOFF' || String(s.status) === 'ESCALATED' ? 'Escalated' : 'Resolved',
+          sentiment: s.sentiment || 'Positive',
+          startedAt: s.startTime.toISOString(),
+          duration: s.durationSeconds ? `${s.durationSeconds}s` : '1m',
+          variables: (s.variables as Record<string, any>) || {},
+          messages: s.messages.map((m) => ({
+            sender: m.sender === 'USER' ? 'user' : 'bot',
+            text: m.text,
+            timestamp: m.createdAt.toISOString(),
+          })),
+        }));
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+      }
+    }
+
+    const anyVault = this.vault as any;
+    const list = Array.isArray(anyVault.transcripts) ? anyVault.transcripts : [];
+    return list.filter((t: any) => t.botId === botId);
+  }
+
   private mapPrismaFlow(record: any): StoredFlow {
     return {
       id: record.id,

@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as vm from 'node:vm';
 import { AiService } from '../ai/ai.service';
+import { AiKeysService } from '../ai-keys/ai-keys.service';
+import { WorkspaceBotsRepository } from '../workspaces/workspace-bots.repository';
 
 export interface Card {
   id: string;
@@ -32,6 +34,8 @@ export interface Edge {
 export interface ExecutionContext {
   sessionId: string;
   flowId: string;
+  workspaceId?: string;
+  botId?: string;
   currentNodeId: string;
   cardIndex: number;
   variables: Record<string, any>;
@@ -52,7 +56,11 @@ export interface StepOutput {
 export class EngineService {
   private readonly logger = new Logger(EngineService.name);
 
-  constructor(private aiService: AiService) {}
+  constructor(
+    private readonly aiService: AiService,
+    private readonly aiKeysService: AiKeysService,
+    private readonly workspaceBotsRepo: WorkspaceBotsRepository,
+  ) {}
 
   interpolateVariables(text: string, variables: Record<string, any>): string {
     if (!text) return '';
@@ -132,8 +140,12 @@ export class EngineService {
       const wrappedCode = `(function() { ${code}; })()`;
       const script = new vm.Script(wrappedCode);
 
+      const timeoutMs = Math.max(
+        100,
+        Number(process.env.CODE_EXECUTION_TIMEOUT_MS || 1000),
+      );
       script.runInContext(context, {
-        timeout: 1000,
+        timeout: timeoutMs,
         displayErrors: false,
       });
 
@@ -149,7 +161,23 @@ export class EngineService {
     edges: Edge[],
     context: ExecutionContext,
     userInput?: string,
+    depth = 0,
   ): Promise<{ nextContext: ExecutionContext; outputs: StepOutput[] }> {
+    const maxSteps = Math.max(1, Number(process.env.MAX_EXECUTION_STEPS || 50));
+    if (depth >= maxSteps) {
+      return {
+        nextContext: { ...context, isWaitingForInput: false },
+        outputs: [
+          {
+            type: 'done',
+            nodeId: context.currentNodeId || 'end',
+            content: `Execution stopped: reached maximum step limit (${maxSteps}).`,
+            variables: context.variables,
+          },
+        ],
+      };
+    }
+
     const outputs: StepOutput[] = [];
     const nodeMap = new Map<string, Node>(nodes.map((n) => [n.id, n]));
     let currentNode = nodeMap.get(context.currentNodeId);
@@ -193,8 +221,9 @@ export class EngineService {
       }
 
       switch (card.type) {
+        case 'text':
         case 'text_message': {
-          const rawMsg = card.config?.message || '';
+          const rawMsg = card.config?.message ?? card.config?.text ?? '';
           const msg = this.interpolateVariables(rawMsg, context.variables);
           outputs.push({
             type: 'message',
@@ -272,19 +301,46 @@ export class EngineService {
           if (targetNodeId && nodeMap.has(targetNodeId)) {
             context.currentNodeId = targetNodeId;
             context.cardIndex = 0;
-            return this.step(nodes, edges, context);
+            const next = await this.step(nodes, edges, context, undefined, depth + 1);
+            return {
+              nextContext: next.nextContext,
+              outputs: [...outputs, ...next.outputs],
+            };
           }
           context.cardIndex++;
           break;
         }
 
         case 'ai_agent': {
-          const prompt = card.config?.systemPrompt || 'You are an intelligent assistant.';
+          const basePrompt = card.config?.systemPrompt || 'You are an intelligent assistant.';
           const userPrompt = this.interpolateVariables(card.config?.promptMessage || 'Assist the user.', context.variables);
+          let kbContext = '';
+          if (context.botId && card.config?.useKnowledgeBase !== false) {
+            const botRecord = await this.workspaceBotsRepo.findBotById(context.botId);
+            if (botRecord) {
+              kbContext = this.aiService.buildKnowledgeContext(
+                botRecord.bot.knowledgeDocs,
+                userPrompt,
+              );
+            }
+          }
+          const prompt = kbContext
+            ? `${basePrompt}\n\nUse the following Knowledge Base context when relevant:\n${kbContext}`
+            : basePrompt;
+          const byok = context.workspaceId
+            ? await this.aiKeysService.getDecryptedProviderConfig(
+                context.workspaceId,
+                card.config?.provider,
+              )
+            : null;
           const response = await this.aiService.runPrompt({
             systemPrompt: prompt,
             userPrompt,
-            model: card.config?.model || 'gpt-4o-mini',
+            provider: card.config?.provider || byok?.provider,
+            model: card.config?.model || byok?.selectedModel || 'gpt-4o-mini',
+            providerKey: byok?.apiKey,
+            baseUrl: byok?.baseUrl || undefined,
+            organizationId: byok?.organizationId || undefined,
             temperature: card.config?.temperature,
           });
 
@@ -312,7 +368,11 @@ export class EngineService {
     if (outgoingEdge && outgoingEdge.target && nodeMap.has(outgoingEdge.target)) {
       context.currentNodeId = outgoingEdge.target;
       context.cardIndex = 0;
-      return this.step(nodes, edges, context);
+      const next = await this.step(nodes, edges, context, undefined, depth + 1);
+      return {
+        nextContext: next.nextContext,
+        outputs: [...outputs, ...next.outputs],
+      };
     }
 
     outputs.push({

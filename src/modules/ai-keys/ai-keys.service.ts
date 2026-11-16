@@ -6,6 +6,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { CryptoService } from '../../common/crypto/crypto.service';
 import { AiService } from '../ai/ai.service';
 import { WorkspacesService } from '../workspaces/workspaces.service';
+import { WorkspaceBotsRepository } from '../workspaces/workspace-bots.repository';
 import { SaveKeyDto } from './dto/save-key.dto';
 import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 
@@ -43,6 +44,7 @@ export class AiKeysService implements OnModuleInit {
     private readonly cryptoService: CryptoService,
     private readonly aiService: AiService,
     private readonly workspacesService: WorkspacesService,
+    private readonly workspaceBotsRepo: WorkspaceBotsRepository,
   ) {}
 
   onModuleInit() {
@@ -490,10 +492,167 @@ export class AiKeysService implements OnModuleInit {
     }
   }
 
+  private defaultModelForProvider(provider: string): string {
+    switch (provider.toLowerCase()) {
+      case 'anthropic':
+        return 'claude-3-5-haiku-latest';
+      case 'gemini':
+      case 'google':
+        return 'gemini-2.0-flash';
+      case 'groq':
+        return 'llama-3.1-8b-instant';
+      default:
+        return 'gpt-4o-mini';
+    }
+  }
+
+  async getDecryptedProviderConfig(
+    workspaceId: string,
+    provider?: string,
+  ): Promise<{
+    provider: string;
+    apiKey: string;
+    selectedModel: string;
+    organizationId: string | null;
+    baseUrl: string | null;
+  } | null> {
+    let records: StoredProviderKey[] = [];
+
+    if (this.usePrisma) {
+      try {
+        const dbKeys = await this.prisma.lLMProviderKey.findMany({
+          where: provider
+            ? { workspaceId, provider: provider.toLowerCase() }
+            : { workspaceId },
+        });
+        records = dbKeys.map((k) => ({
+          id: k.id,
+          workspaceId: k.workspaceId,
+          provider: k.provider,
+          encryptedKey: k.encryptedKey,
+          iv: k.iv,
+          authTag: k.authTag,
+          organizationId: k.organizationId,
+          baseUrl: k.baseUrl,
+          selectedModel: k.selectedModel,
+          isValidated: k.isValidated,
+          lastTestedAt: k.lastTestedAt ? k.lastTestedAt.toISOString() : null,
+          errorMessage: k.errorMessage,
+          createdAt: k.createdAt.toISOString(),
+          updatedAt: k.updatedAt.toISOString(),
+        }));
+      } catch {
+        this.prisma.isDatabaseConnected = false;
+        records = this.keysVault.filter(
+          (k) =>
+            k.workspaceId === workspaceId &&
+            (!provider || k.provider === provider.toLowerCase()),
+        );
+      }
+    } else {
+      records = this.keysVault.filter(
+        (k) =>
+          k.workspaceId === workspaceId &&
+          (!provider || k.provider === provider.toLowerCase()),
+      );
+    }
+
+    const picked =
+      records.find((r) => r.isValidated) || records[0];
+    if (!picked) {
+      return null;
+    }
+
+    try {
+      const apiKey = this.cryptoService.decrypt(
+        picked.encryptedKey,
+        picked.iv,
+        picked.authTag,
+      );
+      return {
+        provider: picked.provider,
+        apiKey,
+        selectedModel: picked.selectedModel || this.defaultModelForProvider(picked.provider),
+        organizationId: picked.organizationId,
+        baseUrl: picked.baseUrl,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  async completeForUser(
+    user: AuthenticatedUser,
+    body: {
+      workspaceId?: string;
+      botId?: string;
+      provider?: string;
+      model?: string;
+      systemPrompt?: string;
+      userPrompt: string;
+      temperature?: number;
+    },
+  ) {
+    if (!body.userPrompt || !body.userPrompt.trim()) {
+      throw new BadRequestException('userPrompt is required');
+    }
+
+    const { workspace } =
+      await this.workspacesService.resolveAuthorizedWorkspace(
+        user,
+        body.workspaceId,
+      );
+
+    let kbContext = '';
+    if (body.botId) {
+      const botRecord = await this.workspaceBotsRepo.findBotById(body.botId);
+      if (botRecord && botRecord.bot.workspaceId === workspace.id) {
+        kbContext = this.aiService.buildKnowledgeContext(
+          botRecord.bot.knowledgeDocs,
+          body.userPrompt,
+        );
+      }
+    }
+
+    const byok = await this.getDecryptedProviderConfig(
+      workspace.id,
+      body.provider,
+    );
+
+    const resolvedModel =
+      body.model ||
+      byok?.selectedModel ||
+      this.defaultModelForProvider(body.provider || byok?.provider || 'openai');
+
+    const effectiveSystemPrompt = kbContext
+      ? `${body.systemPrompt || 'You are a helpful assistant.'}\n\nUse the following Knowledge Base context when relevant:\n${kbContext}`
+      : body.systemPrompt;
+
+    const result = await this.aiService.runPromptWithUsage({
+      provider: body.provider || byok?.provider,
+      model: resolvedModel,
+      providerKey: byok?.apiKey,
+      baseUrl: byok?.baseUrl || undefined,
+      organizationId: byok?.organizationId || undefined,
+      systemPrompt: effectiveSystemPrompt,
+      userPrompt: body.userPrompt,
+      temperature: body.temperature,
+    });
+
+    return {
+      text: result.text,
+      tokensUsed: result.tokensUsed,
+      provider: body.provider || byok?.provider || 'openai',
+      model: resolvedModel,
+    };
+  }
+
   async testConnection(provider: string, apiKey: string, model?: string) {
+    const resolvedModel = model || this.defaultModelForProvider(provider);
     try {
       const response = await this.aiService.runPrompt({
-        model: model || 'gpt-4o-mini',
+        provider,
+        model: resolvedModel,
         providerKey: apiKey,
         userPrompt: 'Ping test. Reply with "OK".',
       });
@@ -501,7 +660,7 @@ export class AiKeysService implements OnModuleInit {
       return {
         valid: true,
         success: true,
-        model: model || 'gpt-4o-mini',
+        model: resolvedModel,
         message: 'Connection verified successfully.',
         sampleResponse: response,
       };
@@ -509,7 +668,7 @@ export class AiKeysService implements OnModuleInit {
       return {
         valid: false,
         success: false,
-        model: model || 'gpt-4o-mini',
+        model: resolvedModel,
         message: err.message || 'Connection failed',
       };
     }

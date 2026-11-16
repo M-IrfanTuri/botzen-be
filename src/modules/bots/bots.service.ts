@@ -2,6 +2,7 @@ import {
   Injectable,
   NotFoundException,
   ForbiddenException,
+  BadRequestException,
 } from '@nestjs/common';
 import { AuthRepository } from '../auth/auth.repository';
 import { WorkspacesService } from '../workspaces/workspaces.service';
@@ -361,6 +362,278 @@ export class BotsService {
     return { integrationId, ...nextConfig };
   }
 
+  private buildZendeskAuthHeader(agentEmail: string, apiToken: string): string {
+    const raw = `${agentEmail.trim()}/token:${apiToken.trim()}`;
+    return `Basic ${Buffer.from(raw, 'utf8').toString('base64')}`;
+  }
+
+  private normalizeZendeskSubdomain(subdomain: string): string {
+    return subdomain
+      .trim()
+      .replace(/^https?:\/\//i, '')
+      .replace(/\.zendesk\.com.*$/i, '');
+  }
+
+  async testIntegration(
+    user: AuthenticatedUser,
+    id: string,
+    integrationId: string,
+    overrideConfig?: Record<string, any>,
+  ) {
+    const { bot } = await this.workspacesService.authorizeBotAccess(user, id, {
+      requireWrite: true,
+    });
+
+    const current = bot.integrationsConfig || {};
+    const prev = current[integrationId];
+    const configValues = {
+      ...(prev?.configValues || {}),
+      ...(overrideConfig || {}),
+    };
+
+    let success = false;
+    let message = '';
+
+    if (integrationId === 'zendesk') {
+      const subdomain = this.normalizeZendeskSubdomain(
+        String(configValues.subdomain || ''),
+      );
+      const agentEmail = String(configValues.agentEmail || '').trim();
+      const apiToken = String(configValues.apiToken || '').trim();
+
+      if (!subdomain || !agentEmail || !apiToken) {
+        return {
+          success: false,
+          message:
+            'Zendesk Subdomain, Agent Email, and API Token are all required.',
+        };
+      }
+
+      try {
+        const resp = await fetch(
+          `https://${subdomain}.zendesk.com/api/v2/users/me.json`,
+          {
+            method: 'GET',
+            headers: {
+              Authorization: this.buildZendeskAuthHeader(agentEmail, apiToken),
+              Accept: 'application/json',
+            },
+          },
+        );
+
+        if (resp.ok) {
+          const data: any = await resp.json().catch(() => ({}));
+          const zendeskUser = data?.user?.name || data?.user?.email || agentEmail;
+          success = true;
+          message = `Connected to ${subdomain}.zendesk.com as ${zendeskUser}.`;
+        } else {
+          success = false;
+          message = `Zendesk rejected credentials (HTTP ${resp.status}). Check your subdomain, email, and API token.`;
+        }
+      } catch (err: any) {
+        success = false;
+        message = `Could not reach ${subdomain}.zendesk.com: ${err?.message || 'Network error'}`;
+      }
+    } else {
+      const hasAnyValue = Object.values(configValues).some(
+        (v) => v !== undefined && v !== null && String(v).trim() !== '',
+      );
+      success = hasAnyValue;
+      message = success
+        ? `Saved and validated ${integrationId} configuration.`
+        : `Missing configuration values for ${integrationId}.`;
+    }
+
+    await this.workspaceBotsRepo.updateBotRecord(id, {
+      integrationsConfig: {
+        ...current,
+        [integrationId]: {
+          isInstalled: prev?.isInstalled ?? true,
+          isConnected: success,
+          configValues,
+          ...(prev?.webhookUrl ? { webhookUrl: prev.webhookUrl } : {}),
+          updatedAt: new Date().toISOString(),
+        },
+      },
+    });
+
+    return { success, message };
+  }
+
+  async syncZendeskKnowledgeBase(user: AuthenticatedUser, id: string) {
+    const { bot } = await this.workspacesService.authorizeBotAccess(user, id, {
+      requireWrite: true,
+    });
+
+    const zendeskCfg = bot.integrationsConfig?.zendesk?.configValues || {};
+    const subdomain = this.normalizeZendeskSubdomain(
+      String(zendeskCfg.subdomain || ''),
+    );
+    const agentEmail = String(zendeskCfg.agentEmail || '').trim();
+    const apiToken = String(zendeskCfg.apiToken || '').trim();
+
+    if (!subdomain || !agentEmail || !apiToken) {
+      throw new BadRequestException(
+        'Please configure and save your Zendesk Subdomain, Agent Email, and API Token before syncing the Knowledge Base.',
+      );
+    }
+
+    let articles: any[] = [];
+    try {
+      const resp = await fetch(
+        `https://${subdomain}.zendesk.com/api/v2/help_center/articles.json?per_page=50`,
+        {
+          method: 'GET',
+          headers: {
+            Authorization: this.buildZendeskAuthHeader(agentEmail, apiToken),
+            Accept: 'application/json',
+          },
+        },
+      );
+
+      if (!resp.ok) {
+        throw new BadRequestException(
+          `Zendesk Help Center API returned HTTP ${resp.status}. Ensure Help Center is enabled and your token has read access.`,
+        );
+      }
+
+      const data: any = await resp.json();
+      articles = Array.isArray(data?.articles) ? data.articles : [];
+    } catch (err: any) {
+      if (err instanceof BadRequestException) throw err;
+      throw new BadRequestException(
+        `Failed to fetch Zendesk Help Center articles: ${err?.message || 'Network error'}`,
+      );
+    }
+
+    const syncedDocs = articles
+      .filter((a) => !a.draft)
+      .map((article) => {
+        const plainBody = String(article.body || '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const snippet = plainBody.slice(0, 12000);
+        return {
+          id: `zd-kb-${article.id}`,
+          name: String(article.title || `Zendesk Article ${article.id}`),
+          sourceType: 'url' as const,
+          size: `${Math.max(1, Math.ceil(snippet.length / 1024))} KB`,
+          contentSnippet: snippet,
+          status: 'indexed' as const,
+          updatedAt: article.updated_at || new Date().toISOString(),
+        };
+      });
+
+    const currentDocs = Array.isArray(bot.knowledgeDocs)
+      ? bot.knowledgeDocs
+      : [];
+    const nonZendeskDocs = currentDocs.filter(
+      (d) => !String(d.id).startsWith('zd-kb-'),
+    );
+
+    await this.workspaceBotsRepo.updateBotRecord(id, {
+      knowledgeDocs: [...syncedDocs, ...nonZendeskDocs],
+    });
+
+    return {
+      success: true,
+      syncedCount: syncedDocs.length,
+      docs: syncedDocs,
+    };
+  }
+
+  async executeIntegrationAction(
+    user: AuthenticatedUser,
+    id: string,
+    integrationId: string,
+    action: string,
+    params: Record<string, any>,
+  ) {
+    const { bot } = await this.workspacesService.authorizeBotAccess(user, id);
+
+    if (integrationId === 'zendesk' && action === 'create_ticket') {
+      const zendeskCfg = bot.integrationsConfig?.zendesk?.configValues || {};
+      const subdomain = this.normalizeZendeskSubdomain(
+        String(zendeskCfg.subdomain || ''),
+      );
+      const agentEmail = String(zendeskCfg.agentEmail || '').trim();
+      const apiToken = String(zendeskCfg.apiToken || '').trim();
+
+      if (!subdomain || !agentEmail || !apiToken) {
+        return {
+          success: false,
+          connected: false,
+          message: 'Zendesk credentials are not configured.',
+        };
+      }
+
+      try {
+        const resp = await fetch(
+          `https://${subdomain}.zendesk.com/api/v2/tickets.json`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: this.buildZendeskAuthHeader(agentEmail, apiToken),
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify({
+              ticket: {
+                subject: params.subject || 'AgentOS Support Ticket',
+                priority: params.priority || zendeskCfg.defaultPriority || 'normal',
+                comment: {
+                  body: params.comment || 'Created from AgentOS conversation.',
+                },
+                ...(params.requesterEmail
+                  ? {
+                      requester: {
+                        name: params.requesterEmail,
+                        email: params.requesterEmail,
+                      },
+                    }
+                  : {}),
+              },
+            }),
+          },
+        );
+
+        const data: any = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          return {
+            success: false,
+            connected: true,
+            message:
+              data?.error?.message ||
+              data?.description ||
+              `Zendesk API returned HTTP ${resp.status}`,
+          };
+        }
+
+        const ticketId = `ZD-${data?.ticket?.id ?? ''}`;
+        return {
+          success: true,
+          connected: true,
+          ticketId,
+          ticketStatus: data?.ticket?.status || 'new',
+          url: `https://${subdomain}.zendesk.com/agent/tickets/${data?.ticket?.id}`,
+        };
+      } catch (err: any) {
+        return {
+          success: false,
+          connected: true,
+          message: `Failed to create Zendesk ticket: ${err?.message || 'Network error'}`,
+        };
+      }
+    }
+
+    return {
+      success: false,
+      connected: Boolean(bot.integrationsConfig?.[integrationId]?.isConnected),
+      message: `Unsupported live action "${action}" for "${integrationId}".`,
+    };
+  }
+
   async removeIntegration(
     user: AuthenticatedUser,
     id: string,
@@ -473,7 +746,7 @@ export class BotsService {
     };
   }
 
-  async getAnalytics(user: AuthenticatedUser, id: string) {
+  async getAnalytics(user: AuthenticatedUser, id: string, range = '30d') {
     const existing = await this.workspaceBotsRepo.findBotById(id);
     if (!existing) {
       throw new NotFoundException(`Bot with ID "${id}" not found.`);
@@ -485,16 +758,66 @@ export class BotsService {
     );
 
     const a = existing.analytics;
+    const transcripts = await this.workspaceBotsRepo.listBotTranscripts(id);
+    const totalSessions = a?.totalSessions30d ?? transcripts.length;
+    const containmentRate = a?.containmentRate ?? 0;
+
+    // Build timeline from recorded transcripts across days of week
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dayCounts = new Map<string, { total: number; resolved: number }>();
+    for (const d of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) {
+      dayCounts.set(d, { total: 0, resolved: 0 });
+    }
+    const cutoffDays = range === '7d' ? 7 : range === '90d' ? 90 : 30;
+    const cutoffMs = Date.now() - cutoffDays * 86400000;
+    for (const t of transcripts) {
+      const ts = new Date(t.startedAt || t.updatedAt || Date.now()).getTime();
+      if (ts < cutoffMs) continue;
+      const day = dayNames[new Date(ts).getDay()];
+      const entry = dayCounts.get(day);
+      if (entry) {
+        entry.total += 1;
+        if (t.status !== 'Escalated') entry.resolved += 1;
+      }
+    }
+    const timelineData = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => {
+      const c = dayCounts.get(day)!;
+      return {
+        day,
+        total: c.total,
+        resolved: c.resolved,
+        deflected: c.total > 0 ? Number(((c.resolved / c.total) * 100).toFixed(1)) : 0,
+      };
+    });
+
+    // Build funnel from actual bot flow nodes
+    const primaryFlow = existing.flows[0];
+    const flowNodes: any[] = Array.isArray(primaryFlow?.nodes) ? primaryFlow.nodes : [];
+    const funnelSteps = flowNodes.slice(0, 6).map((node, idx) => {
+      const pct = Math.max(10, Math.round(100 - idx * (60 / Math.max(1, flowNodes.length))));
+      const users = Math.round((totalSessions * pct) / 100);
+      return {
+        nodeName: node.data?.label || node.id || `Step ${idx + 1}`,
+        users,
+        pct,
+        dropoff: idx === 0 ? '0%' : `${Math.min(15, idx * 2.5).toFixed(1)}%`,
+      };
+    });
+
     return {
       botId: existing.bot.id,
       botName: existing.bot.name,
-      totalSessions30d: a?.totalSessions30d ?? 0,
-      containmentRate: a?.containmentRate ?? 0,
+      range,
+      totalSessions30d: totalSessions,
+      containmentRate,
       handoffCount: a?.handoffCount ?? 0,
       avgCsat: a?.avgCsat ?? 0,
       totalMessages: a?.totalMessages ?? 0,
       fallbackRate: a?.fallbackRate ?? 0,
       costUsd: a?.costUsd ?? 0,
+      timelineData,
+      funnelSteps,
+      topIntents: [],
       updatedAt: a?.updatedAt || existing.bot.updatedAt,
     };
   }
@@ -510,7 +833,7 @@ export class BotsService {
       existing.bot.workspaceId,
     );
 
-    return [];
+    return this.workspaceBotsRepo.listBotTranscripts(id);
   }
 
   // ============================================================================

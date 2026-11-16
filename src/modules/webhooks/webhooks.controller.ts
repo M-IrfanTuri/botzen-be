@@ -1,8 +1,12 @@
-import { Controller, Get, Post, Body, Param, Query, Req, Headers } from '@nestjs/common';
+import { Controller, Get, Post, Delete, Body, Param, Query, Req, Headers } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { WebhooksService } from './webhooks.service';
 import { RegenerateSecretDto } from './dto/regenerate-secret.dto';
 import { Public } from '../../common/decorators/public.decorator';
+import {
+  CurrentUser,
+  AuthenticatedUser,
+} from '../../common/decorators/current-user.decorator';
 
 @ApiTags('Webhooks')
 @Controller('webhooks')
@@ -12,15 +16,21 @@ export class WebhooksController {
   @ApiBearerAuth()
   @Get('config')
   @ApiOperation({ summary: 'Get webhook endpoint URL and signing secret' })
-  getConfig(@Query('botId') botId: string) {
-    return this.webhooksService.getEndpointConfig(botId || 'default-bot');
+  getConfig(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query('botId') botId: string,
+  ) {
+    return this.webhooksService.getEndpointConfig(user, botId || 'default-bot');
   }
 
   @ApiBearerAuth()
   @Post('regenerate-secret')
   @ApiOperation({ summary: 'Rotate webhook signing secret' })
-  regenerateSecret(@Body() dto: RegenerateSecretDto) {
-    return this.webhooksService.regenerateSecret(dto.botId);
+  regenerateSecret(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() dto: RegenerateSecretDto,
+  ) {
+    return this.webhooksService.regenerateSecret(user, dto.botId);
   }
 
   @Public()
@@ -41,7 +51,32 @@ export class WebhooksController {
   @ApiBearerAuth()
   @Get('logs')
   @ApiOperation({ summary: 'List recent inbound webhook events' })
-  getLogs(@Query('botId') botId: string) {
-    return this.webhooksService.getLogs(botId || 'default-bot');
+  getLogs(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query('botId') botId: string,
+  ) {
+    return this.webhooksService.getLogs(user, botId || 'default-bot');
+  }
+
+  @ApiBearerAuth()
+  @Post('test')
+  @ApiOperation({ summary: 'Dispatch an authenticated test webhook from Studio' })
+  testWebhook(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() body: { botId: string; payload?: any },
+    @Req() req: any,
+  ) {
+    const ip = req.ip || req.connection?.remoteAddress || '127.0.0.1';
+    return this.webhooksService.testWebhook(user, body.botId, body.payload || {}, ip);
+  }
+
+  @ApiBearerAuth()
+  @Delete('logs')
+  @ApiOperation({ summary: 'Clear webhook event logs for a bot' })
+  clearLogs(
+    @CurrentUser() user: AuthenticatedUser,
+    @Query('botId') botId: string,
+  ) {
+    return this.webhooksService.clearLogs(user, botId);
   }
 }

@@ -605,10 +605,16 @@ export class AuthService implements OnModuleInit {
     userId: string,
     memberId: string,
     dto: UpdateTeamMemberRoleDto,
+    workspaceId?: string,
   ) {
     const found = await this.repo.findUserById(userId);
     if (!found) {
       throw new UnauthorizedException('User not found');
+    }
+
+    const targetWorkspaceId = workspaceId || found.workspace?.id;
+    if (!targetWorkspaceId) {
+      throw new ForbiddenException('No active workspace found');
     }
 
     if (
@@ -619,7 +625,11 @@ export class AuthService implements OnModuleInit {
       throw new ForbiddenException('Only Workspace Owners and Admins can change member roles');
     }
 
-    const res = await this.repo.updateWorkspaceMemberRole(memberId, dto.role);
+    const res = await this.repo.updateWorkspaceMemberRole(
+      memberId,
+      dto.role,
+      targetWorkspaceId,
+    );
     if (!res) {
       throw new NotFoundException('Team member not found');
     }
@@ -630,16 +640,21 @@ export class AuthService implements OnModuleInit {
     await this.repo.recordAuditLog({
       userId,
       event: 'TEAM_MEMBER_ROLE_UPDATED',
-      metadata: { memberId, newRole: dto.role },
+      metadata: { memberId, newRole: dto.role, workspaceId: targetWorkspaceId },
     });
 
     return res;
   }
 
-  async removeTeamMember(userId: string, memberId: string) {
+  async removeTeamMember(userId: string, memberId: string, workspaceId?: string) {
     const found = await this.repo.findUserById(userId);
     if (!found) {
       throw new UnauthorizedException('User not found');
+    }
+
+    const targetWorkspaceId = workspaceId || found.workspace?.id;
+    if (!targetWorkspaceId) {
+      throw new ForbiddenException('No active workspace found');
     }
 
     if (
@@ -650,7 +665,7 @@ export class AuthService implements OnModuleInit {
       throw new ForbiddenException('Only Workspace Owners and Admins can remove team members');
     }
 
-    const res = await this.repo.removeWorkspaceMember(memberId);
+    const res = await this.repo.removeWorkspaceMember(memberId, targetWorkspaceId);
     if (res.isOwner) {
       throw new ForbiddenException('Cannot remove the primary Workspace Owner');
     }
@@ -661,7 +676,7 @@ export class AuthService implements OnModuleInit {
     await this.repo.recordAuditLog({
       userId,
       event: 'TEAM_MEMBER_REMOVED',
-      metadata: { memberId },
+      metadata: { memberId, workspaceId: targetWorkspaceId },
     });
 
     return { success: true, id: memberId };
@@ -673,11 +688,9 @@ export class AuthService implements OnModuleInit {
       throw new UnauthorizedException('User account not found');
     }
 
-    if (dto.password) {
-      const valid = await this.verifyPassword(dto.password, found.user.passwordHash);
-      if (!valid) {
-        throw new UnauthorizedException('Incorrect password confirmation');
-      }
+    const valid = await this.verifyPassword(dto.password, found.user.passwordHash);
+    if (!valid) {
+      throw new UnauthorizedException('Incorrect password confirmation');
     }
 
     await this.repo.recordAuditLog({

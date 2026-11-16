@@ -171,6 +171,31 @@ export class WorkspacesService {
   }
 
   /**
+   * Resolves a bot by ID and verifies the authenticated user has access to its workspace.
+   */
+  async authorizeBotAccess(
+    user: AuthenticatedUser,
+    botId: string,
+    options?: { requireWrite?: boolean; requireAdmin?: boolean; requireOwner?: boolean },
+  ) {
+    const found = await this.workspaceBotsRepo.findBotById(botId);
+    if (!found) {
+      throw new NotFoundException(`Bot with ID "${botId}" not found.`);
+    }
+
+    const auth = await this.resolveAuthorizedWorkspace(
+      user,
+      found.bot.workspaceId,
+      options,
+    );
+
+    return {
+      bot: found.bot,
+      ...auth,
+    };
+  }
+
+  /**
    * Creates a new multi-tenant workspace owned by the authenticated user.
    */
   async create(user: AuthenticatedUser, dto: CreateWorkspaceDto) {

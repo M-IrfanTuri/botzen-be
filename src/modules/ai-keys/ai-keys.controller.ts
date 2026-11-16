@@ -55,6 +55,24 @@ export class AiKeysController {
     return this.aiKeysService.testConnectionForUser(user, provider, dto);
   }
 
+  @Post('complete')
+  @ApiOperation({ summary: 'Execute an LLM completion using the workspace BYOK key' })
+  complete(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body()
+    body: {
+      workspaceId?: string;
+      botId?: string;
+      provider?: string;
+      model?: string;
+      systemPrompt?: string;
+      userPrompt: string;
+      temperature?: number;
+    },
+  ) {
+    return this.aiKeysService.completeForUser(user, body);
+  }
+
   @Delete(':provider')
   @ApiOperation({ summary: 'Delete provider key' })
   remove(

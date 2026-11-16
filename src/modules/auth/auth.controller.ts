@@ -225,9 +225,15 @@ export class AuthController {
     @CurrentUser() user: AuthenticatedUser | null,
     @Param('memberId') memberId: string,
     @Body() dto: UpdateTeamMemberRoleDto,
+    @Query('workspaceId') workspaceId?: string,
   ) {
     const authUser = this.requireUser(user);
-    return this.authService.updateTeamMemberRole(authUser.id, memberId, dto);
+    return this.authService.updateTeamMemberRole(
+      authUser.id,
+      memberId,
+      dto,
+      workspaceId || authUser.activeWorkspaceId,
+    );
   }
 
   @ApiBearerAuth()
@@ -236,9 +242,14 @@ export class AuthController {
   removeTeamMember(
     @CurrentUser() user: AuthenticatedUser | null,
     @Param('memberId') memberId: string,
+    @Query('workspaceId') workspaceId?: string,
   ) {
     const authUser = this.requireUser(user);
-    return this.authService.removeTeamMember(authUser.id, memberId);
+    return this.authService.removeTeamMember(
+      authUser.id,
+      memberId,
+      workspaceId || authUser.activeWorkspaceId,
+    );
   }
 
   @ApiBearerAuth()
