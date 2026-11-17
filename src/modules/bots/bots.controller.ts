@@ -10,10 +10,18 @@ import {
   Query,
   HttpCode,
   HttpStatus,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { BotsService } from './bots.service';
 import { CreateBotDto } from './dto/create-bot.dto';
-import { UpdateBotDto, CreateKnowledgeDocDto, UpsertBotIntegrationDto } from './dto/update-bot.dto';
+import {
+  UpdateBotDto,
+  CreateKnowledgeDocDto,
+  ExtractKnowledgeUrlDto,
+  UpsertBotIntegrationDto,
+} from './dto/update-bot.dto';
 import { BotQueryDto } from './dto/bot-query.dto';
 import {
   CurrentUser,
@@ -105,6 +113,33 @@ export class BotsController {
     @Body() dto: CreateKnowledgeDocDto,
   ) {
     return this.botsService.addKnowledgeDoc(user, id, dto);
+  }
+
+  @Post(':id/knowledge/upload')
+  @HttpCode(HttpStatus.CREATED)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: 10 * 1024 * 1024 },
+    }),
+  )
+  uploadKnowledgeFile(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @UploadedFile()
+    file: { originalname: string; mimetype: string; size: number; buffer: Buffer } | undefined,
+    @Body('name') name?: string,
+  ) {
+    return this.botsService.uploadKnowledgeFile(user, id, file, name);
+  }
+
+  @Post(':id/knowledge/extract-url')
+  @HttpCode(HttpStatus.CREATED)
+  extractKnowledgeUrl(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() dto: ExtractKnowledgeUrlDto,
+  ) {
+    return this.botsService.extractKnowledgeUrl(user, id, dto);
   }
 
   @Delete(':id/knowledge/:docId')

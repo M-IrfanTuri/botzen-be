@@ -58,6 +58,20 @@ export class CreateKnowledgeDocDto {
   contentSnippet?: string;
 }
 
+export class ExtractKnowledgeUrlDto {
+  @IsString()
+  @MinLength(1)
+  @MaxLength(2000)
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  url!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
+  name?: string;
+}
+
 export class UpsertBotIntegrationDto {
   @IsOptional()
   @IsBoolean()

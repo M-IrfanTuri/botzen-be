@@ -65,7 +65,19 @@ export class EngineService {
   interpolateVariables(text: string, variables: Record<string, any>): string {
     if (!text) return '';
     return text.replace(/\{\{\s*([a-zA-Z0-9_.-]+)\s*\}\}/g, (_, key) => {
-      return variables[key] !== undefined ? String(variables[key]) : `{{${key}}}`;
+      const bare = key.replace(/^(user\.|workflow\.|session\.|bot\.)/, '');
+      const candidates = [
+        variables[key],
+        variables[bare],
+        variables[`user.${bare}`],
+        variables[`workflow.${bare}`],
+        variables[`session.${bare}`],
+        variables[`bot.${bare}`],
+      ];
+      const found = candidates.find(
+        (v) => v !== undefined && v !== null && v !== '',
+      );
+      return found !== undefined ? String(found) : `{{${key}}}`;
     });
   }
 

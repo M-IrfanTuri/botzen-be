@@ -13,9 +13,15 @@ import {
   StoredBotAnalytics,
 } from '../workspaces/workspace-bots.repository';
 import { CreateBotDto } from './dto/create-bot.dto';
-import { UpdateBotDto, CreateKnowledgeDocDto, UpsertBotIntegrationDto } from './dto/update-bot.dto';
+import {
+  UpdateBotDto,
+  CreateKnowledgeDocDto,
+  ExtractKnowledgeUrlDto,
+  UpsertBotIntegrationDto,
+} from './dto/update-bot.dto';
 import { BotQueryDto } from './dto/bot-query.dto';
 import * as crypto from 'crypto';
+import * as zlib from 'zlib';
 import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 
 @Injectable()
@@ -289,6 +295,206 @@ export class BotsService {
     });
 
     return newDoc;
+  }
+
+  async uploadKnowledgeFile(
+    user: AuthenticatedUser,
+    id: string,
+    file: { originalname: string; mimetype: string; size: number; buffer: Buffer } | undefined,
+    customName?: string,
+  ) {
+    if (!file || !file.buffer) {
+      throw new BadRequestException('Please select a file to upload.');
+    }
+
+    const extracted = this.extractTextFromBuffer(
+      file.buffer,
+      file.originalname,
+      file.mimetype,
+    );
+    if (!extracted) {
+      throw new BadRequestException(
+        'Could not extract readable text from this file. Please upload a text-based PDF, .txt, .md, .csv, .json, or .html file.',
+      );
+    }
+
+    const sizeLabel =
+      file.size >= 1024 * 1024
+        ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+        : `${Math.max(1, Math.ceil(file.size / 1024))} KB`;
+
+    return this.addKnowledgeDoc(user, id, {
+      name: customName?.trim() || file.originalname,
+      sourceType: 'file',
+      size: sizeLabel,
+      contentSnippet: extracted.slice(0, 50000),
+    });
+  }
+
+  async extractKnowledgeUrl(
+    user: AuthenticatedUser,
+    id: string,
+    dto: ExtractKnowledgeUrlDto,
+  ) {
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(dto.url);
+    } catch {
+      throw new BadRequestException('Please enter a valid http or https URL.');
+    }
+    if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+      throw new BadRequestException('Only http and https URLs are supported.');
+    }
+
+    let html: string;
+    try {
+      const response = await fetch(parsedUrl.toString(), {
+        headers: {
+          'User-Agent': 'AgentOS-KnowledgeBot/1.0',
+          Accept: 'text/html,text/plain,application/json;q=0.9,*/*;q=0.8',
+        },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) {
+        throw new BadRequestException(
+          `Failed to fetch URL (HTTP ${response.status}).`,
+        );
+      }
+      html = await response.text();
+    } catch (err: any) {
+      if (err instanceof BadRequestException) throw err;
+      throw new BadRequestException(
+        err?.message || 'Unable to fetch content from the provided URL.',
+      );
+    }
+
+    const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const pageTitle = titleMatch
+      ? this.decodeHtmlEntities(titleMatch[1]).replace(/\s+/g, ' ').trim()
+      : '';
+    const extracted = this.extractTextFromHtml(html);
+
+    if (!extracted) {
+      throw new BadRequestException(
+        'No readable text content could be extracted from this URL.',
+      );
+    }
+
+    const sizeKb = Math.max(1, Math.ceil(Buffer.byteLength(extracted, 'utf8') / 1024));
+    return this.addKnowledgeDoc(user, id, {
+      name: dto.name?.trim() || pageTitle || parsedUrl.hostname + parsedUrl.pathname,
+      sourceType: 'url',
+      size: `${sizeKb} KB`,
+      contentSnippet: extracted.slice(0, 50000),
+    });
+  }
+
+  private extractTextFromBuffer(
+    buffer: Buffer,
+    filename: string,
+    mimetype?: string,
+  ): string {
+    const lower = filename.toLowerCase();
+    if (lower.endsWith('.pdf') || mimetype === 'application/pdf') {
+      return this.extractTextFromPdfBuffer(buffer);
+    }
+    const raw = buffer.toString('utf8').replace(/\0/g, '').trim();
+    if (lower.endsWith('.html') || lower.endsWith('.htm') || mimetype === 'text/html') {
+      return this.extractTextFromHtml(raw);
+    }
+    return raw;
+  }
+
+  private extractTextFromHtml(html: string): string {
+    const stripped = html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+      .replace(/<\/(p|div|li|h[1-6]|tr|br|section|article)>/gi, '\n')
+      .replace(/<[^>]+>/g, ' ');
+    return this.decodeHtmlEntities(stripped)
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  private decodeHtmlEntities(text: string): string {
+    return text
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'");
+  }
+
+  private extractTextFromPdfBuffer(buffer: Buffer): string {
+    const rawLatin = buffer.toString('latin1');
+    const chunks: string[] = [];
+
+    const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+    let match: RegExpExecArray | null;
+    while ((match = streamRegex.exec(rawLatin)) !== null) {
+      const streamBytes = Buffer.from(match[1], 'latin1');
+      let decoded = '';
+      try {
+        decoded = zlib.inflateSync(streamBytes).toString('latin1');
+      } catch {
+        try {
+          decoded = zlib.inflateRawSync(streamBytes).toString('latin1');
+        } catch {
+          decoded = match[1];
+        }
+      }
+      const extracted = this.extractPdfOperatorsText(decoded);
+      if (extracted) {
+        chunks.push(extracted);
+      }
+    }
+
+    if (chunks.length === 0) {
+      const fallback = this.extractPdfOperatorsText(rawLatin);
+      if (fallback) chunks.push(fallback);
+    }
+
+    return chunks.join('\n').replace(/\s+/g, ' ').trim();
+  }
+
+  private extractPdfOperatorsText(content: string): string {
+    const parts: string[] = [];
+    const literalRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*(?:Tj|'|")/g;
+    let m: RegExpExecArray | null;
+    while ((m = literalRegex.exec(content)) !== null) {
+      const cleaned = m[1]
+        .replace(/\\n/g, '\n')
+        .replace(/\\r/g, ' ')
+        .replace(/\\t/g, ' ')
+        .replace(/\\\(/g, '(')
+        .replace(/\\\)/g, ')')
+        .replace(/\\\\/g, '\\');
+      if (/[a-zA-Z0-9]/.test(cleaned)) {
+        parts.push(cleaned);
+      }
+    }
+
+    const arrayRegex = /\[((?:[^[\]]|\([^()]*\))*)\]\s*TJ/g;
+    while ((m = arrayRegex.exec(content)) !== null) {
+      const inner = m[1];
+      const itemRegex = /\(([^()\\]*(?:\\.[^()\\]*)*)\)/g;
+      let im: RegExpExecArray | null;
+      let line = '';
+      while ((im = itemRegex.exec(inner)) !== null) {
+        line += im[1]
+          .replace(/\\\(/g, '(')
+          .replace(/\\\)/g, ')')
+          .replace(/\\\\/g, '\\');
+      }
+      if (/[a-zA-Z0-9]/.test(line)) {
+        parts.push(line);
+      }
+    }
+
+    return parts.join(' ').trim();
   }
 
   async removeKnowledgeDoc(
