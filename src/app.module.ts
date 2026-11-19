@@ -5,7 +5,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { HealthModule } from './modules/health/health.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { WorkspacesModule } from './modules/workspaces/workspaces.module';
-import { BotsModule } from './modules/bots/bots.module';
+import { BotsModule } from './modules/bots/bot.module';
 import { FlowsModule } from './modules/flows/flows.module';
 import { EngineModule } from './modules/engine/engine.module';
 import { EmulatorModule } from './modules/emulator/emulator.module';
