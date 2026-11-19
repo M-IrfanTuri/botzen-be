@@ -398,11 +398,120 @@ export class BotsService {
     if (lower.endsWith('.pdf') || mimetype === 'application/pdf') {
       return this.extractTextFromPdfBuffer(buffer);
     }
+    if (
+      lower.endsWith('.docx') ||
+      mimetype ===
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ) {
+      return this.extractTextFromDocxBuffer(buffer);
+    }
+    if (lower.endsWith('.doc') || mimetype === 'application/msword') {
+      return this.extractTextFromLegacyDocBuffer(buffer);
+    }
     const raw = buffer.toString('utf8').replace(/\0/g, '').trim();
     if (lower.endsWith('.html') || lower.endsWith('.htm') || mimetype === 'text/html') {
       return this.extractTextFromHtml(raw);
     }
     return raw;
+  }
+
+  private extractTextFromDocxBuffer(buffer: Buffer): string {
+    // 1. Locate End of Central Directory (EOCD) signature 0x06054b50 from the end
+    let eocdOffset = -1;
+    const minSearch = Math.max(0, buffer.length - 65557);
+    for (let i = buffer.length - 22; i >= minSearch; i--) {
+      if (buffer.readUInt32LE(i) === 0x06054b50) {
+        eocdOffset = i;
+        break;
+      }
+    }
+    if (eocdOffset < 0) return '';
+
+    const cdEntryCount = buffer.readUInt16LE(eocdOffset + 10);
+    const cdOffset = buffer.readUInt32LE(eocdOffset + 16);
+
+    // 2. Walk Central Directory entries for exact compressedSize & localHeaderOffset
+    const xmlParts: string[] = [];
+    let cursor = cdOffset;
+    for (let i = 0; i < cdEntryCount && cursor + 46 <= buffer.length; i++) {
+      if (buffer.readUInt32LE(cursor) !== 0x02014b50) break;
+
+      const compressionMethod = buffer.readUInt16LE(cursor + 10);
+      const compressedSize = buffer.readUInt32LE(cursor + 20);
+      const fileNameLen = buffer.readUInt16LE(cursor + 28);
+      const extraLen = buffer.readUInt16LE(cursor + 30);
+      const commentLen = buffer.readUInt16LE(cursor + 32);
+      const localHeaderOffset = buffer.readUInt32LE(cursor + 42);
+
+      const entryName = buffer
+        .toString('utf8', cursor + 46, cursor + 46 + fileNameLen)
+        .replace(/\\/g, '/')
+        .replace(/^\.\//, '');
+      cursor += 46 + fileNameLen + extraLen + commentLen;
+
+      if (!/^word\/(document\d*|header\d*|footer\d*)\.xml$/i.test(entryName)) {
+        continue;
+      }
+
+      if (
+        localHeaderOffset + 30 > buffer.length ||
+        buffer.readUInt32LE(localHeaderOffset) !== 0x04034b50
+      ) {
+        continue;
+      }
+
+      const localNameLen = buffer.readUInt16LE(localHeaderOffset + 26);
+      const localExtraLen = buffer.readUInt16LE(localHeaderOffset + 28);
+      const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
+      const dataEnd = Math.min(buffer.length, dataStart + compressedSize);
+      const slice = buffer.subarray(dataStart, dataEnd);
+
+      try {
+        let xml = '';
+        if (compressionMethod === 0) {
+          xml = slice.toString('utf8');
+        } else if (compressionMethod === 8) {
+          xml = zlib.inflateRawSync(slice).toString('utf8');
+        }
+        if (xml) {
+          const text = xml
+            .replace(/<w:tab[^>]*\/>/gi, '\t')
+            .replace(/<w:br[^>]*\/>/gi, '\n')
+            .replace(/<\/w:p>/gi, '\n')
+            .replace(/<\/w:tr>/gi, '\n')
+            .replace(/<\/w:tc>/gi, '\t')
+            .replace(/<[^>]+>/g, '')
+            .replace(/&amp;/g, '&')
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/&apos;/g, "'")
+            .replace(/[ \t]+\n/g, '\n')
+            .replace(/\n{3,}/g, '\n\n')
+            .trim();
+          if (text) xmlParts.push(text);
+        }
+      } catch {
+        // Ignore malformed entry
+      }
+    }
+
+    return xmlParts.join('\n\n').trim();
+  }
+
+  private extractTextFromLegacyDocBuffer(buffer: Buffer): string {
+    // Extract readable ASCII/UTF-16LE runs from binary .doc (OLE2) containers
+    const asciiMatches = buffer
+      .toString('latin1')
+      .match(/[A-Za-z0-9][A-Za-z0-9 ,.;:!?'"()\-/@#%&*+=\n\r\t]{8,}/g);
+    const cleaned = (asciiMatches || [])
+      .map((s) => s.replace(/\s+/g, ' ').trim())
+      .filter(
+        (s) =>
+          s.length >= 10 &&
+          !/^(Root Entry|WordDocument|1Table|0Table|SummaryInformation|Microsoft)/i.test(s),
+      );
+    return Array.from(new Set(cleaned)).join('\n').trim();
   }
 
   private extractTextFromHtml(html: string): string {

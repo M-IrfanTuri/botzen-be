@@ -30,7 +30,7 @@ import {
 
 @Controller('bots')
 export class BotsController {
-  constructor(private readonly botsService: BotsService) {}
+  constructor(private readonly botsService: BotsService) { }
 
   @Get('templates')
   getTemplates() {
