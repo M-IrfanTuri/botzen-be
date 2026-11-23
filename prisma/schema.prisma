@@ -247,6 +247,7 @@ model Flow {
   nodes          Json          // Array of CustomNode (@xyflow/react)
   edges          Json          // Array of CustomEdge (@xyflow/react)
   variables      Json          // Array of FlowVariable
+  duplicateNodes Json?         @default("[]") // Array of duplicated nodes metadata & history (dependent & independent)
   viewport       Json?         // { x, y, zoom }
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
@@ -256,16 +257,17 @@ model Flow {
 }
 
 model FlowVersion {
-  id          String   @id @default(uuid())
-  flowId      String
-  version     Int
-  nodes       Json
-  edges       Json
-  variables   Json
-  changelog   String?
-  publishedAt DateTime @default(now())
+  id             String   @id @default(uuid())
+  flowId         String
+  version        Int
+  nodes          Json
+  edges          Json
+  variables      Json
+  duplicateNodes Json?    @default("[]")
+  changelog      String?
+  publishedAt    DateTime @default(now())
 
-  flow        Flow     @relation(fields: [flowId], references: [id], onDelete: Cascade)
+  flow           Flow     @relation(fields: [flowId], references: [id], onDelete: Cascade)
 
   @@unique([flowId, version])
 }

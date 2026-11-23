@@ -152,6 +152,7 @@ export interface StoredFlow {
   isDefault: boolean;
   currentVersion: number;
   nodes: any[];
+  duplicateNodes?: any[];
   edges: any[];
   variables: any[];
   viewport: { x: number; y: number; zoom: number } | null;
@@ -1254,12 +1255,27 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     data: {
       name?: string;
       description?: string;
+      instructions?: string;
       nodes: any[];
       edges: any[];
       variables?: any[];
+      duplicateNodes?: any[];
       viewport?: { x: number; y: number; zoom: number };
     },
   ): Promise<StoredFlow | null> {
+    // Extract instructions from explicit data or from autonomous node in nodes
+    const autonomousNode = (data.nodes || []).find(
+      (n: any) => n.type === 'autonomousNode' || n.data?.isAutonomous,
+    );
+    const resolvedInstructions =
+      typeof data.instructions === 'string'
+        ? data.instructions
+        : typeof autonomousNode?.data?.instructions === 'string'
+        ? autonomousNode.data.instructions
+        : typeof autonomousNode?.data?.systemPrompt === 'string'
+        ? autonomousNode.data.systemPrompt
+        : undefined;
+
     if (this.usePrisma) {
       try {
         const existing = flowId
@@ -1277,6 +1293,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
                 nodes: data.nodes,
                 edges: data.edges,
                 ...(data.variables ? { variables: data.variables } : {}),
+                ...(data.duplicateNodes !== undefined ? { duplicateNodes: data.duplicateNodes } : {}),
                 ...(data.viewport ? { viewport: data.viewport } : {}),
               },
               include: {
@@ -1292,6 +1309,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
                 nodes: data.nodes ?? [],
                 edges: data.edges ?? [],
                 variables: data.variables ?? [],
+                duplicateNodes: data.duplicateNodes ?? [],
                 viewport: data.viewport ?? { x: 0, y: 0, zoom: 0.9 },
               },
               include: {
@@ -1299,10 +1317,16 @@ export class WorkspaceBotsRepository implements OnModuleInit {
               },
             });
 
+        // Save instructions directly into your existing Bot.instructions column in Prisma
         await this.prisma.bot
           .update({
             where: { id: botId },
-            data: { updatedAt: new Date() },
+            data: {
+              updatedAt: new Date(),
+              ...(resolvedInstructions !== undefined
+                ? { instructions: resolvedInstructions }
+                : {}),
+            },
           })
           .catch(() => {});
         return this.mapPrismaFlow(saved);
@@ -1358,6 +1382,173 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     if (bot) bot.updatedAt = nowIso;
     this.persistVaultToDisk();
     return updated;
+  }
+
+  async duplicateNodeInFlow(
+    flowId: string,
+    dto: {
+      nodeId?: string;
+      node?: Record<string, any>;
+      position?: { x: number; y: number };
+      label?: string;
+    },
+  ): Promise<{
+    success: boolean;
+    duplicatedNode: any;
+    flow: StoredFlow;
+  } | null> {
+    const flow = await this.findFlowById(flowId);
+    if (!flow) return null;
+
+    const currentNodes: any[] = Array.isArray(flow.nodes) ? flow.nodes : [];
+    let target = dto.nodeId
+      ? currentNodes.find((n: any) => n.id === dto.nodeId)
+      : null;
+
+    if (!target && dto.node) {
+      target = dto.node;
+    }
+
+    if (!target) return null;
+
+    const rawLabel =
+      (target.data?.label || '').trim() ||
+      (target.type === 'autonomousNode' ? 'Autonomous' : 'Node');
+
+    // Extract base name, removing existing (Duplicate ...) suffix if present
+    const dupMatch = rawLabel.match(
+      /^(.*?)(?:\s+\(Duplicate(?:\s+(\d+))?\))?$/i,
+    );
+    let baseName = dupMatch && dupMatch[1] ? dupMatch[1].trim() : rawLabel;
+    if (
+      target.type === 'autonomousNode' &&
+      (baseName.toLowerCase() === 'autonomous node' ||
+        baseName.toLowerCase() === 'autonomous')
+    ) {
+      baseName = 'Autonomous';
+    }
+
+    // Determine next duplicate number
+    const escapedBase = baseName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const dupPattern = new RegExp(
+      `^${escapedBase}(?:\\s+\\(Duplicate(?:\\s+(\\d+))?\\))?$`,
+      'i',
+    );
+
+    const usedDupNumbers = new Set<number>();
+    for (const n of currentNodes) {
+      const lbl = (n.data?.label || '').trim();
+      const m = lbl.match(dupPattern);
+      if (m) {
+        if (m[1]) {
+          const num = parseInt(m[1], 10);
+          if (!isNaN(num) && num > 0) usedDupNumbers.add(num);
+        } else if (lbl.toLowerCase().includes('(duplicate)')) {
+          usedDupNumbers.add(1);
+        }
+      }
+    }
+
+    let nextDupNum = 1;
+    while (usedDupNumbers.has(nextDupNum)) {
+      nextDupNum++;
+    }
+
+    const duplicateLabel =
+      dto.label ||
+      (nextDupNum === 1
+        ? `${baseName} (Duplicate)`
+        : `${baseName} (Duplicate ${nextDupNum})`);
+
+    const uniqueNodeId = `node-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
+    const clonedData = JSON.parse(JSON.stringify(target.data || {}));
+
+    if (Array.isArray(clonedData.cards)) {
+      clonedData.cards = clonedData.cards.map((card: any, idx: number) => ({
+        ...card,
+        id: `card-${Date.now()}-${idx}-${Math.floor(Math.random() * 10000)}`,
+        config: card.config ? JSON.parse(JSON.stringify(card.config)) : {},
+      }));
+    }
+
+    if (Array.isArray(clonedData.learningExperiences)) {
+      clonedData.learningExperiences = clonedData.learningExperiences.map(
+        (lx: any, idx: number) => ({
+          ...lx,
+          id: `lx-${Date.now()}-${idx}-${Math.floor(Math.random() * 10000)}`,
+        }),
+      );
+    }
+
+    if (Array.isArray(clonedData.autonomousTransitions)) {
+      clonedData.autonomousTransitions = clonedData.autonomousTransitions.map(
+        (tr: any, idx: number) => ({
+          ...tr,
+          id: `trans-${Date.now()}-${idx}-${Math.floor(Math.random() * 10000)}`,
+        }),
+      );
+    }
+
+    let candidateX = dto.position ? dto.position.x : (target.position?.x || 100) + 50;
+    let candidateY = dto.position ? dto.position.y : (target.position?.y || 100) + 50;
+
+    let hasOverlap = currentNodes.some(
+      (n: any) =>
+        Math.abs((n.position?.x || 0) - candidateX) < 40 &&
+        Math.abs((n.position?.y || 0) - candidateY) < 40,
+    );
+    while (hasOverlap) {
+      candidateX += 50;
+      candidateY += 50;
+      hasOverlap = currentNodes.some(
+        (n: any) =>
+          Math.abs((n.position?.x || 0) - candidateX) < 40 &&
+          Math.abs((n.position?.y || 0) - candidateY) < 40,
+      );
+    }
+
+    const duplicatedNode = {
+      id: uniqueNodeId,
+      type: target.type || 'standardNode',
+      position: { x: candidateX, y: candidateY },
+      data: {
+        ...clonedData,
+        label: duplicateLabel,
+        isDuplicate: true,
+        duplicatedFromNodeId: target.id,
+      },
+    };
+
+    const updatedNodes = [...currentNodes, duplicatedNode];
+    const currentEdges = Array.isArray(flow.edges) ? flow.edges : [];
+
+    const existingDuplicateNodes = Array.isArray(flow.duplicateNodes)
+      ? flow.duplicateNodes
+      : [];
+    const duplicateRecord = {
+      id: uniqueNodeId,
+      originalNodeId: target.id,
+      label: duplicateLabel,
+      createdAt: new Date().toISOString(),
+    };
+    const updatedDuplicateNodes = [...existingDuplicateNodes, duplicateRecord];
+
+    const savedFlow = await this.saveBotFlow(flow.botId, flow.id, {
+      name: flow.name,
+      description: flow.description || undefined,
+      nodes: updatedNodes,
+      edges: currentEdges,
+      variables: flow.variables,
+      duplicateNodes: updatedDuplicateNodes,
+    });
+
+    if (!savedFlow) return null;
+
+    return {
+      success: true,
+      duplicatedNode,
+      flow: savedFlow,
+    };
   }
 
   async deleteBotFlow(flowId: string): Promise<boolean> {
@@ -1926,6 +2117,7 @@ export class WorkspaceBotsRepository implements OnModuleInit {
       isDefault: Boolean(record.isDefault),
       currentVersion: record.currentVersion ?? 1,
       nodes: Array.isArray(record.nodes) ? record.nodes : [],
+      duplicateNodes: Array.isArray(record.duplicateNodes) ? record.duplicateNodes : [],
       edges: Array.isArray(record.edges) ? record.edges : [],
       variables: Array.isArray(record.variables) ? record.variables : [],
       viewport: (record.viewport as any) || { x: 0, y: 0, zoom: 0.9 },
