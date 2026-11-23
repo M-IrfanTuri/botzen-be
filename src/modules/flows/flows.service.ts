@@ -5,6 +5,7 @@ import { WorkspaceBotsRepository } from '../workspaces/workspace-bots.repository
 import { WorkspacesService } from '../workspaces/workspaces.service';
 import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
 import { SaveFlowDto } from './dto/save-flow.dto';
+import { DuplicateNodeDto } from './dto/duplicate-node.dto';
 
 @Injectable()
 export class FlowsService {
@@ -93,9 +94,11 @@ export class FlowsService {
       {
         name: dto.name,
         description: dto.description,
+        instructions: dto.instructions,
         nodes: dto.nodes,
         edges: dto.edges,
         variables: dto.variables,
+        duplicateNodes: dto.duplicateNodes,
         viewport: dto.viewport,
       },
     );
@@ -103,6 +106,24 @@ export class FlowsService {
       throw new NotFoundException(`Could not save flow for bot ${dto.botId}`);
     }
     return saved;
+  }
+
+  async duplicateNode(user: AuthenticatedUser, flowId: string, dto: DuplicateNodeDto) {
+    const flow = await this.workspaceBotsRepo.findFlowById(flowId);
+    if (!flow) {
+      throw new NotFoundException(`Flow ${flowId} not found`);
+    }
+    await this.workspacesService.authorizeBotAccess(user, flow.botId, {
+      requireWrite: true,
+    });
+
+    const result = await this.workspaceBotsRepo.duplicateNodeInFlow(flowId, dto);
+    if (!result) {
+      throw new NotFoundException(
+        `Failed to duplicate node in flow ${flowId}: node not found`,
+      );
+    }
+    return result;
   }
 
   async publish(user: AuthenticatedUser, flowId: string, changelog?: string) {

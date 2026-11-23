@@ -4,6 +4,7 @@ import { FlowsService } from './flows.service';
 import { SaveFlowDto } from './dto/save-flow.dto';
 import { PublishFlowDto } from './dto/publish-flow.dto';
 import { CopilotFlowDto } from './dto/copilot-flow.dto';
+import { DuplicateNodeDto } from './dto/duplicate-node.dto';
 import {
   CurrentUser,
   AuthenticatedUser,
@@ -41,6 +42,16 @@ export class FlowsController {
     @Query('id') id?: string,
   ) {
     return this.flowsService.save(user, id || dto.id || null, dto);
+  }
+
+  @Post(':id/nodes/duplicate')
+  @ApiOperation({ summary: 'Duplicate a node in flow and store in backend database' })
+  duplicateNode(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body() dto: DuplicateNodeDto,
+  ) {
+    return this.flowsService.duplicateNode(user, id, dto);
   }
 
   @Post(':id/publish')

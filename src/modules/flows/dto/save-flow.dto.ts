@@ -23,6 +23,11 @@ export class SaveFlowDto {
   @IsOptional()
   description?: string;
 
+  @ApiPropertyOptional({ example: 'You are an intelligent AgentOS AI assistant...' })
+  @IsString()
+  @IsOptional()
+  instructions?: string;
+
   @ApiProperty({ type: [Object], example: [] })
   @IsArray()
   @IsObject({ each: true })
@@ -40,6 +45,13 @@ export class SaveFlowDto {
   @IsObject({ each: true })
   @Type(() => Object)
   variables: Record<string, any>[];
+
+  @ApiPropertyOptional({ type: [Object], example: [] })
+  @IsArray()
+  @IsOptional()
+  @IsObject({ each: true })
+  @Type(() => Object)
+  duplicateNodes?: Record<string, any>[];
 
   @ApiPropertyOptional({ example: { x: 0, y: 0, zoom: 1 } })
   @IsObject()
