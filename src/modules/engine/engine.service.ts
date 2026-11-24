@@ -3,6 +3,7 @@ import * as vm from 'node:vm';
 import { AiService } from '../ai/ai.service';
 import { AiKeysService } from '../ai-keys/ai-keys.service';
 import { WorkspaceBotsRepository } from '../workspaces/workspace-bots.repository';
+import { executeLiveIntegrationAction } from '../../common/integrations/integration-executor';
 
 export interface Card {
   id: string;
@@ -191,6 +192,21 @@ export class EngineService {
     }
 
     const outputs: StepOutput[] = [];
+
+    if (userInput !== undefined && depth === 0) {
+      context.variables['user.lastMessage'] = userInput;
+      context.variables['userMessage'] = userInput;
+      context.variables['lastMessage'] = userInput;
+      context.variables['input'] = userInput;
+      if (!Array.isArray(context.variables.__history)) {
+        context.variables.__history = [];
+      }
+      context.variables.__history.push({ role: 'user', content: userInput });
+      if (context.variables.__history.length > 20) {
+        context.variables.__history = context.variables.__history.slice(-20);
+      }
+    }
+
     const nodeMap = new Map<string, Node>(nodes.map((n) => [n.id, n]));
     let currentNode = nodeMap.get(context.currentNodeId);
 
@@ -213,14 +229,220 @@ export class EngineService {
     });
 
     // If waiting for input and user replied:
-    if (context.isWaitingForInput && userInput !== undefined && context.waitingCard) {
-      const targetVar = context.waitingCard.config?.variableName || context.waitingCard.config?.targetVariable;
-      if (targetVar) {
-        context.variables[targetVar] = userInput;
+    if (context.isWaitingForInput && userInput !== undefined) {
+      if (context.waitingCard) {
+        const targetVar = context.waitingCard.config?.variableName || context.waitingCard.config?.targetVariable;
+        if (targetVar) {
+          context.variables[targetVar] = userInput;
+        }
+        context.cardIndex++;
       }
       context.isWaitingForInput = false;
       context.waitingCard = undefined;
-      context.cardIndex++;
+    }
+
+    // Autonomous node handling: respond to user messages with bot instructions, KB, tools, variables, and exit conditions
+    const isAutonomousNode =
+      currentNode.type === 'autonomousNode' || Boolean(currentNode.data?.isAutonomous);
+    if (isAutonomousNode) {
+      if (userInput === undefined && depth > 0) {
+        context.isWaitingForInput = true;
+        outputs.push({
+          type: 'wait_input',
+          nodeId: currentNode.id,
+        });
+        return { nextContext: context, outputs };
+      }
+
+      const query = userInput || String(context.variables['user.lastMessage'] || 'Hello');
+      const botRecord = context.botId
+        ? await this.workspaceBotsRepo.findBotById(context.botId)
+        : null;
+
+      // Filter Knowledge Base docs by node.data.knowledgeBases when specified
+      const attachedKbs: string[] | undefined = currentNode.data?.knowledgeBases;
+      let filteredDocs = botRecord?.bot.knowledgeDocs || [];
+      if (Array.isArray(attachedKbs)) {
+        if (attachedKbs.length === 0) {
+          filteredDocs = [];
+        } else if (!attachedKbs.includes('__all__')) {
+          const directMatches = filteredDocs.filter((d) => attachedKbs.includes(d.id));
+          filteredDocs = directMatches.length > 0 ? directMatches : filteredDocs;
+        }
+      }
+      const kbContext = this.aiService.buildKnowledgeContext(filteredDocs, query);
+
+      const baseInstructions =
+        currentNode.data?.instructions ||
+        botRecord?.bot.instructions ||
+        'You are an intelligent AgentOS assistant. Answer inquiries clearly and concisely.';
+      const personaTone = botRecord?.bot.settings?.personaTone;
+      const safetyGuardrails = botRecord?.bot.settings?.safetyGuardrails;
+      const learningRules = Array.isArray(currentNode.data?.learningExperiences)
+        ? currentNode.data.learningExperiences
+            .map((lx: any) => `- Scenario: "${lx.userQuery}" => Directive: ${lx.correction || 'Supervisor approved pattern'}`)
+            .join('\n')
+        : '';
+
+      const autonomousVars: Array<{ id: string; name: string; access: 'read' | 'write' | 'read_write' }> =
+        Array.isArray(currentNode.data?.autonomousVariables) ? currentNode.data.autonomousVariables : [];
+      const readableVars = autonomousVars
+        .filter((v) => v.access === 'read' || v.access === 'read_write')
+        .map((v) => `- ${v.name}: ${JSON.stringify(context.variables[v.name] ?? context.variables[`workflow.${v.name}`] ?? '')}`)
+        .join('\n');
+      const writableVars = autonomousVars
+        .filter((v) => v.access === 'write' || v.access === 'read_write')
+        .map((v) => v.name);
+
+      const enabledTools = (currentNode.data?.cards || []).filter((c) => c.enabled !== false);
+      const transitions: Array<{ id: string; condition: string; targetNodeId?: string }> =
+        Array.isArray(currentNode.data?.autonomousTransitions) ? currentNode.data.autonomousTransitions : [];
+
+      const needsActionBlock = writableVars.length > 0 || enabledTools.length > 0 || transitions.length > 0;
+      const actionInstructions = needsActionBlock
+        ? [
+            'If you need to update variables, invoke a tool, or exit to a transition, append a single block at the very end of your reply:',
+            '<agent_actions>{"setVariables":{},"runTool":"","transitionId":""}</agent_actions>',
+            writableVars.length > 0 ? `Writable variables: ${writableVars.join(', ')}` : '',
+            enabledTools.length > 0
+              ? `Available tools (pass card id in "runTool"): ${enabledTools.map((t) => `${t.id} (${t.title || t.type})`).join(', ')}`
+              : '',
+            transitions.length > 0
+              ? `Exit conditions (pass transition id in "transitionId" when met): ${transitions.map((t) => `${t.id}: "${t.condition}"`).join('; ')}`
+              : '',
+          ]
+            .filter(Boolean)
+            .join('\n')
+        : '';
+
+      const historyLines = Array.isArray(context.variables.__history)
+        ? context.variables.__history
+            .slice(-10, -1)
+            .map((h: any) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.content}`)
+            .join('\n')
+        : '';
+
+      const systemPrompt = [
+        baseInstructions,
+        personaTone ? `Persona & Tone: ${personaTone}` : '',
+        safetyGuardrails ? `GLOBAL SAFETY GUARDRAILS (STRICT):\n${safetyGuardrails}` : '',
+        kbContext ? `Use the following Knowledge Base context when relevant:\n${kbContext}` : '',
+        learningRules ? `SUPERVISED LEARNING DIRECTIVES:\n${learningRules}` : '',
+        readableVars ? `Current Variables:\n${readableVars}` : '',
+        actionInstructions,
+        historyLines ? `Recent conversation:\n${historyLines}` : '',
+      ]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const nodeModelOverride =
+        currentNode.data?.autonomousModel && currentNode.data.autonomousModel !== 'default'
+          ? String(currentNode.data.autonomousModel)
+          : undefined;
+      const explicitProvider = nodeModelOverride
+        ? this.aiService.inferProvider(nodeModelOverride)
+        : botRecord?.bot.settings?.defaultProvider;
+
+      const byok = context.workspaceId
+        ? await this.aiKeysService.getDecryptedProviderConfig(
+            context.workspaceId,
+            explicitProvider,
+          )
+        : null;
+
+      const resolvedModel = nodeModelOverride || byok?.selectedModel || 'gpt-4o-mini';
+      const resolvedProvider = this.aiService.inferProvider(resolvedModel, explicitProvider || byok?.provider);
+      const resolvedTemp =
+        typeof currentNode.data?.autonomousTemperature === 'number'
+          ? currentNode.data.autonomousTemperature
+          : undefined;
+
+      let rawReply = '';
+      try {
+        rawReply = await this.aiService.runPrompt({
+          systemPrompt,
+          userPrompt: query,
+          provider: resolvedProvider,
+          model: resolvedModel,
+          providerKey: byok?.apiKey,
+          baseUrl: byok?.baseUrl || undefined,
+          organizationId: byok?.organizationId || undefined,
+          temperature: resolvedTemp,
+        });
+      } catch (err: any) {
+        this.logger.warn(`Autonomous node AI call failed: ${err?.message}`);
+        rawReply = err?.message || 'Unable to generate AI response. Please check your AI Key configuration.';
+      }
+
+      // Parse & strip optional <agent_actions>...</agent_actions>
+      let replyText = rawReply;
+      let triggeredTransitionId = '';
+      const actionMatch = rawReply.match(/<agent_actions>([\s\S]*?)<\/agent_actions>/i);
+      if (actionMatch) {
+        replyText = rawReply.replace(actionMatch[0], '').trim();
+        try {
+          const parsedActions = JSON.parse(actionMatch[1].trim());
+          if (parsedActions?.setVariables && typeof parsedActions.setVariables === 'object') {
+            for (const [k, v] of Object.entries(parsedActions.setVariables)) {
+              if (writableVars.includes(k)) {
+                context.variables[k] = v;
+                context.variables[`workflow.${k}`] = v;
+              }
+            }
+          }
+          if (typeof parsedActions?.runTool === 'string' && parsedActions.runTool) {
+            const toolCard = enabledTools.find((t) => t.id === parsedActions.runTool);
+            if (toolCard) {
+              await this.executeToolCard(toolCard, context);
+            }
+          }
+          if (typeof parsedActions?.transitionId === 'string' && parsedActions.transitionId) {
+            triggeredTransitionId = parsedActions.transitionId;
+          }
+        } catch {
+          // Ignore malformed action JSON
+        }
+      }
+
+      if (Array.isArray(context.variables.__history)) {
+        context.variables.__history.push({ role: 'assistant', content: replyText });
+      }
+      if (replyText) {
+        outputs.push({
+          type: 'message',
+          nodeId: currentNode.id,
+          content: replyText,
+        });
+      }
+
+      // Follow matching exit condition edge if triggered
+      if (triggeredTransitionId) {
+        const matchedTransition = transitions.find((t) => t.id === triggeredTransitionId);
+        const transitionEdge =
+          edges.find(
+            (e) => e.source === currentNode?.id && e.sourceHandle === `transition-${triggeredTransitionId}`,
+          ) ||
+          (matchedTransition?.targetNodeId
+            ? { target: matchedTransition.targetNodeId }
+            : undefined);
+        if (transitionEdge?.target && nodeMap.has(transitionEdge.target)) {
+          context.currentNodeId = transitionEdge.target;
+          context.cardIndex = 0;
+          context.isWaitingForInput = false;
+          const next = await this.step(nodes, edges, context, undefined, depth + 1);
+          return {
+            nextContext: next.nextContext,
+            outputs: [...outputs, ...next.outputs],
+          };
+        }
+      }
+
+      context.isWaitingForInput = true;
+      outputs.push({
+        type: 'wait_input',
+        nodeId: currentNode.id,
+      });
+      return { nextContext: context, outputs };
     }
 
     const cards = currentNode.data?.cards || [];
@@ -325,7 +547,10 @@ export class EngineService {
 
         case 'ai_agent': {
           const basePrompt = card.config?.systemPrompt || 'You are an intelligent assistant.';
-          const userPrompt = this.interpolateVariables(card.config?.promptMessage || 'Assist the user.', context.variables);
+          const fallbackPrompt = String(context.variables['user.lastMessage'] || 'Assist the user.');
+          const userPrompt = card.config?.promptMessage
+            ? this.interpolateVariables(card.config.promptMessage, context.variables)
+            : fallbackPrompt;
           let kbContext = '';
           if (context.botId && card.config?.useKnowledgeBase !== false) {
             const botRecord = await this.workspaceBotsRepo.findBotById(context.botId);
@@ -336,25 +561,47 @@ export class EngineService {
               );
             }
           }
-          const prompt = kbContext
-            ? `${basePrompt}\n\nUse the following Knowledge Base context when relevant:\n${kbContext}`
-            : basePrompt;
+          const historyLines = Array.isArray(context.variables.__history)
+            ? context.variables.__history
+                .slice(-10, -1)
+                .map((h: any) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.content}`)
+                .join('\n')
+            : '';
+          const prompt = [
+            basePrompt,
+            kbContext ? `Use the following Knowledge Base context when relevant:\n${kbContext}` : '',
+            historyLines ? `Recent conversation:\n${historyLines}` : '',
+          ]
+            .filter(Boolean)
+            .join('\n\n');
+          const requestedModel = card.config?.model || 'gpt-4o-mini';
+          const inferredProvider = this.aiService.inferProvider(requestedModel, card.config?.provider);
           const byok = context.workspaceId
             ? await this.aiKeysService.getDecryptedProviderConfig(
                 context.workspaceId,
-                card.config?.provider,
+                inferredProvider,
               )
             : null;
-          const response = await this.aiService.runPrompt({
-            systemPrompt: prompt,
-            userPrompt,
-            provider: card.config?.provider || byok?.provider,
-            model: card.config?.model || byok?.selectedModel || 'gpt-4o-mini',
-            providerKey: byok?.apiKey,
-            baseUrl: byok?.baseUrl || undefined,
-            organizationId: byok?.organizationId || undefined,
-            temperature: card.config?.temperature,
-          });
+          let response = '';
+          try {
+            response = await this.aiService.runPrompt({
+              systemPrompt: prompt,
+              userPrompt,
+              provider: inferredProvider || byok?.provider,
+              model: card.config?.model || byok?.selectedModel || 'gpt-4o-mini',
+              providerKey: byok?.apiKey,
+              baseUrl: byok?.baseUrl || undefined,
+              organizationId: byok?.organizationId || undefined,
+              temperature: card.config?.temperature,
+            });
+          } catch (err: any) {
+            this.logger.warn(`AI Agent card failed: ${err?.message}`);
+            response = err?.message || 'Unable to generate AI response. Please check your AI Key configuration.';
+          }
+
+          if (Array.isArray(context.variables.__history)) {
+            context.variables.__history.push({ role: 'assistant', content: response });
+          }
 
           outputs.push({
             type: 'message',
@@ -366,6 +613,35 @@ export class EngineService {
           if (card.config?.outputVariable) {
             context.variables[card.config.outputVariable] = response;
           }
+          context.cardIndex++;
+          break;
+        }
+
+        case 'http_request': {
+          await this.executeToolCard(card, context);
+          context.cardIndex++;
+          break;
+        }
+
+        case 'carousel': {
+          const items = Array.isArray(card.config?.items) ? card.config.items : [];
+          if (items.length > 0) {
+            const summary = items
+              .map((it: any) => `• ${it.title || 'Item'}${it.subtitle ? ` — ${it.subtitle}` : ''}`)
+              .join('\n');
+            outputs.push({
+              type: 'message',
+              nodeId: currentNode.id,
+              cardId: card.id,
+              content: summary,
+            });
+          }
+          context.cardIndex++;
+          break;
+        }
+
+        case 'integration_action': {
+          await this.executeToolCard(card, context);
           context.cardIndex++;
           break;
         }
@@ -395,6 +671,83 @@ export class EngineService {
     });
 
     return { nextContext: context, outputs };
+  }
+
+  private async executeToolCard(card: Card, context: ExecutionContext): Promise<void> {
+    try {
+      if (card.type === 'execute_code' && card.config?.codeSnippet) {
+        context.variables = this.executeJsSnippet(card.config.codeSnippet, context.variables);
+        return;
+      }
+      if (card.type === 'set_variable') {
+        const varName = card.config?.targetVariable || card.config?.variableName;
+        const expr = card.config?.expression || card.config?.value;
+        if (varName && expr !== undefined) {
+          const val = this.interpolateVariables(String(expr), context.variables);
+          context.variables[varName] = val;
+          context.variables[`workflow.${varName}`] = val;
+        }
+        return;
+      }
+      if (card.type === 'http_request' && card.config?.url) {
+        const method = card.config.method || 'GET';
+        const url = this.interpolateVariables(String(card.config.url), context.variables);
+        let headers: Record<string, string> = {};
+        if (card.config.headers) {
+          try {
+            headers = JSON.parse(this.interpolateVariables(String(card.config.headers), context.variables));
+          } catch {}
+        }
+        const init: RequestInit = { method, headers };
+        if (method !== 'GET' && card.config.body) {
+          init.body = this.interpolateVariables(String(card.config.body), context.variables);
+        }
+        const resp = await fetch(url, init);
+        const text = await resp.text();
+        const outVar = card.config.outputVariable || 'apiResponse';
+        context.variables[outVar] = text;
+        context.variables[`workflow.${outVar}`] = text;
+        return;
+      }
+      if (card.type === 'integration_action') {
+        const integrationId = card.config?.integrationId || 'zendesk';
+        const action = card.config?.integrationAction || 'create_ticket';
+        const rawParams = card.config?.actionParams || {};
+        const resolvedParams: Record<string, any> = {};
+        for (const [k, v] of Object.entries(rawParams)) {
+          resolvedParams[k] =
+            typeof v === 'string' ? this.interpolateVariables(v, context.variables) : v;
+        }
+
+        const outVar = card.config?.outputVariable || 'ticketId';
+        if (context.botId) {
+          const botRecord = await this.workspaceBotsRepo.findBotById(context.botId);
+          const cfgValues = botRecord?.bot.integrationsConfig?.[integrationId]?.configValues;
+          if (cfgValues && Object.keys(cfgValues).length > 0) {
+            const liveRes = await executeLiveIntegrationAction(
+              integrationId,
+              action,
+              cfgValues,
+              resolvedParams,
+            );
+            const resultVal =
+              liveRes.ticketId || liveRes.contactId || liveRes.caseId || liveRes.messageId || liveRes.ts || JSON.stringify(liveRes);
+            context.variables[outVar] = resultVal;
+            context.variables[`workflow.${outVar}`] = resultVal;
+            if (liveRes.ticketStatus) {
+              context.variables['workflow.ticketStatus'] = liveRes.ticketStatus;
+            }
+            return;
+          }
+        }
+
+        const fallbackId = `ZD-${Math.floor(10000 + Math.random() * 90000)}`;
+        context.variables[outVar] = fallbackId;
+        context.variables[`workflow.${outVar}`] = fallbackId;
+      }
+    } catch (err: any) {
+      this.logger.warn(`Tool card "${card.title || card.type}" failed: ${err?.message}`);
+    }
   }
 }
 

@@ -32,13 +32,27 @@ export class WebchatController {
     return this.webchatService.updateConfig(user, botId || 'default-bot', patch);
   }
 
+  private resolveHost(req: Request): string {
+    const protoHeader = req.headers['x-forwarded-proto'];
+    const proto =
+      (Array.isArray(protoHeader) ? protoHeader[0] : protoHeader)?.split(',')[0]?.trim() ||
+      req.protocol ||
+      'http';
+    const hostHeader = req.headers['x-forwarded-host'];
+    const host =
+      (Array.isArray(hostHeader) ? hostHeader[0] : hostHeader)?.split(',')[0]?.trim() ||
+      req.get('host');
+    return `${proto}://${host}`;
+  }
+
   @Public()
   @Get('widget/:botId.js')
   @ApiOperation({ summary: 'Public embeddable JS widget for external websites' })
-  getWidgetScript(@Param('botId') botId: string, @Req() req: Request, @Res() res: Response) {
-    const host = `${req.protocol}://${req.get('host')}`;
-    const js = this.webchatService.generateWidgetJs(botId, host);
-    res.setHeader('Content-Type', 'application/javascript');
+  async getWidgetScript(@Param('botId') botId: string, @Req() req: Request, @Res() res: Response) {
+    const host = this.resolveHost(req);
+    const js = await this.webchatService.generateWidgetJs(botId, host);
+    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.send(js);
   }
 
@@ -46,8 +60,10 @@ export class WebchatController {
   @Get('embed/:botId')
   @ApiOperation({ summary: 'Public embeddable webchat iframe page' })
   async getEmbedHtml(@Param('botId') botId: string, @Req() req: Request, @Res() res: Response) {
-    const host = `${req.protocol}://${req.get('host')}`;
+    const host = this.resolveHost(req);
     const html = await this.webchatService.generateEmbedHtml(botId, host);
+    res.removeHeader('X-Frame-Options');
+    res.setHeader('Content-Security-Policy', 'frame-ancestors *');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   }

@@ -863,15 +863,13 @@ export class WorkspaceBotsRepository implements OnModuleInit {
     if (this.usePrisma) {
       try {
         const {
-          settings,
           knowledgeDocs,
-          integrationsConfig,
           ...prismaPatch
         } = patch;
         if (
-          settings !== undefined ||
+          prismaPatch.settings !== undefined ||
           knowledgeDocs !== undefined ||
-          integrationsConfig !== undefined
+          prismaPatch.integrationsConfig !== undefined
         ) {
           if (!this.vault.botExtras) {
             this.vault.botExtras = {};
@@ -879,16 +877,16 @@ export class WorkspaceBotsRepository implements OnModuleInit {
           const prevExtras = this.vault.botExtras[botId] || {};
           this.vault.botExtras[botId] = {
             ...prevExtras,
-            ...(settings !== undefined ? { settings } : {}),
+            ...(prismaPatch.settings !== undefined ? { settings: prismaPatch.settings } : {}),
             ...(knowledgeDocs !== undefined ? { knowledgeDocs } : {}),
-            ...(integrationsConfig !== undefined ? { integrationsConfig } : {}),
+            ...(prismaPatch.integrationsConfig !== undefined ? { integrationsConfig: prismaPatch.integrationsConfig } : {}),
           };
           this.persistVaultToDisk();
         }
         const updated = Object.keys(prismaPatch).length > 0
           ? await this.prisma.bot.update({
               where: { id: botId },
-              data: prismaPatch,
+              data: prismaPatch as any,
               include: {
                 analytics: true,
                 flows: { select: { id: true, nodes: true } },
@@ -1924,10 +1922,12 @@ export class WorkspaceBotsRepository implements OnModuleInit {
       channels: Array.isArray(record.channels) ? record.channels : ['webchat'],
       isAutonomous: Boolean(record.isAutonomous),
       instructions: record.instructions || null,
-      ...(extras?.settings ? { settings: extras.settings } : {}),
+      ...((record.settings || extras?.settings)
+        ? { settings: record.settings || extras?.settings }
+        : {}),
       ...(extras?.knowledgeDocs ? { knowledgeDocs: extras.knowledgeDocs } : {}),
-      ...(extras?.integrationsConfig
-        ? { integrationsConfig: extras.integrationsConfig }
+      ...((record.integrationsConfig || extras?.integrationsConfig)
+        ? { integrationsConfig: record.integrationsConfig || extras?.integrationsConfig }
         : {}),
       createdAt: record.createdAt.toISOString(),
       updatedAt: record.updatedAt.toISOString(),

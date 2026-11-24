@@ -148,27 +148,87 @@ export class WebchatService implements OnModuleInit {
     return updated;
   }
 
-  generateWidgetJs(botId: string, host: string): string {
+  async generateWidgetJs(botId: string, host: string): Promise<string> {
+    const cfg = await this.getConfig(botId);
+    const safeBotId = JSON.stringify(botId);
+    const safeHost = JSON.stringify(host);
+    const width = Number(cfg.windowWidth) || 400;
+    const height = Number(cfg.windowHeight) || 640;
+    const isLeft = cfg.launcherPosition === 'bottom-left';
+    const side = isLeft ? 'left' : 'right';
+    const primary = JSON.stringify(cfg.primaryColor || '#a53231');
+
     return `
 (function() {
   if (window.AgentOSWidgetLoaded) return;
   window.AgentOSWidgetLoaded = true;
 
-  var botId = "${botId}";
-  var host = "${host}";
+  var botId = ${safeBotId};
+  var host = ${safeHost};
+  var primaryColor = ${primary};
 
-  var iframe = document.createElement("iframe");
-  iframe.src = host + "/api/v1/webchat/embed/" + botId;
-  iframe.style.position = "fixed";
-  iframe.style.bottom = "20px";
-  iframe.style.right = "20px";
-  iframe.style.width = "420px";
-  iframe.style.height = "660px";
-  iframe.style.border = "none";
-  iframe.style.zIndex = "999999";
-  iframe.style.borderRadius = "16px";
-  iframe.style.boxShadow = "0 12px 40px rgba(0,0,0,0.22)";
-  document.body.appendChild(iframe);
+  function mountWidget() {
+    if (!document.body) return;
+
+    var container = document.createElement("div");
+    container.id = "agentos-webchat-root";
+    container.style.position = "fixed";
+    container.style.bottom = "20px";
+    container.style.${side} = "20px";
+    container.style.zIndex = "999999";
+    container.style.display = "flex";
+    container.style.flexDirection = "column";
+    container.style.alignItems = ${isLeft ? '"flex-start"' : '"flex-end"'};
+    container.style.gap = "12px";
+
+    var iframe = document.createElement("iframe");
+    iframe.src = host + "/api/v1/webchat/embed/" + encodeURIComponent(botId);
+    iframe.title = "AgentOS Chat";
+    iframe.allow = "clipboard-write";
+    iframe.style.width = "${width}px";
+    iframe.style.maxWidth = "calc(100vw - 32px)";
+    iframe.style.height = "${height}px";
+    iframe.style.maxHeight = "calc(100vh - 100px)";
+    iframe.style.border = "none";
+    iframe.style.borderRadius = "16px";
+    iframe.style.boxShadow = "0 12px 40px rgba(0,0,0,0.22)";
+    iframe.style.display = "block";
+
+    var toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.setAttribute("aria-label", "Toggle chat widget");
+    toggleBtn.style.width = "52px";
+    toggleBtn.style.height = "52px";
+    toggleBtn.style.borderRadius = "9999px";
+    toggleBtn.style.border = "none";
+    toggleBtn.style.background = primaryColor;
+    toggleBtn.style.color = "#ffffff";
+    toggleBtn.style.cursor = "pointer";
+    toggleBtn.style.display = "flex";
+    toggleBtn.style.alignItems = "center";
+    toggleBtn.style.justifyContent = "center";
+    toggleBtn.style.boxShadow = "0 8px 24px rgba(0,0,0,0.22)";
+    toggleBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+    var isOpen = true;
+    toggleBtn.addEventListener("click", function() {
+      isOpen = !isOpen;
+      iframe.style.display = isOpen ? "block" : "none";
+      toggleBtn.innerHTML = isOpen
+        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
+        : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    });
+
+    container.appendChild(iframe);
+    container.appendChild(toggleBtn);
+    document.body.appendChild(container);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountWidget);
+  } else {
+    mountWidget();
+  }
 })();
 `;
   }
@@ -207,17 +267,47 @@ export class WebchatService implements OnModuleInit {
       };
     }
 
-    const result = await this.engineService.step(
+    let result = await this.engineService.step(
       flow.nodes,
       flow.edges || [],
       ctx,
       text,
     );
-    this.sessions.set(sid, result.nextContext);
 
-    const messages = result.outputs
+    let messages = result.outputs
       .filter((o) => o.type === 'message' && o.content)
       .map((o) => o.content as string);
+
+    // If the flow had already finished on a previous turn and produced no new messages,
+    // re-enter an autonomous or ai_agent node so multi-turn AI chat continues working.
+    if (text && messages.length === 0 && !result.nextContext.isWaitingForInput) {
+      const aiNode =
+        flow.nodes.find((n: any) => n.type === 'autonomousNode' || n.data?.isAutonomous) ||
+        flow.nodes.find((n: any) =>
+          Array.isArray(n.data?.cards) && n.data.cards.some((c: any) => c.type === 'ai_agent' && c.enabled !== false),
+        );
+      if (aiNode) {
+        const retryCtx: ExecutionContext = {
+          ...result.nextContext,
+          currentNodeId: aiNode.id,
+          cardIndex: 0,
+          isWaitingForInput: false,
+          waitingCard: undefined,
+        };
+        result = await this.engineService.step(
+          flow.nodes,
+          flow.edges || [],
+          retryCtx,
+          text,
+        );
+        messages = result.outputs
+          .filter((o) => o.type === 'message' && o.content)
+          .map((o) => o.content as string);
+      }
+    }
+
+    this.sessions.set(sid, result.nextContext);
+
     const choiceOutput = result.outputs.find((o) => o.type === 'choice');
 
     this.workspaceBotsRepo
@@ -258,6 +348,7 @@ export class WebchatService implements OnModuleInit {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <link rel="icon" href="data:," />
   <title>${botName}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

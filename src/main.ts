@@ -16,13 +16,35 @@ async function bootstrap() {
   if (httpAdapter?.disable) {
     httpAdapter.disable('x-powered-by');
   }
-  app.use((_req: any, res: any, next: () => void) => {
+  app.use((req: any, res: any, next: () => void) => {
+    const reqPath = typeof req.path === 'string' ? req.path : '';
+    const isEmbedRoute = reqPath.includes('/webchat/embed/');
+    const isPublicWebchat =
+      reqPath.startsWith(`/${apiPrefix}/webchat/message`) ||
+      reqPath.startsWith(`/${apiPrefix}/webchat/config`) ||
+      reqPath.startsWith(`/${apiPrefix}/webchat/widget/`) ||
+      isEmbedRoute;
+
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('X-Frame-Options', 'DENY');
+    if (isEmbedRoute) {
+      res.setHeader('Content-Security-Policy', 'frame-ancestors *');
+    } else {
+      res.setHeader('X-Frame-Options', 'DENY');
+    }
     res.setHeader('X-XSS-Protection', '0');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+
+    if (isPublicWebchat && (req.method === 'GET' || req.method === 'POST' || req.method === 'OPTIONS')) {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+      }
+    }
     next();
   });
 

@@ -60,7 +60,7 @@ export class AiService {
       .join('\n\n');
   }
 
-  private inferProvider(modelName: string, explicitProvider?: string): string {
+  inferProvider(modelName: string, explicitProvider?: string): string {
     if (explicitProvider && explicitProvider.trim().length > 0) {
       return explicitProvider.trim().toLowerCase();
     }
@@ -73,12 +73,18 @@ export class AiService {
     return 'openai';
   }
 
+  private normalizeModelId(modelName: string): string {
+    if (modelName === 'claude-3-5-sonnet') return 'claude-3-5-sonnet-latest';
+    return modelName;
+  }
+
   getModel(
     modelName = 'gpt-4o-mini',
     customKey?: string,
     options?: { provider?: string; baseUrl?: string; organizationId?: string },
   ): LanguageModelV1 {
-    const provider = this.inferProvider(modelName, options?.provider);
+    const resolvedModel = this.normalizeModelId(modelName);
+    const provider = this.inferProvider(resolvedModel, options?.provider);
 
     if (provider === 'anthropic') {
       const apiKey = customKey || this.configService.get<string>('ANTHROPIC_API_KEY');
@@ -88,7 +94,7 @@ export class AiService {
         );
       }
       const anthropic = createAnthropic({ apiKey });
-      return anthropic(modelName);
+      return anthropic(resolvedModel);
     }
 
     if (provider === 'gemini' || provider === 'google') {
@@ -99,7 +105,7 @@ export class AiService {
         );
       }
       const google = createGoogleGenerativeAI({ apiKey });
-      return google(modelName);
+      return google(resolvedModel);
     }
 
     if (provider === 'groq') {
@@ -113,7 +119,7 @@ export class AiService {
         apiKey,
         baseURL: options?.baseUrl || 'https://api.groq.com/openai/v1',
       });
-      return groq(modelName);
+      return groq(resolvedModel);
     }
 
     const apiKey = customKey || this.configService.get<string>('OPENAI_API_KEY');
@@ -127,7 +133,7 @@ export class AiService {
       ...(options?.baseUrl ? { baseURL: options.baseUrl } : {}),
       ...(options?.organizationId ? { organization: options.organizationId } : {}),
     });
-    return openai(modelName);
+    return openai(resolvedModel);
   }
 
   async runPromptWithUsage(

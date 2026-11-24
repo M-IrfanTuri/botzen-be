@@ -23,6 +23,12 @@ import { BotQueryDto } from './dto/bot-query.dto';
 import * as crypto from 'crypto';
 import * as zlib from 'zlib';
 import { AuthenticatedUser } from '../../common/decorators/current-user.decorator';
+import {
+  buildZendeskAuthHeader,
+  executeLiveIntegrationAction,
+  normalizeZendeskSubdomain,
+  testIntegrationConnection,
+} from '../../common/integrations/integration-executor';
 
 @Injectable()
 export class BotsService {
@@ -677,18 +683,6 @@ export class BotsService {
     return { integrationId, ...nextConfig };
   }
 
-  private buildZendeskAuthHeader(agentEmail: string, apiToken: string): string {
-    const raw = `${agentEmail.trim()}/token:${apiToken.trim()}`;
-    return `Basic ${Buffer.from(raw, 'utf8').toString('base64')}`;
-  }
-
-  private normalizeZendeskSubdomain(subdomain: string): string {
-    return subdomain
-      .trim()
-      .replace(/^https?:\/\//i, '')
-      .replace(/\.zendesk\.com.*$/i, '');
-  }
-
   async testIntegration(
     user: AuthenticatedUser,
     id: string,
@@ -706,58 +700,10 @@ export class BotsService {
       ...(overrideConfig || {}),
     };
 
-    let success = false;
-    let message = '';
-
-    if (integrationId === 'zendesk') {
-      const subdomain = this.normalizeZendeskSubdomain(
-        String(configValues.subdomain || ''),
-      );
-      const agentEmail = String(configValues.agentEmail || '').trim();
-      const apiToken = String(configValues.apiToken || '').trim();
-
-      if (!subdomain || !agentEmail || !apiToken) {
-        return {
-          success: false,
-          message:
-            'Zendesk Subdomain, Agent Email, and API Token are all required.',
-        };
-      }
-
-      try {
-        const resp = await fetch(
-          `https://${subdomain}.zendesk.com/api/v2/users/me.json`,
-          {
-            method: 'GET',
-            headers: {
-              Authorization: this.buildZendeskAuthHeader(agentEmail, apiToken),
-              Accept: 'application/json',
-            },
-          },
-        );
-
-        if (resp.ok) {
-          const data: any = await resp.json().catch(() => ({}));
-          const zendeskUser = data?.user?.name || data?.user?.email || agentEmail;
-          success = true;
-          message = `Connected to ${subdomain}.zendesk.com as ${zendeskUser}.`;
-        } else {
-          success = false;
-          message = `Zendesk rejected credentials (HTTP ${resp.status}). Check your subdomain, email, and API token.`;
-        }
-      } catch (err: any) {
-        success = false;
-        message = `Could not reach ${subdomain}.zendesk.com: ${err?.message || 'Network error'}`;
-      }
-    } else {
-      const hasAnyValue = Object.values(configValues).some(
-        (v) => v !== undefined && v !== null && String(v).trim() !== '',
-      );
-      success = hasAnyValue;
-      message = success
-        ? `Saved and validated ${integrationId} configuration.`
-        : `Missing configuration values for ${integrationId}.`;
-    }
+    const { success, message } = await testIntegrationConnection(
+      integrationId,
+      configValues,
+    );
 
     await this.workspaceBotsRepo.updateBotRecord(id, {
       integrationsConfig: {
@@ -781,7 +727,7 @@ export class BotsService {
     });
 
     const zendeskCfg = bot.integrationsConfig?.zendesk?.configValues || {};
-    const subdomain = this.normalizeZendeskSubdomain(
+    const subdomain = normalizeZendeskSubdomain(
       String(zendeskCfg.subdomain || ''),
     );
     const agentEmail = String(zendeskCfg.agentEmail || '').trim();
@@ -800,7 +746,7 @@ export class BotsService {
         {
           method: 'GET',
           headers: {
-            Authorization: this.buildZendeskAuthHeader(agentEmail, apiToken),
+            Authorization: buildZendeskAuthHeader(agentEmail, apiToken),
             Accept: 'application/json',
           },
         },
@@ -866,87 +812,8 @@ export class BotsService {
     params: Record<string, any>,
   ) {
     const { bot } = await this.workspacesService.authorizeBotAccess(user, id);
-
-    if (integrationId === 'zendesk' && action === 'create_ticket') {
-      const zendeskCfg = bot.integrationsConfig?.zendesk?.configValues || {};
-      const subdomain = this.normalizeZendeskSubdomain(
-        String(zendeskCfg.subdomain || ''),
-      );
-      const agentEmail = String(zendeskCfg.agentEmail || '').trim();
-      const apiToken = String(zendeskCfg.apiToken || '').trim();
-
-      if (!subdomain || !agentEmail || !apiToken) {
-        return {
-          success: false,
-          connected: false,
-          message: 'Zendesk credentials are not configured.',
-        };
-      }
-
-      try {
-        const resp = await fetch(
-          `https://${subdomain}.zendesk.com/api/v2/tickets.json`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: this.buildZendeskAuthHeader(agentEmail, apiToken),
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify({
-              ticket: {
-                subject: params.subject || 'AgentOS Support Ticket',
-                priority: params.priority || zendeskCfg.defaultPriority || 'normal',
-                comment: {
-                  body: params.comment || 'Created from AgentOS conversation.',
-                },
-                ...(params.requesterEmail
-                  ? {
-                      requester: {
-                        name: params.requesterEmail,
-                        email: params.requesterEmail,
-                      },
-                    }
-                  : {}),
-              },
-            }),
-          },
-        );
-
-        const data: any = await resp.json().catch(() => ({}));
-        if (!resp.ok) {
-          return {
-            success: false,
-            connected: true,
-            message:
-              data?.error?.message ||
-              data?.description ||
-              `Zendesk API returned HTTP ${resp.status}`,
-          };
-        }
-
-        const ticketId = `ZD-${data?.ticket?.id ?? ''}`;
-        return {
-          success: true,
-          connected: true,
-          ticketId,
-          ticketStatus: data?.ticket?.status || 'new',
-          url: `https://${subdomain}.zendesk.com/agent/tickets/${data?.ticket?.id}`,
-        };
-      } catch (err: any) {
-        return {
-          success: false,
-          connected: true,
-          message: `Failed to create Zendesk ticket: ${err?.message || 'Network error'}`,
-        };
-      }
-    }
-
-    return {
-      success: false,
-      connected: Boolean(bot.integrationsConfig?.[integrationId]?.isConnected),
-      message: `Unsupported live action "${action}" for "${integrationId}".`,
-    };
+    const configValues = bot.integrationsConfig?.[integrationId]?.configValues || {};
+    return executeLiveIntegrationAction(integrationId, action, configValues, params || {});
   }
 
   async removeIntegration(

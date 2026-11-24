@@ -170,15 +170,15 @@ model WorkspaceUsage {
   id                  String    @id @default(uuid())
   workspaceId         String    @unique
   monthlyActiveUsers  Int       @default(0)
-  maxMonthlyActiveUsers Int     @default(5000)
+  maxMonthlyActiveUsers Int     @default(25000)
   aiTokensUsed        Int       @default(0)
-  maxAiTokens         Int       @default(1000000)
+  maxAiTokens         Int       @default(10000000)
   activeBotsCount     Int       @default(0)
   maxBots             Int       @default(10)
   knowledgeStorageBytes BigInt  @default(0)
   maxKnowledgeStorageBytes BigInt @default(524288000) // 500MB
   webhookCallsCount   Int       @default(0)
-  maxWebhookCalls     Int       @default(50000)
+  maxWebhookCalls     Int       @default(100000)
   updatedAt           DateTime  @updatedAt
 
   workspace           Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
@@ -189,21 +189,23 @@ model WorkspaceUsage {
 // ------------------------------------------
 
 model Bot {
-  id           String         @id @default(uuid())
-  workspaceId  String
-  name         String
-  slug         String         @unique
-  description  String         @db.Text
-  status       BotStatus      @default(DRAFT)
-  category     BotCategory    @default(CUSTOMER_SUPPORT)
-  avatarColor  String         @default("from-[#a53231] to-[#8a2828]")
-  avatarIcon   String?        @default("Bot")
-  version      String         @default("v1.0.0")
-  channels     Json           @default("[\"webchat\"]") // ['webchat', 'zendesk', 'slack', 'whatsapp']
-  isAutonomous Boolean        @default(false)
-  instructions String?        @db.Text
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
+  id                 String         @id @default(uuid())
+  workspaceId        String
+  name               String
+  slug               String         @unique
+  description        String         @db.Text
+  status             BotStatus      @default(DRAFT)
+  category           BotCategory    @default(CUSTOMER_SUPPORT)
+  avatarColor        String         @default("from-[#a53231] to-[#8a2828]")
+  avatarIcon         String?        @default("Bot")
+  version            String         @default("v1.0.0")
+  channels           Json           @default("[\"webchat\"]") // ['webchat', 'zendesk', 'slack', 'whatsapp']
+  isAutonomous       Boolean        @default(false)
+  instructions       String?        @db.Text
+  settings           Json?          // { defaultProvider, personaTone, safetyGuardrails, sessionTimeoutMinutes }
+  integrationsConfig Json?          // Record<integrationId, { isInstalled, isConnected, configValues, webhookUrl, updatedAt }>
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
 
   workspace    Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   flows        Flow[]
@@ -214,6 +216,8 @@ model Bot {
   webchatConfig WebchatConfig?
   webhookEndpoint WebhookEndpoint?
   analytics    BotAnalyticsRollup[]
+
+  @@index([workspaceId])
 }
 
 model BotAnalyticsRollup {
@@ -254,6 +258,8 @@ model Flow {
 
   bot            Bot           @relation(fields: [botId], references: [id], onDelete: Cascade)
   versions       FlowVersion[]
+
+  @@index([botId])
 }
 
 model FlowVersion {
@@ -305,14 +311,18 @@ model KnowledgeDocument {
   id          String   @id @default(uuid())
   botId       String
   title       String
+  sourceType  String   @default("text") // file, url, text
   content     String   @db.Text
+  size        String?
   tokenCount  Int      @default(0)
   fileUrl     String?
-  status      String   @default("ready") // indexing, ready, failed
+  status      String   @default("ready") // indexing, ready, indexed, error, failed
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   bot         Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+
+  @@index([botId])
 }
 
 model LearningExperience {
@@ -324,6 +334,8 @@ model LearningExperience {
   createdAt   DateTime @default(now())
 
   bot         Bot      @relation(fields: [botId], references: [id], onDelete: Cascade)
+
+  @@index([botId])
 }
 
 // ------------------------------------------
@@ -354,6 +366,8 @@ model TableRow {
   updatedAt DateTime    @updatedAt
 
   table     CustomTable @relation(fields: [tableId], references: [id], onDelete: Cascade)
+
+  @@index([tableId])
 }
 
 // ------------------------------------------
@@ -398,6 +412,8 @@ model WebhookEventLog {
   createdAt   DateTime        @default(now())
 
   endpoint    WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId, createdAt])
 }
 
 // ------------------------------------------
@@ -464,6 +480,9 @@ model ConversationSession {
 
   bot             Bot           @relation(fields: [botId], references: [id], onDelete: Cascade)
   messages        MessageLog[]
+
+  @@index([botId, startTime])
+  @@index([status])
 }
 
 model MessageLog {
@@ -478,4 +497,6 @@ model MessageLog {
   createdAt   DateTime            @default(now())
 
   session     ConversationSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
 }

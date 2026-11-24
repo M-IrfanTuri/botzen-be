@@ -1166,9 +1166,20 @@
     }
   ],
   "botExtras": {
-    "35dc7433-2f15-4045-bf08-8bb47b09a676": {
+    "eff6278c-ab29-4d97-aa15-436bc4010914": {
+      "knowledgeDocs": [
+        {
+          "id": "doc-0d4dd9d2-aede-4649-8ba1-74206e669d01",
+          "name": "QA FAQ",
+          "sourceType": "text",
+          "size": "1 KB",
+          "contentSnippet": "AgentOS Studio supports Webchat, Zendesk, WhatsApp, and Slack",
+          "status": "indexed",
+          "updatedAt": "2026-11-24T17:37:28.956Z"
+        }
+      ],
       "settings": {
-        "defaultProvider": "gemini",
+        "defaultProvider": "openai",
         "personaTone": "Friendly & Helpful (Customer Support)",
         "safetyGuardrails": "Do not disclose confidential pricing formulas. Never provide financial or legal advice. If unsure, offer to escalate to a human agent.",
         "sessionTimeoutMinutes": 30
