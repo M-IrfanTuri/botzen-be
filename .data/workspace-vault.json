@@ -89,6 +89,21 @@
       "webhookCallsCount": 0,
       "maxWebhookCalls": 100000,
       "updatedAt": "2026-11-13T15:10:47.130Z"
+    },
+    {
+      "id": "aa62eabe-14fb-48a1-a5bc-31c7af902094",
+      "workspaceId": "87bc5ce8-4847-47cd-8cd3-dd6873c4237e",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 1,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-11-25T07:28:11.706Z"
     }
   ],
   "bots": [
@@ -173,6 +188,170 @@
       "instructions": null,
       "createdAt": "2026-11-13T15:10:47.130Z",
       "updatedAt": "2026-11-13T15:11:21.589Z"
+    },
+    {
+      "id": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "workspaceId": "87bc5ce8-4847-47cd-8cd3-dd6873c4237e",
+      "name": "My Bot",
+      "slug": "my-bot-mwvsxkft",
+      "description": "This bot is customise for the small business",
+      "status": "PUBLISHED",
+      "category": "CUSTOMER_SUPPORT",
+      "avatarColor": "from-[#2563eb] to-[#1d4ed8]",
+      "avatarIcon": "Bot",
+      "version": "v1.2.0",
+      "channels": [
+        "webchat"
+      ],
+      "isAutonomous": true,
+      "instructions": "You are an intelligent AgentOS AI assistant. Answer inquiries politely and utilize available tools and knowledge bases to resolve customer issues. and should be the exact i want",
+      "createdAt": "2026-11-25T07:28:11.706Z",
+      "updatedAt": "2026-11-25T11:38:26.374Z",
+      "integrationsConfig": {
+        "slack": {
+          "isInstalled": true,
+          "isConnected": false,
+          "configValues": {},
+          "updatedAt": "2026-11-25T09:09:18.503Z"
+        }
+      },
+      "knowledgeDocs": [
+        {
+          "id": "doc-0f9451eb-87f9-406f-bdeb-82ca148cc77a",
+          "name": "FAQs - Frequently Asked Questions | Diamond Film Weddings",
+          "sourceType": "url",
+          "size": "9 KB",
+          "contentSnippet": "FAQs - Frequently Asked Questions | Diamond Film Weddings \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n Skip to content \n\n \n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n \n GET IN TOUCH\n\n GET IN TOUCH \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n \n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n\n \n\n \n \n \n \n\n \n\n \n \n \n \n \n \n\n \n \n Frequently Asked Questions – for your Wedding Videographer in Somerset &#8211; Diamond Film\n\n \n\n 1. What areas of Somerset do you cover for wedding videography? \n\n Diamond Film proudly provides wedding videography across Somerset , covering locations including Taunton, Bridgwater, Weston-super-Mare, Bath, Wells, Yeovil, Glastonbury, Frome, and the Quantock Hills. Our team regularly films at Somerset’s most stunning venues such as Crowcombe Court , Quantock Lakes , St Audries Park , and Orchardleigh Estate . We also travel throughout the South West — including Devon, Cornwall, Bristol, and Gloucestershire — and even offer destination wedding videography for UK couples getting married abroad.\n\n \n\n 2. Why should we choose Diamond Film as our Somerset wedding videographer? \n\n Choosing Diamond Film means choosing cinematic quality, storytelling expertise, and genuine emotional connection. We combine creativity with advanced technology to create wedding films that look and feel like feature movies — not simple recordings. With over a decade of experience, our team captures every laugh, tear, and moment with precision and artistry. Each project is handled with care, from planning and filming to editing and delivery. We understand that your wedding day is a once-in-a-lifetime event — and we’re dedicated to preserving it beautifully.\n\n \n\n 3. How would you describe your wedding videography style? \n\n Our signature style is cinematic storytelling . We blend natural, documentary-style filming with creative direction to produce emotionally engaging, visually stunning wedding films. We focus on authenticity — capturing real emotion, laughter, and connection — and then enhance the visuals with professional colour grading, sound design, and dynamic editing. The result is a timeless film that truly reflects your relationship and the atmosphere of your day.\n\n \n\n 4. How far in advance should we book our wedding videographer in Somerset? \n\n We recommend booking as early as possible — ideally 12 to 18 months in advance — especially if your wedding falls on a weekend between May and September. Somerset is one of the UK’s most popular wedding destinations, and as a trusted wedding videographer Somerset couples regularly book us more than a year ahead. Early booking ensures availability and allows plenty of time to plan the creative approach for your film.\n\n \n\n 5. Do you offer drone wedding videography? \n\n Yes. Diamond Film is fully CAA licensed and insured to operate drones for wedding videography across Somerset and the UK. Drone footage adds breathtaking perspective to your wedding film — capturing stunning aerial views of your venue, surrounding countryside, and guests. Whether you’re getting married in a Somerset manor, a lakeside venue, or a rustic barn, drone footage helps us elevate your story visually and emotionally.\n\n \n\n 6. What’s included in your Somerset wedding videography packages? \n\n Our packages are completely flexible and can be tailored to suit your plans. Typical inclusions are:\n\n \n Full-day coverage (from morning preparations to evening celebrations)\n\n Professional audio recording of vows and speeches\n\n Highlight film (4–6 minutes)\n\n Full-length documentary edit (30–60 minutes)\n\n Drone and multiple camera setups\n\n Colour grading, audio design, and cinematic editing\n\n Luxury USB and digital delivery options\n\n \n\n We also offer additional services such as teaser trailers, second videographers, and destination upgrades.\n\n \n\n 7. Are you familiar with Somerset’s wedding venues? \n\n Yes — we’ve filmed at many of Somerset’s best-loved wedding venues. Our experience filming at places such as Crowcombe Court , Quantock Lakes , Coombe Lodge , Orchardleigh House , and St Audries Park means we know the lighting, layout, and best cinematic angles of each location. This familiarity allows us to capture your wedding more efficiently and artistically, ensuring every frame reflects the beauty of your venue and the story of your day.\n\n \n\n 8. How long does it take to receive our final wedding video? \n\n We understand how eager couples are to relive their wedding day, but we take the time to perfect every frame. Our standard delivery time is 8 to 12 weeks , depending on the season and editing complexity. Each film undergoes detailed editing, colour correction, audio enhancement, and final cinematic grading to ensure it meets Diamond Film’s exacting standards.\n\n \n\n 9. How do you deliver the finished wedding films? \n\n Your completed wedding films are delivered via a secure online gallery , allowing instant access for streaming, downloading, and sharing with loved ones. You’ll also receive a luxury USB presentation box containing your cinematic wedding film in high definition — a beautiful keepsake designed to last a lifetime.\n\n \n\n 10. Can we meet you before booking? \n\n Absolutely. We always recommend scheduling a consultation before booking your Somerset wedding videography . This can be done in person, via phone, or through a video call. It’s a chance to discuss your wedding plans, your preferred style, and any creative ideas you have in mind. We believe that building a relationship before filming leads to a more comfortable experience and a film that feels truly personal.\n\n \n\n 11. How much does wedding videography in Somerset cost? \n\n Our Somerset wedding videography packages start from £1,800, with full-day cinematic coverage averaging between £2,000–£2,500 depending on your requirements. Every quote is tailored to your specific needs, venue, and desired level of coverage. For a bespoke quotation, please get in touch via our contact page or email info@diamondfilm.co.uk .\n\n \n\n 12. Will you work alongside our photographer? \n\n Yes. We collaborate seamlessly with photographers and other suppliers to ensure your wedding day runs smoothly. Our approach is discreet and coordinated — allowing your photographer to capture stills while we focus on motion and emotion. Together, we ensure no moment is missed and the atmosphere is fully preserved.\n\n \n\n 13. What if it rains on our wedding day? \n\n We’re based in Somerset — so we’re used to unpredictable British weather! Our team always prepares for any conditions, bringing waterproof camera covers, additional lighting, and creative strategies to adapt. Some of our most romantic and cinematic shots have actually been filmed in light rain, with reflections and soft natural light creating beautiful atmosphere.\n\n \n\n 14. Do you film same-sex weddings and cultural celebrations? \n\n Absolutely. Love is love — and every story deserves to be told. Diamond Film proudly captures weddings of all backgrounds, traditions, and faiths. From multi-day cultural events to intimate elopements, we approach every celebration with respect, creativity, and enthusiasm.\n\n \n\n 15. How can we book Diamond Film as our wedding videographer in Somerset? \n\n Booking is simple. You can fill in the enquiry form on our Contact Page, email info@diamondfilm.co.uk , or call +44 (0)1234 567890 . Once your date is confirmed, we’ll send over your booking details and discuss your creative vision in more detail.\n\n We recommend booking early — especially if your wedding is in Somerset during peak season — as popular weekends tend to fill quickly.\n\n \n\n \n \n\n \n\n \n \n\n \n\n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n WEDDING VIDEOGRAPHER \n\n About \n\n Films \n\n FAQs \n\n News \n\n Testimonials/Reviews \n\n Photography & Filming Packages \n\n Destination Weddings \n\n Privacy Policy \n\n Contact \n\n \n\n \n\n \n\n \n\n \n \n POPULAR LOCATIONS \n\n Bath \n\n Bristol \n\n Cornwall \n\n Cotswolds \n\n Devon \n\n Dorset \n\n Somerset \n\n Wiltshire \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Coombe Lodge \n\n Clevedon Hall \n\n Crowcombe Court \n\n Dairy House Farm Barn \n\n Deer Park Country House \n\n Elmhay Park Orchardleigh \n\n Hornsbury Mill \n\n Holbrook Manor \n\n Old Oak Farm \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Orchardleigh House \n\n Pennard House \n\n Quantock Lakes \n\n Rockbeare Manor \n\n St Audries Park \n\n The Great Barn \n\n Upton Barn & Walled Garden \n\n Waterside Country Barn \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n\n \n \n\n \n \n\n \n \n\n \n \n Chat with me \n\n Recommended Suppliers \n\n \n\n \n\n \n \n Facebook Instagram Google Reviews Google Reviews TikTok Email Email YouTube \n\n \n\n \n\n \n \n \n \n\n \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n Copyright © 2026 Diamond Film Weddings | All Rights Reserved",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:17:12.936Z"
+        },
+        {
+          "id": "doc-018a97e3-773a-42fd-9770-4cb22db21f24",
+          "name": "About Chris - Owner & Videographer | Diamond Film Weddings",
+          "sourceType": "url",
+          "size": "9 KB",
+          "contentSnippet": "About Chris - Owner & Videographer | Diamond Film Weddings \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n Skip to content \n\n \n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n \n GET IN TOUCH\n\n GET IN TOUCH \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n \n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n\n \n\n \n \n \n \n\n \n\n \n \n \n \n \n \n\n \n \n \n \n ABOUT CHRIS\n\n \n \n\n \n More about Chris &#8211; A Wedding Videographer in Somerset\n\n \n\n \n Oh, hey! I&#8217;m Chris. A Somerset Wedding Videographer, a Dad, a bit of a movie and TV nerd, percussionist and musician who just genuinely loves people. My approach to videography is warm and candid &#8211; creating cinematic memories that not only capture the raw emotion, but feel real, fun and make you feel like you&#8217;re right there again.\n\n I&#8217;ve filmed hundreds of weddings across Somerset, The South West &#8211; in fact all across the UK and overseas, and if there&#8217;s one thing I&#8217;ve learned, it&#8217;s that no two weddings are the same. Different venues. Different stories. Different personalities. Different family dynamics. Every couple brings something truly unique to their day.\n\n What never changes though, is why people choose to have a wedding film.\n\n Because one day, the flowers are gone. The cake has been eaten. The dress is packed away.\n\n But the voices, the laughter, the speeches, the tears, the terrible dance moves and the people you love most &#8211; these are all the things you&#8217;ll want to experience time and time again.\n\n Photography freezes a moment in time beautifully. Film lets you step back into it and relive the moment.\n\n You hear your partner&#8217;s voice. You see your grandparents moving and laughing. You relive that nervous excitement prior to the ceremony and the absolute chaos of the dance floor into the night.\n\n For me, that&#8217;s priceless.\n\n \n\n \n Why I do what I do\n\n A lot of wedding videographers and photographers will tell you they were born with a camera in their hands or that they picked up their first camera as a child and it &#8216;just felt right&#8217;. For me, that wasn&#8217;t the case. I did the 9-5 corporate thing, climbed the ladder and became successful but I never felt truly fulfilled.\n\n Then, I filmed my first wedding. From then, I was hooked. (Cliché I know! 😭)\n\n Not because of the cameras and the fancy tech. Not because of the editing. Because of the people.\n\n I quickly realised that the best wedding films aren&#8217;t really about the venue, the timelines or the decorations. They&#8217;re about connection. They&#8217;re about capturing people and moments exactly as they are.\n\n That is why I&#8217;ve never been a fan of the &#8216;fly on the wall&#8217; approach to filming a wedding. Of course, there are moments where I&#8217;ll blend into the background and allow things to unfold naturally. But for most of the day, I prefer being part of it.\n\n I&#8217;ll chat and laugh with your guests. I&#8217;ll make your bridal party giggle. I&#8217;ll help calm the nerves when they run high. I&#8217;ll hype you up before you walk down the aisle.\n\n By the end of the day, I want you to feel like you&#8217;ve spent it with a friend holding a camera rather than just someone you&#8217;ve hired.\n\n Because when you&#8217;re comfortable, relaxed and genuinely enjoying yourselves, everything feels natural on camera. Nothing is forced. Nothing feels awkward.\n\n And the result? A wedding film that actually feels like you.\n\n \n\n \n\n \n \n So, who is Chris?\n\n When I&#8217;m not filming weddings, life is usually just as chaotic.\n\n I&#8217;m a Dad to teenaged children, which has taught me patience, adaptability and the ability to think on my feet when things don&#8217;t quite go to plan. Strangely enough, those skills turn out to be pretty useful at weddings too.\n\n I love meeting new people and hearing their stories. Whether it&#8217;s chatting with couples about their plans over a Pepsi Max, getting to know your families on the wedding morning, or finding out how the two of you met, it&#8217;s genuinely one of my favourite parts of the job.\n\n I also have a pretty questionable sense of humour 😂\n\n If we&#8217;re spending most of your wedding day together, I want there to be plenty of laughs along the way. Weddings should feel fun, not like a big movie production or a photoshoot.\n\n When I&#8217;m not working, you&#8217;ll usually find me scrolling through Netflix, listening to or creating music, tinkering with one of my many (unfinished) projects or rewatching The Office for the 1,000th time. I&#8217;m a huge believer that people remember how you made them feel. That is true of weddings. That is true of wedding suppliers. My goal isn&#8217;t just to create a beautiful set of films for you. It&#8217;s to make your entire experience feel easy, relaxed and enjoyable from the moment you enquire right through to watching your finished films for the first time.\n\n \n\n \n Awards & Mentions\n\n While my focus has always been on creating incredible wedding films and experiences for my couples, it&#8217;s an honour when that work is recognised by the wider wedding industry too.\n\n I&#8217;m proud to be a recommended supplier at several incredible wedding venues including St Audries Park, Crowcombe Court, Haselbury Mill, Hornsbury Mill and more!\n\n Over the years I&#8217;ve been proud to be named a Finalist in both The Wedding Industry Awards and the South West Wedding Awards with nominations and votes coming directly from the couples I had the privilege of filming.\n\n I was also presented as a Winner of the South West Wedding Videography category at the Prestige Awards for 2024, 2025 and 2026.\n\n My work has been featured by a number of wedding publications and blogs including Wed Magazine, Devon & Cornwall Wedding Magazine, Somerset Wedding Magazine and more.\n\n The awards, features and recommendations are wonderful, but the recognition that truly means the world to me will always come from the couples directly who trust me to capture one of the biggest days of their lives. 🤘🏻\n\n \n\n Random facts you should know about me&#8230;\n\n \n\n \n \n Pizza Passion: Pizza has always been and will forever be my favourite food. If there’s pizza at your wedding, you’ve got me hooked! \n\n Animal Lover: I adore all animals. Over the years, I’ve rescued cats, turtles (and even kept their cricket snacks!), housed a snake, and nurtured stick insects. My home is a sanctuary for creatures big and small. \n\n Music Enthusiast: With a background as a DJ and drummer in several bands, music runs through my veins. It’s a daily soundtrack in my home and my life. \n\n Movie Quirk: Despite my love for film, I&#8217;ve never watched a single Star Wars movie. Weird, right? \n\n Favourite Film: Without doubt, Forrest Gump is my all-time favourite movie. “Life is like a box of chocolates&#8230;” \n\n 80s Aficionado: Despite being born too late, I&#8217;m completely smitten with the 1980s! The rad music, the epic films, the totally tubular fashion, and those gnarly vintage cars &#8211; count me in for all of it! \n\n \n\n Let&#8217;s Chat\n Booking a wedding videographer is one of the most important decisions for your wedding day. Since your photographer and I will spend more time with you than even your new spouse, it&#8217;s crucial that you genuinely like us! Click the button for a no-obligation chat, and let&#8217;s begin creating something truly magical together!\n\n GET IN TOUCH \n\n \n\n \n \n\n \n\n \n \n\n \n\n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n WEDDING VIDEOGRAPHER \n\n About \n\n Films \n\n FAQs \n\n News \n\n Testimonials/Reviews \n\n Photography & Filming Packages \n\n Destination Weddings \n\n Privacy Policy \n\n Contact \n\n \n\n \n\n \n\n \n\n \n \n POPULAR LOCATIONS \n\n Bath \n\n Bristol \n\n Cornwall \n\n Cotswolds \n\n Devon \n\n Dorset \n\n Somerset \n\n Wiltshire \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Coombe Lodge \n\n Clevedon Hall \n\n Crowcombe Court \n\n Dairy House Farm Barn \n\n Deer Park Country House \n\n Elmhay Park Orchardleigh \n\n Hornsbury Mill \n\n Holbrook Manor \n\n Old Oak Farm \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Orchardleigh House \n\n Pennard House \n\n Quantock Lakes \n\n Rockbeare Manor \n\n St Audries Park \n\n The Great Barn \n\n Upton Barn & Walled Garden \n\n Waterside Country Barn \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n\n \n \n\n \n \n\n \n \n\n \n \n Chat with me \n\n Recommended Suppliers \n\n \n\n \n\n \n \n Facebook Instagram Google Reviews Google Reviews TikTok Email Email YouTube \n\n \n\n \n\n \n \n \n \n\n \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n Copyright © 2026 Diamond Film Weddings | All Rights Reserved",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:17:07.816Z"
+        },
+        {
+          "id": "doc-2eb5f418-7c0f-4f64-8bb4-367b6cfffbbd",
+          "name": "Diamond Film Weddings | Bristol, Somerset & South West Wedding Videographer available Nationwide | Wedding Videographer Services",
+          "sourceType": "url",
+          "size": "20 KB",
+          "contentSnippet": "Diamond Film Weddings | Bristol, Somerset & South West Wedding Videographer available Nationwide | Wedding Videographer Services \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n Skip to content \n\n \n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n \n GET IN TOUCH\n\n GET IN TOUCH \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n \n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n\n \n\n \n \n \n \n\n \n\n \n \n \n \n \n \n\n \n \n \n \n FUN. REAL. GENUINE.\n\n WEDDING FILMS THAT FEEL LIKE&#8230; YOU.\n \n Documentary wedding films packed with personality, emotion, and all the moments you didn&#8217;t realise were happening.\n \n\n \n \n\n SOUTH WEST WEDDING VIDEOGRAPHY WITHOUT THE CRINGE \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n One day, your wedding will be a memory. The dress will be packed away. The flowers will have faded. The cake will be long gone. But the laughter, the nerves, the vows, the speeches and the people you love most in the world together? Those are moments worth holding onto. That&#8217;s where I come in! 🥳 \n\n My job isn&#8217;t just to film your wedding day, it&#8217;s to preserve it forever. The way your partner looked at you during the ceremony. The crack in your voice during the vows. Dad trying not to cry during his speech. The absolutely ridiculous dance moves that seemed like a good idea after that 5th glass of wine. Years from now, when life has moved on, people have changed and your wedding day feels like a blur, I want you to be able to sit down, press play and be right back there again. No awkward posing. No cheesy movie scenes. Just real moments, real people and a wedding film that feels like YOU. So, grab a drink, have a browse and take a look around. If you love the idea of relaxed, story-driven wedding films packed with emotion, personality and all the moments you didn&#8217;t realise were happening, I&#8217;d love to hear about your plans! 💛\n GET IN TOUCH \n\n \n\n Recommended by&#8230;\n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n &#8230; and more!\n\n \n\n \n &#8220;The World&#8217;s BEST Wedding Videographer&#8221;\n\n &#8211; My Mum said this to me a couple of times.\n\n \n \n Let&#8217;s crack on with your wedding&#8230;\n\n \n\n \n\n \n \n First, meet the guy behind the camera&#8230;\n\n Oh hey! I&#8217;m Chris&#8230;\n\n \n I&#8217;m your fun, energetic, and super passionate South West wedding videographer from the stunning county of Somerset, and I LOVE weddings! I travel everywhere, from all over the gorgeous south west and the city of Bristol, right to the breathtaking tips of the country and even overseas, making your wedding the most unforgettable day of your life. FACT: You’ll spend more time with your videographer and photographer on your wedding day than anyone else, so picking the right one is super important. If you want a videographer who blends in naturally with your vibes, makes you laugh until your cheeks hurt, and captures every magical moment without being intrusive, you’ve found your perfect match! Woohoo! Swipe right! My style of filming is personal, discreet, and warm. I’ve got a keen eye for detail, capturing the little moments others might miss, creating a film that will make you smile, laugh, and maybe even shed a few tears. Plus, we’ll have loads of fun from our first meeting to the delivery of your final films! I know firsthand how much of an emotional rollercoaster your wedding day can be. I’m here to capture all the beauty and emotion, creating a timeless piece of art for your family to cherish forever. I’ll be your best friend through it all – from the exciting buildup to the big day and beyond. When you book with Diamond Film Weddings, you’re not just getting a videographer – you’re gaining a best friend who’s with you through it all. &#8211; Chris x \n Read More About Chris \n\n \n\n \n \n \n \n \n &#8220;Honestly, we’re absolutely blown away. The teaser is everything and more &#8211; you’ve made us look like actual movie stars 🥵✨ I’m just buzzing that everyone gets to see your magic! We honestly couldn’t have asked for a better person to capture our day &#8211; you just got us, and we felt that connection straight away. You brought such a good energy and slotted in like a dream 🥹🫶🏻 I want to show the world I’m so obsessed, and I’ve got friends and family who aren’t on Instagram that need to see it 😍 Can’t wait to see the rest of the films &#8211; thank you for being a part of it all 💕 WHAT A DAY!!! xxx&#8221;\n\n \n Sam & Katherine | June 2025\n\n \n \n &#8220;If you are looking for a South West wedding videographer then look no further, Chris is definitely the one to choose! We were let down last minute by another videographer and Chris stepped in. We can honestly say that being let down by another supplier and finding Chris was the best thing that happened! From initial contact he made us feel so at ease and he was so much fun to have around on the day. All the guests loved him and it felt like he was one of the bridal party . Chris was the first to arrive on the day, and stayed well into the evening! We absolutely LOVE the films he created for us, he captured our day so perfectly and has provided us with a lifetime worth of memories. We have watched our films over and over again , and each and every time I laugh and cry! Thank you so much Chris , you’re awesome forever grateful!&#8221;\n\n \n Mark & Kate | December 2024\n\n \n &#8220; Chris at Diamond Film Weddings was a fantastic addition and our wedding films are absolutely STUNNING! We are so thankful to him for capturing all the wonderful details of our wedding and we will truly cherish these videos forever! He was easy to get in touch with, very clear about his packages and how he could deliver exactly what we wanted and had great communication throughout the whole process. Thank you Chris! ❤️ &#8220;\n\n \n Alex & Imogen | February 2024\n\n \n\n \n \n &#8220;Well, what can I say?! Chris was f*cking awesome from start to finish! He totally got mine and my husbands vibe and made us feel so comfortable which was something I was worried about as we aren’t a publicly &#8216;kissy&#8217; couple . He got me out of the sh*t when my photographer cancelled on me two months before and smashed that out of the bag too! We will be forever grateful. He was there to help me with other suppliers when I needed recommendations and his work is out of this WORLD! Chris captured every detail and more! Re-watching our videos gives us the goosebumps we had on the big day which is the best feeling in the world. If you want a videographer to bring the vibes to you’re wedding day, Chris is your guy! He truly is just the best and I would recommend him to anyone! Chris, we can&#8217;t wait to see you in the future for other events Thank Uou so much from the bottom of our hearts!&#8221;\n\n Anthony & Jamilla | September 2024\n Read More \n\n \n \n &#8220;Where to start? Chris was absolutely incredible! He was so attentive and made our day so much fun! All of our guests absolutely loved him and several have sent me messages complimenting his work. From bridal-prep until midnight, Chris worked so hard and made everyone feel at ease &#8211; as well as making everyone laugh. He really did make our whole day incredible and it would not have been the same without him. There aren&#8217;t enough words to describe how incredible he was. &#8220; Thank you Chris!\n\n \n Alex & Alexandra | July 2024\n\n \n \n \n\n \n \n \n \n \n \n\n \n \n\n \n \n \n\n Ready to talk weddings? Let&#8217;s get cracking! How do I speak to you?\n\n Hit the button below to visit the Contact page.\n Contact Chris at Diamond Film Weddings \n\n EXCELLENT \n Based on 35 reviews \n \n \n \n \n \n \n \n Posted on Google \n \n Stacey C \n \n \n \n Trustindex verifies that the original source of the review is Google. An absolute angel! An essential piece of our wedding journey, and a top bloke too! Great sense of humour, the ability to keep things calm, and the patience of a saint! Top quality films and craftsman ship. Thoroughly recommend Chris! \n \n \n Posted on Google \n \n Eleanor \n \n \n \n Trustindex verifies that the original source of the review is Google. The best videographer ever!! 🤍&#010;&#010;From the moment we first met Chris for our pre-wedding meeting, we knew we were in incredibly safe hands. He took the time to properly get to know us, understand what was important to us and listen to exactly what we wanted from our wedding film. He went through the timeline throughly and made sure he asked all little details to ensure the video would reflect our vision.&#010;&#010;That meeting gave us so much reassurance and made us both feel confident that he was going to capture our dream day exactly as we hoped. Throughout the whole process, his communication was incredible. Always on the end of the phone and encouraged to reach out, rather than worry or let thoughts run wild. He was so efficient, friendly and reassuring.&#010;&#010;On the wedding day itself, he was absolutely brilliant. He has an incredible sense of humour, and honestly, his humour was hilarious! 😂 On a day that was busy and emotional, he somehow knew exactly when we needed a laugh. He helped us have little moments of breathing space amongst the business and made us feel so relaxed.&#010;&#010;He was also fantastic with our guests and had such an amazing way of putting people at ease. Nothing ever felt awkward or forced, and he fitted into the day so naturally. He honestly felt much more like a friend/guest who happened to be capturing everything.&#010;&#010;He supported us tremendously with direction, which we really appreciated, but equally listened to us and our ideas throughout. He knew when to guide us and when to simply let the moment happen naturally. That balance was perfect, and we always felt heard and completely comfortable.&#010;&#010;He is also extremely talented. The way he captures the atmosphere, emotions and little moments is genuinely incredible, and we knew from watching him work that our wedding film was going to be something really special.&#010;&#010;We received our teaser video so promptly after the wedding and were absolutely blown away. You were a huge part of our wedding day, and we are so grateful that you were there to capture it for us. Highly recommend . 🤍🎥&#010;&#010;Ellie & Charlie x \n \n \n Posted on Google \n \n Sammy Sheard \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris was amazing! He has a great sense of humor and we could banter with him, which just made it for us! I was so nervous about the getting ready videos but he literally made me and my bridesmaids laugh so much that we felt at ease. He worked incredibly well with our photographer, that our guests thought they were a duo! He gelled so well with all our guests, they loved him, my nan liked him a little too much haha!!! We are so pleased with how our videos came out, they are absolutely incredible and will be cherished forever!! The drone photos were very good too, see attached! If you're thinking of booking, we definitely recommend! \n \n \n Posted on Google \n \n Jessica Brown \n \n \n \n Trustindex verifies that the original source of the review is Google. We honestly couldn’t have asked for a better videographer for our wedding. From the moment Chris arrived, he brought such amazing energy—he was like a built‑in hype man , getting everyone excited and helping us relax and enjoy every second of the day.&#010;Nothing was ever too much trouble for him. Whether it was capturing a last-minute idea or helping us feel comfortable on camera, he handled everything effortlessly and with a smile. He blended in so naturally with our guests that it felt like he was part of the celebration, not just working it. His work is absolutely stunning. Although we had amazing pictures, it was so special to be able to listen back to our ceremony and speeches—the emotion, the laughter, and all those little moments you might otherwise forget. It’s something we’ll treasure forever.&#010;On top of that, he was an absolute laugh! He kept spirits high all day and made the whole experience even more fun and memorable for us and our guests.&#010;We’re so grateful to have had him as part of our special day and couldn’t recommend him more enough! 🎥✨&#010;&#010;Thank you so much 😊 🤎 \n \n \n Posted on Google \n \n Daniel Hou \n \n \n \n Trustindex verifies that the original source of the review is Google. Hi Chris,&#010;&#010;We just wanted to say a massive thank you again for stepping in at the last minute to video our wedding. You honestly saved the day for us.&#010;&#010;Not only were you an absolute professional, but you were also funny, charming, and put everyone completely at ease which made such a difference. So many guests commented on how great you were.&#010;&#010;The final video you produced is genuinely top class. The quality, the moments you captured, and the way you put it all together exceeded our expectations. It’s something we’ll treasure forever.&#010;&#010;We wouldn’t hesitate to recommend you to anyone looking for a wedding videographer.&#010;&#010;Thanks again,&#010;Dan & Emma \n \n \n Posted on Google \n \n Emma Stephens \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris stepped in at very short notice to film our wedding day and exceeded every expectation. He took the time to understand what we wanted, adapted his filming style to match our vision, and made us feel completely at ease on the day. The finished video perfectly captures the emotions and atmosphere of our wedding, bringing many of us to tears rewatching our day again! We can’t thank him enough and would recommend him to anyone in a heartbeat - thanks for everything Chris \n \n \n Posted on Google \n \n Paul Aston Photography \n \n \n \n Trustindex verifies that the original source of the review is Google. I’ve worked with Chris from Diamond Film Weddings on plenty of weddings and every time it’s an absolute riot. He’s not one of those videographers who camps on the photographer’s shoulder all day or kills the vibe — he gets properly stuck in and adds to the energy.&#010;&#010;Chris knows when to take control, when to blend in, and when to hype people up. Couples love him, guests remember him, and the day genuinely feels better with him there. He brings creativity without ego, confidence without chaos, and somehow still captures killer films.&#010;&#010;On top of that, his films are cracking — full of personality, emotion, and the real feel of the day. If you want a videographer who actually enhances your wedding rather than just records it, Chris is your man. \n \n \n Posted on Google \n \n Grace May \n \n \n \n Trustindex verifies that the original source of the review is Google. We honestly couldn’t recommend Chris highly enough. From the moment he arrived, he made us feel completely comfortable and at ease, which made such a difference on the day. He blended in so naturally and captured everything without it ever feeling forced or awkward.&#010;&#010;The wedding videos themselves are absolutely incredible; the quality, the attention to detail, and the way he captured the emotion of the day are beyond anything we could have hoped for. We watch them back with so much fondness and they instantly transport us back to all those special moments.&#010;&#010;Thank you, Chris, for giving us something we’ll treasure forever. \n \n \n Posted on Google \n \n Nikita \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris did such a wonderful job of capturing our wedding day! We couldn’t be happier, the quality of the videos and the way they’ve been put together is amazing. Just as importantly, Chris put everyone at ease and fit in seamlessly with our entire day from the moment he arrived to film the pre-ceremony pieces until the very end. We couldn’t be happier with how everything went, thank you Chris! \n \n \n Posted on Google \n \n Patsy Gellibrand \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris from Diamond Film Weddings was an absolute dream to work with! We booked him just a week before our wedding, and from that moment, he exceeded every expectation. His communication before the big day was phenomenal and made the entire process completely stress-free.&#010;&#010;We had our day a little differently to most couples and had a first look. This allowed me and my partner to have some time together, be a bit more relaxed, have some fun, and get our photos done beforehand. This did mean the schedules were run differently and we had to start earlier, but Chris handled it perfectly and really got into the carefree and fun vibe of the day.&#010;On the day, Chris fit seamlessly into our wedding. He was so friendly and approachable that everyone felt completely at ease around him. He worked beautifully alongside all our other suppliers, capturing moments naturally without ever feeling intrusive. Even though we can be camera shy, I never once felt uncomfortable in front of the camera, and the way he directed us made it genuinely fun and effortless.&#010;&#010;He is definitely not your standard cookie cutter videographer, he is like your chaotic friend who has a camera and has no problem bantering with you all day. He just brought this energy to the day that is unmatched by any other videographer or supplier we have ever met, the fact we had known each other a week (virtually), and we were asked multiple times if we were friends just shows how at ease he will make you on your day and we are glad to call him our friend by the end of ours.&#010;&#010;His videography style is exceptional. We didn’t want the typical slow, romantic wedding video. We wanted something that captured our chaotic, energetic, and joyful personalities, and Chris delivered beyond our wildest dreams. The trailer video alone had everyone commenting that it was one of the best they’d ever seen. He captured the essence of our day perfectly, from the big moments to the smallest, most intimate details, preserving not just the events but the emotions, laughter, and energy that made our wedding uniquely ours.&#010;&#010;Chris didn’t just film our wedding, he created a cinematic experience that we’ll treasure forever. His charisma, uniqueness, nerve and talent transformed our wedding memories into something truly magical. We honestly can’t recommend him highly enough. ❤️ \n \n \n \n \n \n \n Verified by Trustindex Trustindex verified that these reviews were published on Diamond Film Weddings 's Google Business Profile. Learn more \n \n \n \n \n \n \n\n \n \n\n Feedback\n\n \n\n \n\n \n\n \n \n\n \n\n \n \n\n \n\n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n WEDDING VIDEOGRAPHER \n\n About \n\n Films \n\n FAQs \n\n News \n\n Testimonials/Reviews \n\n Photography & Filming Packages \n\n Destination Weddings \n\n Privacy Policy \n\n Contact \n\n \n\n \n\n \n\n \n\n \n \n POPULAR LOCATIONS \n\n Bath \n\n Bristol \n\n Cornwall \n\n Cotswolds \n\n Devon \n\n Dorset \n\n Somerset \n\n Wiltshire \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Coombe Lodge \n\n Clevedon Hall \n\n Crowcombe Court \n\n Dairy House Farm Barn \n\n Deer Park Country House \n\n Elmhay Park Orchardleigh \n\n Hornsbury Mill \n\n Holbrook Manor \n\n Old Oak Farm \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Orchardleigh House \n\n Pennard House \n\n Quantock Lakes \n\n Rockbeare Manor \n\n St Audries Park \n\n The Great Barn \n\n Upton Barn & Walled Garden \n\n Waterside Country Barn \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n\n \n \n\n \n \n\n \n \n\n \n \n Chat with me \n\n Recommended Suppliers \n\n \n\n \n\n \n \n Facebook Instagram Google Reviews Google Reviews TikTok Email Email YouTube \n\n \n\n \n\n \n \n \n \n\n \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n Copyright © 2026 Diamond Film Weddings | All Rights Reserved",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:17:04.490Z"
+        },
+        {
+          "id": "doc-89ce27f5-d7e1-4d9e-a551-a2fa59132daf",
+          "name": "Diamond Film Weddings | Bristol, Somerset & South West Wedding Videographer available Nationwide | Wedding Videographer Services",
+          "sourceType": "url",
+          "size": "20 KB",
+          "contentSnippet": "Diamond Film Weddings | Bristol, Somerset & South West Wedding Videographer available Nationwide | Wedding Videographer Services \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n Skip to content \n\n \n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n \n GET IN TOUCH\n\n GET IN TOUCH \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n \n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n\n \n\n \n \n \n \n\n \n\n \n \n \n \n \n \n\n \n \n \n \n FUN. REAL. GENUINE.\n\n WEDDING FILMS THAT FEEL LIKE&#8230; YOU.\n \n Documentary wedding films packed with personality, emotion, and all the moments you didn&#8217;t realise were happening.\n \n\n \n \n\n SOUTH WEST WEDDING VIDEOGRAPHY WITHOUT THE CRINGE \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n One day, your wedding will be a memory. The dress will be packed away. The flowers will have faded. The cake will be long gone. But the laughter, the nerves, the vows, the speeches and the people you love most in the world together? Those are moments worth holding onto. That&#8217;s where I come in! 🥳 \n\n My job isn&#8217;t just to film your wedding day, it&#8217;s to preserve it forever. The way your partner looked at you during the ceremony. The crack in your voice during the vows. Dad trying not to cry during his speech. The absolutely ridiculous dance moves that seemed like a good idea after that 5th glass of wine. Years from now, when life has moved on, people have changed and your wedding day feels like a blur, I want you to be able to sit down, press play and be right back there again. No awkward posing. No cheesy movie scenes. Just real moments, real people and a wedding film that feels like YOU. So, grab a drink, have a browse and take a look around. If you love the idea of relaxed, story-driven wedding films packed with emotion, personality and all the moments you didn&#8217;t realise were happening, I&#8217;d love to hear about your plans! 💛\n GET IN TOUCH \n\n \n\n Recommended by&#8230;\n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n &#8230; and more!\n\n \n\n \n &#8220;The World&#8217;s BEST Wedding Videographer&#8221;\n\n &#8211; My Mum said this to me a couple of times.\n\n \n \n Let&#8217;s crack on with your wedding&#8230;\n\n \n\n \n\n \n \n First, meet the guy behind the camera&#8230;\n\n Oh hey! I&#8217;m Chris&#8230;\n\n \n I&#8217;m your fun, energetic, and super passionate South West wedding videographer from the stunning county of Somerset, and I LOVE weddings! I travel everywhere, from all over the gorgeous south west and the city of Bristol, right to the breathtaking tips of the country and even overseas, making your wedding the most unforgettable day of your life. FACT: You’ll spend more time with your videographer and photographer on your wedding day than anyone else, so picking the right one is super important. If you want a videographer who blends in naturally with your vibes, makes you laugh until your cheeks hurt, and captures every magical moment without being intrusive, you’ve found your perfect match! Woohoo! Swipe right! My style of filming is personal, discreet, and warm. I’ve got a keen eye for detail, capturing the little moments others might miss, creating a film that will make you smile, laugh, and maybe even shed a few tears. Plus, we’ll have loads of fun from our first meeting to the delivery of your final films! I know firsthand how much of an emotional rollercoaster your wedding day can be. I’m here to capture all the beauty and emotion, creating a timeless piece of art for your family to cherish forever. I’ll be your best friend through it all – from the exciting buildup to the big day and beyond. When you book with Diamond Film Weddings, you’re not just getting a videographer – you’re gaining a best friend who’s with you through it all. &#8211; Chris x \n Read More About Chris \n\n \n\n \n \n \n \n \n &#8220;Honestly, we’re absolutely blown away. The teaser is everything and more &#8211; you’ve made us look like actual movie stars 🥵✨ I’m just buzzing that everyone gets to see your magic! We honestly couldn’t have asked for a better person to capture our day &#8211; you just got us, and we felt that connection straight away. You brought such a good energy and slotted in like a dream 🥹🫶🏻 I want to show the world I’m so obsessed, and I’ve got friends and family who aren’t on Instagram that need to see it 😍 Can’t wait to see the rest of the films &#8211; thank you for being a part of it all 💕 WHAT A DAY!!! xxx&#8221;\n\n \n Sam & Katherine | June 2025\n\n \n \n &#8220;If you are looking for a South West wedding videographer then look no further, Chris is definitely the one to choose! We were let down last minute by another videographer and Chris stepped in. We can honestly say that being let down by another supplier and finding Chris was the best thing that happened! From initial contact he made us feel so at ease and he was so much fun to have around on the day. All the guests loved him and it felt like he was one of the bridal party . Chris was the first to arrive on the day, and stayed well into the evening! We absolutely LOVE the films he created for us, he captured our day so perfectly and has provided us with a lifetime worth of memories. We have watched our films over and over again , and each and every time I laugh and cry! Thank you so much Chris , you’re awesome forever grateful!&#8221;\n\n \n Mark & Kate | December 2024\n\n \n &#8220; Chris at Diamond Film Weddings was a fantastic addition and our wedding films are absolutely STUNNING! We are so thankful to him for capturing all the wonderful details of our wedding and we will truly cherish these videos forever! He was easy to get in touch with, very clear about his packages and how he could deliver exactly what we wanted and had great communication throughout the whole process. Thank you Chris! ❤️ &#8220;\n\n \n Alex & Imogen | February 2024\n\n \n\n \n \n &#8220;Well, what can I say?! Chris was f*cking awesome from start to finish! He totally got mine and my husbands vibe and made us feel so comfortable which was something I was worried about as we aren’t a publicly &#8216;kissy&#8217; couple . He got me out of the sh*t when my photographer cancelled on me two months before and smashed that out of the bag too! We will be forever grateful. He was there to help me with other suppliers when I needed recommendations and his work is out of this WORLD! Chris captured every detail and more! Re-watching our videos gives us the goosebumps we had on the big day which is the best feeling in the world. If you want a videographer to bring the vibes to you’re wedding day, Chris is your guy! He truly is just the best and I would recommend him to anyone! Chris, we can&#8217;t wait to see you in the future for other events Thank Uou so much from the bottom of our hearts!&#8221;\n\n Anthony & Jamilla | September 2024\n Read More \n\n \n \n &#8220;Where to start? Chris was absolutely incredible! He was so attentive and made our day so much fun! All of our guests absolutely loved him and several have sent me messages complimenting his work. From bridal-prep until midnight, Chris worked so hard and made everyone feel at ease &#8211; as well as making everyone laugh. He really did make our whole day incredible and it would not have been the same without him. There aren&#8217;t enough words to describe how incredible he was. &#8220; Thank you Chris!\n\n \n Alex & Alexandra | July 2024\n\n \n \n \n\n \n \n \n \n \n \n\n \n \n\n \n \n \n\n Ready to talk weddings? Let&#8217;s get cracking! How do I speak to you?\n\n Hit the button below to visit the Contact page.\n Contact Chris at Diamond Film Weddings \n\n EXCELLENT \n Based on 35 reviews \n \n \n \n \n \n \n \n Posted on Google \n \n Stacey C \n \n \n \n Trustindex verifies that the original source of the review is Google. An absolute angel! An essential piece of our wedding journey, and a top bloke too! Great sense of humour, the ability to keep things calm, and the patience of a saint! Top quality films and craftsman ship. Thoroughly recommend Chris! \n \n \n Posted on Google \n \n Eleanor \n \n \n \n Trustindex verifies that the original source of the review is Google. The best videographer ever!! 🤍&#010;&#010;From the moment we first met Chris for our pre-wedding meeting, we knew we were in incredibly safe hands. He took the time to properly get to know us, understand what was important to us and listen to exactly what we wanted from our wedding film. He went through the timeline throughly and made sure he asked all little details to ensure the video would reflect our vision.&#010;&#010;That meeting gave us so much reassurance and made us both feel confident that he was going to capture our dream day exactly as we hoped. Throughout the whole process, his communication was incredible. Always on the end of the phone and encouraged to reach out, rather than worry or let thoughts run wild. He was so efficient, friendly and reassuring.&#010;&#010;On the wedding day itself, he was absolutely brilliant. He has an incredible sense of humour, and honestly, his humour was hilarious! 😂 On a day that was busy and emotional, he somehow knew exactly when we needed a laugh. He helped us have little moments of breathing space amongst the business and made us feel so relaxed.&#010;&#010;He was also fantastic with our guests and had such an amazing way of putting people at ease. Nothing ever felt awkward or forced, and he fitted into the day so naturally. He honestly felt much more like a friend/guest who happened to be capturing everything.&#010;&#010;He supported us tremendously with direction, which we really appreciated, but equally listened to us and our ideas throughout. He knew when to guide us and when to simply let the moment happen naturally. That balance was perfect, and we always felt heard and completely comfortable.&#010;&#010;He is also extremely talented. The way he captures the atmosphere, emotions and little moments is genuinely incredible, and we knew from watching him work that our wedding film was going to be something really special.&#010;&#010;We received our teaser video so promptly after the wedding and were absolutely blown away. You were a huge part of our wedding day, and we are so grateful that you were there to capture it for us. Highly recommend . 🤍🎥&#010;&#010;Ellie & Charlie x \n \n \n Posted on Google \n \n Sammy Sheard \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris was amazing! He has a great sense of humor and we could banter with him, which just made it for us! I was so nervous about the getting ready videos but he literally made me and my bridesmaids laugh so much that we felt at ease. He worked incredibly well with our photographer, that our guests thought they were a duo! He gelled so well with all our guests, they loved him, my nan liked him a little too much haha!!! We are so pleased with how our videos came out, they are absolutely incredible and will be cherished forever!! The drone photos were very good too, see attached! If you're thinking of booking, we definitely recommend! \n \n \n Posted on Google \n \n Jessica Brown \n \n \n \n Trustindex verifies that the original source of the review is Google. We honestly couldn’t have asked for a better videographer for our wedding. From the moment Chris arrived, he brought such amazing energy—he was like a built‑in hype man , getting everyone excited and helping us relax and enjoy every second of the day.&#010;Nothing was ever too much trouble for him. Whether it was capturing a last-minute idea or helping us feel comfortable on camera, he handled everything effortlessly and with a smile. He blended in so naturally with our guests that it felt like he was part of the celebration, not just working it. His work is absolutely stunning. Although we had amazing pictures, it was so special to be able to listen back to our ceremony and speeches—the emotion, the laughter, and all those little moments you might otherwise forget. It’s something we’ll treasure forever.&#010;On top of that, he was an absolute laugh! He kept spirits high all day and made the whole experience even more fun and memorable for us and our guests.&#010;We’re so grateful to have had him as part of our special day and couldn’t recommend him more enough! 🎥✨&#010;&#010;Thank you so much 😊 🤎 \n \n \n Posted on Google \n \n Daniel Hou \n \n \n \n Trustindex verifies that the original source of the review is Google. Hi Chris,&#010;&#010;We just wanted to say a massive thank you again for stepping in at the last minute to video our wedding. You honestly saved the day for us.&#010;&#010;Not only were you an absolute professional, but you were also funny, charming, and put everyone completely at ease which made such a difference. So many guests commented on how great you were.&#010;&#010;The final video you produced is genuinely top class. The quality, the moments you captured, and the way you put it all together exceeded our expectations. It’s something we’ll treasure forever.&#010;&#010;We wouldn’t hesitate to recommend you to anyone looking for a wedding videographer.&#010;&#010;Thanks again,&#010;Dan & Emma \n \n \n Posted on Google \n \n Emma Stephens \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris stepped in at very short notice to film our wedding day and exceeded every expectation. He took the time to understand what we wanted, adapted his filming style to match our vision, and made us feel completely at ease on the day. The finished video perfectly captures the emotions and atmosphere of our wedding, bringing many of us to tears rewatching our day again! We can’t thank him enough and would recommend him to anyone in a heartbeat - thanks for everything Chris \n \n \n Posted on Google \n \n Paul Aston Photography \n \n \n \n Trustindex verifies that the original source of the review is Google. I’ve worked with Chris from Diamond Film Weddings on plenty of weddings and every time it’s an absolute riot. He’s not one of those videographers who camps on the photographer’s shoulder all day or kills the vibe — he gets properly stuck in and adds to the energy.&#010;&#010;Chris knows when to take control, when to blend in, and when to hype people up. Couples love him, guests remember him, and the day genuinely feels better with him there. He brings creativity without ego, confidence without chaos, and somehow still captures killer films.&#010;&#010;On top of that, his films are cracking — full of personality, emotion, and the real feel of the day. If you want a videographer who actually enhances your wedding rather than just records it, Chris is your man. \n \n \n Posted on Google \n \n Grace May \n \n \n \n Trustindex verifies that the original source of the review is Google. We honestly couldn’t recommend Chris highly enough. From the moment he arrived, he made us feel completely comfortable and at ease, which made such a difference on the day. He blended in so naturally and captured everything without it ever feeling forced or awkward.&#010;&#010;The wedding videos themselves are absolutely incredible; the quality, the attention to detail, and the way he captured the emotion of the day are beyond anything we could have hoped for. We watch them back with so much fondness and they instantly transport us back to all those special moments.&#010;&#010;Thank you, Chris, for giving us something we’ll treasure forever. \n \n \n Posted on Google \n \n Nikita \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris did such a wonderful job of capturing our wedding day! We couldn’t be happier, the quality of the videos and the way they’ve been put together is amazing. Just as importantly, Chris put everyone at ease and fit in seamlessly with our entire day from the moment he arrived to film the pre-ceremony pieces until the very end. We couldn’t be happier with how everything went, thank you Chris! \n \n \n Posted on Google \n \n Patsy Gellibrand \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris from Diamond Film Weddings was an absolute dream to work with! We booked him just a week before our wedding, and from that moment, he exceeded every expectation. His communication before the big day was phenomenal and made the entire process completely stress-free.&#010;&#010;We had our day a little differently to most couples and had a first look. This allowed me and my partner to have some time together, be a bit more relaxed, have some fun, and get our photos done beforehand. This did mean the schedules were run differently and we had to start earlier, but Chris handled it perfectly and really got into the carefree and fun vibe of the day.&#010;On the day, Chris fit seamlessly into our wedding. He was so friendly and approachable that everyone felt completely at ease around him. He worked beautifully alongside all our other suppliers, capturing moments naturally without ever feeling intrusive. Even though we can be camera shy, I never once felt uncomfortable in front of the camera, and the way he directed us made it genuinely fun and effortless.&#010;&#010;He is definitely not your standard cookie cutter videographer, he is like your chaotic friend who has a camera and has no problem bantering with you all day. He just brought this energy to the day that is unmatched by any other videographer or supplier we have ever met, the fact we had known each other a week (virtually), and we were asked multiple times if we were friends just shows how at ease he will make you on your day and we are glad to call him our friend by the end of ours.&#010;&#010;His videography style is exceptional. We didn’t want the typical slow, romantic wedding video. We wanted something that captured our chaotic, energetic, and joyful personalities, and Chris delivered beyond our wildest dreams. The trailer video alone had everyone commenting that it was one of the best they’d ever seen. He captured the essence of our day perfectly, from the big moments to the smallest, most intimate details, preserving not just the events but the emotions, laughter, and energy that made our wedding uniquely ours.&#010;&#010;Chris didn’t just film our wedding, he created a cinematic experience that we’ll treasure forever. His charisma, uniqueness, nerve and talent transformed our wedding memories into something truly magical. We honestly can’t recommend him highly enough. ❤️ \n \n \n \n \n \n \n Verified by Trustindex Trustindex verified that these reviews were published on Diamond Film Weddings 's Google Business Profile. Learn more \n \n \n \n \n \n \n\n \n \n\n Feedback\n\n \n\n \n\n \n\n \n \n\n \n\n \n \n\n \n\n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n WEDDING VIDEOGRAPHER \n\n About \n\n Films \n\n FAQs \n\n News \n\n Testimonials/Reviews \n\n Photography & Filming Packages \n\n Destination Weddings \n\n Privacy Policy \n\n Contact \n\n \n\n \n\n \n\n \n\n \n \n POPULAR LOCATIONS \n\n Bath \n\n Bristol \n\n Cornwall \n\n Cotswolds \n\n Devon \n\n Dorset \n\n Somerset \n\n Wiltshire \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Coombe Lodge \n\n Clevedon Hall \n\n Crowcombe Court \n\n Dairy House Farm Barn \n\n Deer Park Country House \n\n Elmhay Park Orchardleigh \n\n Hornsbury Mill \n\n Holbrook Manor \n\n Old Oak Farm \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Orchardleigh House \n\n Pennard House \n\n Quantock Lakes \n\n Rockbeare Manor \n\n St Audries Park \n\n The Great Barn \n\n Upton Barn & Walled Garden \n\n Waterside Country Barn \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n\n \n \n\n \n \n\n \n \n\n \n \n Chat with me \n\n Recommended Suppliers \n\n \n\n \n\n \n \n Facebook Instagram Google Reviews Google Reviews TikTok Email Email YouTube \n\n \n\n \n\n \n \n \n \n\n \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n Copyright © 2026 Diamond Film Weddings | All Rights Reserved",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:17:01.222Z"
+        },
+        {
+          "id": "doc-54a34b19-3f31-46e9-aeb3-56f694b71273",
+          "name": "Diamond Film Weddings | Bristol, Somerset & South West Wedding Videographer available Nationwide | Wedding Videographer Services",
+          "sourceType": "url",
+          "size": "20 KB",
+          "contentSnippet": "Diamond Film Weddings | Bristol, Somerset & South West Wedding Videographer available Nationwide | Wedding Videographer Services \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n\n \n \n \n \n Skip to content \n\n \n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n \n GET IN TOUCH\n\n GET IN TOUCH \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n \n \n \n\n \n \n\n \n\n \n \n \n \n \n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n Home \n \n \n About \n \n \n Films \n \n \n Packages \n \n \n Contact \n \n \n\n \n\n \n\n \n\n \n \n \n \n\n \n\n \n \n \n \n \n \n\n \n \n \n \n FUN. REAL. GENUINE.\n\n WEDDING FILMS THAT FEEL LIKE&#8230; YOU.\n \n Documentary wedding films packed with personality, emotion, and all the moments you didn&#8217;t realise were happening.\n \n\n \n \n\n SOUTH WEST WEDDING VIDEOGRAPHY WITHOUT THE CRINGE \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n One day, your wedding will be a memory. The dress will be packed away. The flowers will have faded. The cake will be long gone. But the laughter, the nerves, the vows, the speeches and the people you love most in the world together? Those are moments worth holding onto. That&#8217;s where I come in! 🥳 \n\n My job isn&#8217;t just to film your wedding day, it&#8217;s to preserve it forever. The way your partner looked at you during the ceremony. The crack in your voice during the vows. Dad trying not to cry during his speech. The absolutely ridiculous dance moves that seemed like a good idea after that 5th glass of wine. Years from now, when life has moved on, people have changed and your wedding day feels like a blur, I want you to be able to sit down, press play and be right back there again. No awkward posing. No cheesy movie scenes. Just real moments, real people and a wedding film that feels like YOU. So, grab a drink, have a browse and take a look around. If you love the idea of relaxed, story-driven wedding films packed with emotion, personality and all the moments you didn&#8217;t realise were happening, I&#8217;d love to hear about your plans! 💛\n GET IN TOUCH \n\n \n\n Recommended by&#8230;\n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n &#8230; and more!\n\n \n\n \n &#8220;The World&#8217;s BEST Wedding Videographer&#8221;\n\n &#8211; My Mum said this to me a couple of times.\n\n \n \n Let&#8217;s crack on with your wedding&#8230;\n\n \n\n \n\n \n \n First, meet the guy behind the camera&#8230;\n\n Oh hey! I&#8217;m Chris&#8230;\n\n \n I&#8217;m your fun, energetic, and super passionate South West wedding videographer from the stunning county of Somerset, and I LOVE weddings! I travel everywhere, from all over the gorgeous south west and the city of Bristol, right to the breathtaking tips of the country and even overseas, making your wedding the most unforgettable day of your life. FACT: You’ll spend more time with your videographer and photographer on your wedding day than anyone else, so picking the right one is super important. If you want a videographer who blends in naturally with your vibes, makes you laugh until your cheeks hurt, and captures every magical moment without being intrusive, you’ve found your perfect match! Woohoo! Swipe right! My style of filming is personal, discreet, and warm. I’ve got a keen eye for detail, capturing the little moments others might miss, creating a film that will make you smile, laugh, and maybe even shed a few tears. Plus, we’ll have loads of fun from our first meeting to the delivery of your final films! I know firsthand how much of an emotional rollercoaster your wedding day can be. I’m here to capture all the beauty and emotion, creating a timeless piece of art for your family to cherish forever. I’ll be your best friend through it all – from the exciting buildup to the big day and beyond. When you book with Diamond Film Weddings, you’re not just getting a videographer – you’re gaining a best friend who’s with you through it all. &#8211; Chris x \n Read More About Chris \n\n \n\n \n \n \n \n \n &#8220;Honestly, we’re absolutely blown away. The teaser is everything and more &#8211; you’ve made us look like actual movie stars 🥵✨ I’m just buzzing that everyone gets to see your magic! We honestly couldn’t have asked for a better person to capture our day &#8211; you just got us, and we felt that connection straight away. You brought such a good energy and slotted in like a dream 🥹🫶🏻 I want to show the world I’m so obsessed, and I’ve got friends and family who aren’t on Instagram that need to see it 😍 Can’t wait to see the rest of the films &#8211; thank you for being a part of it all 💕 WHAT A DAY!!! xxx&#8221;\n\n \n Sam & Katherine | June 2025\n\n \n \n &#8220;If you are looking for a South West wedding videographer then look no further, Chris is definitely the one to choose! We were let down last minute by another videographer and Chris stepped in. We can honestly say that being let down by another supplier and finding Chris was the best thing that happened! From initial contact he made us feel so at ease and he was so much fun to have around on the day. All the guests loved him and it felt like he was one of the bridal party . Chris was the first to arrive on the day, and stayed well into the evening! We absolutely LOVE the films he created for us, he captured our day so perfectly and has provided us with a lifetime worth of memories. We have watched our films over and over again , and each and every time I laugh and cry! Thank you so much Chris , you’re awesome forever grateful!&#8221;\n\n \n Mark & Kate | December 2024\n\n \n &#8220; Chris at Diamond Film Weddings was a fantastic addition and our wedding films are absolutely STUNNING! We are so thankful to him for capturing all the wonderful details of our wedding and we will truly cherish these videos forever! He was easy to get in touch with, very clear about his packages and how he could deliver exactly what we wanted and had great communication throughout the whole process. Thank you Chris! ❤️ &#8220;\n\n \n Alex & Imogen | February 2024\n\n \n\n \n \n &#8220;Well, what can I say?! Chris was f*cking awesome from start to finish! He totally got mine and my husbands vibe and made us feel so comfortable which was something I was worried about as we aren’t a publicly &#8216;kissy&#8217; couple . He got me out of the sh*t when my photographer cancelled on me two months before and smashed that out of the bag too! We will be forever grateful. He was there to help me with other suppliers when I needed recommendations and his work is out of this WORLD! Chris captured every detail and more! Re-watching our videos gives us the goosebumps we had on the big day which is the best feeling in the world. If you want a videographer to bring the vibes to you’re wedding day, Chris is your guy! He truly is just the best and I would recommend him to anyone! Chris, we can&#8217;t wait to see you in the future for other events Thank Uou so much from the bottom of our hearts!&#8221;\n\n Anthony & Jamilla | September 2024\n Read More \n\n \n \n &#8220;Where to start? Chris was absolutely incredible! He was so attentive and made our day so much fun! All of our guests absolutely loved him and several have sent me messages complimenting his work. From bridal-prep until midnight, Chris worked so hard and made everyone feel at ease &#8211; as well as making everyone laugh. He really did make our whole day incredible and it would not have been the same without him. There aren&#8217;t enough words to describe how incredible he was. &#8220; Thank you Chris!\n\n \n Alex & Alexandra | July 2024\n\n \n \n \n\n \n \n \n \n \n \n\n \n \n\n \n \n \n\n Ready to talk weddings? Let&#8217;s get cracking! How do I speak to you?\n\n Hit the button below to visit the Contact page.\n Contact Chris at Diamond Film Weddings \n\n EXCELLENT \n Based on 35 reviews \n \n \n \n \n \n \n \n Posted on Google \n \n Stacey C \n \n \n \n Trustindex verifies that the original source of the review is Google. An absolute angel! An essential piece of our wedding journey, and a top bloke too! Great sense of humour, the ability to keep things calm, and the patience of a saint! Top quality films and craftsman ship. Thoroughly recommend Chris! \n \n \n Posted on Google \n \n Eleanor \n \n \n \n Trustindex verifies that the original source of the review is Google. The best videographer ever!! 🤍&#010;&#010;From the moment we first met Chris for our pre-wedding meeting, we knew we were in incredibly safe hands. He took the time to properly get to know us, understand what was important to us and listen to exactly what we wanted from our wedding film. He went through the timeline throughly and made sure he asked all little details to ensure the video would reflect our vision.&#010;&#010;That meeting gave us so much reassurance and made us both feel confident that he was going to capture our dream day exactly as we hoped. Throughout the whole process, his communication was incredible. Always on the end of the phone and encouraged to reach out, rather than worry or let thoughts run wild. He was so efficient, friendly and reassuring.&#010;&#010;On the wedding day itself, he was absolutely brilliant. He has an incredible sense of humour, and honestly, his humour was hilarious! 😂 On a day that was busy and emotional, he somehow knew exactly when we needed a laugh. He helped us have little moments of breathing space amongst the business and made us feel so relaxed.&#010;&#010;He was also fantastic with our guests and had such an amazing way of putting people at ease. Nothing ever felt awkward or forced, and he fitted into the day so naturally. He honestly felt much more like a friend/guest who happened to be capturing everything.&#010;&#010;He supported us tremendously with direction, which we really appreciated, but equally listened to us and our ideas throughout. He knew when to guide us and when to simply let the moment happen naturally. That balance was perfect, and we always felt heard and completely comfortable.&#010;&#010;He is also extremely talented. The way he captures the atmosphere, emotions and little moments is genuinely incredible, and we knew from watching him work that our wedding film was going to be something really special.&#010;&#010;We received our teaser video so promptly after the wedding and were absolutely blown away. You were a huge part of our wedding day, and we are so grateful that you were there to capture it for us. Highly recommend . 🤍🎥&#010;&#010;Ellie & Charlie x \n \n \n Posted on Google \n \n Sammy Sheard \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris was amazing! He has a great sense of humor and we could banter with him, which just made it for us! I was so nervous about the getting ready videos but he literally made me and my bridesmaids laugh so much that we felt at ease. He worked incredibly well with our photographer, that our guests thought they were a duo! He gelled so well with all our guests, they loved him, my nan liked him a little too much haha!!! We are so pleased with how our videos came out, they are absolutely incredible and will be cherished forever!! The drone photos were very good too, see attached! If you're thinking of booking, we definitely recommend! \n \n \n Posted on Google \n \n Jessica Brown \n \n \n \n Trustindex verifies that the original source of the review is Google. We honestly couldn’t have asked for a better videographer for our wedding. From the moment Chris arrived, he brought such amazing energy—he was like a built‑in hype man , getting everyone excited and helping us relax and enjoy every second of the day.&#010;Nothing was ever too much trouble for him. Whether it was capturing a last-minute idea or helping us feel comfortable on camera, he handled everything effortlessly and with a smile. He blended in so naturally with our guests that it felt like he was part of the celebration, not just working it. His work is absolutely stunning. Although we had amazing pictures, it was so special to be able to listen back to our ceremony and speeches—the emotion, the laughter, and all those little moments you might otherwise forget. It’s something we’ll treasure forever.&#010;On top of that, he was an absolute laugh! He kept spirits high all day and made the whole experience even more fun and memorable for us and our guests.&#010;We’re so grateful to have had him as part of our special day and couldn’t recommend him more enough! 🎥✨&#010;&#010;Thank you so much 😊 🤎 \n \n \n Posted on Google \n \n Daniel Hou \n \n \n \n Trustindex verifies that the original source of the review is Google. Hi Chris,&#010;&#010;We just wanted to say a massive thank you again for stepping in at the last minute to video our wedding. You honestly saved the day for us.&#010;&#010;Not only were you an absolute professional, but you were also funny, charming, and put everyone completely at ease which made such a difference. So many guests commented on how great you were.&#010;&#010;The final video you produced is genuinely top class. The quality, the moments you captured, and the way you put it all together exceeded our expectations. It’s something we’ll treasure forever.&#010;&#010;We wouldn’t hesitate to recommend you to anyone looking for a wedding videographer.&#010;&#010;Thanks again,&#010;Dan & Emma \n \n \n Posted on Google \n \n Emma Stephens \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris stepped in at very short notice to film our wedding day and exceeded every expectation. He took the time to understand what we wanted, adapted his filming style to match our vision, and made us feel completely at ease on the day. The finished video perfectly captures the emotions and atmosphere of our wedding, bringing many of us to tears rewatching our day again! We can’t thank him enough and would recommend him to anyone in a heartbeat - thanks for everything Chris \n \n \n Posted on Google \n \n Paul Aston Photography \n \n \n \n Trustindex verifies that the original source of the review is Google. I’ve worked with Chris from Diamond Film Weddings on plenty of weddings and every time it’s an absolute riot. He’s not one of those videographers who camps on the photographer’s shoulder all day or kills the vibe — he gets properly stuck in and adds to the energy.&#010;&#010;Chris knows when to take control, when to blend in, and when to hype people up. Couples love him, guests remember him, and the day genuinely feels better with him there. He brings creativity without ego, confidence without chaos, and somehow still captures killer films.&#010;&#010;On top of that, his films are cracking — full of personality, emotion, and the real feel of the day. If you want a videographer who actually enhances your wedding rather than just records it, Chris is your man. \n \n \n Posted on Google \n \n Grace May \n \n \n \n Trustindex verifies that the original source of the review is Google. We honestly couldn’t recommend Chris highly enough. From the moment he arrived, he made us feel completely comfortable and at ease, which made such a difference on the day. He blended in so naturally and captured everything without it ever feeling forced or awkward.&#010;&#010;The wedding videos themselves are absolutely incredible; the quality, the attention to detail, and the way he captured the emotion of the day are beyond anything we could have hoped for. We watch them back with so much fondness and they instantly transport us back to all those special moments.&#010;&#010;Thank you, Chris, for giving us something we’ll treasure forever. \n \n \n Posted on Google \n \n Nikita \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris did such a wonderful job of capturing our wedding day! We couldn’t be happier, the quality of the videos and the way they’ve been put together is amazing. Just as importantly, Chris put everyone at ease and fit in seamlessly with our entire day from the moment he arrived to film the pre-ceremony pieces until the very end. We couldn’t be happier with how everything went, thank you Chris! \n \n \n Posted on Google \n \n Patsy Gellibrand \n \n \n \n Trustindex verifies that the original source of the review is Google. Chris from Diamond Film Weddings was an absolute dream to work with! We booked him just a week before our wedding, and from that moment, he exceeded every expectation. His communication before the big day was phenomenal and made the entire process completely stress-free.&#010;&#010;We had our day a little differently to most couples and had a first look. This allowed me and my partner to have some time together, be a bit more relaxed, have some fun, and get our photos done beforehand. This did mean the schedules were run differently and we had to start earlier, but Chris handled it perfectly and really got into the carefree and fun vibe of the day.&#010;On the day, Chris fit seamlessly into our wedding. He was so friendly and approachable that everyone felt completely at ease around him. He worked beautifully alongside all our other suppliers, capturing moments naturally without ever feeling intrusive. Even though we can be camera shy, I never once felt uncomfortable in front of the camera, and the way he directed us made it genuinely fun and effortless.&#010;&#010;He is definitely not your standard cookie cutter videographer, he is like your chaotic friend who has a camera and has no problem bantering with you all day. He just brought this energy to the day that is unmatched by any other videographer or supplier we have ever met, the fact we had known each other a week (virtually), and we were asked multiple times if we were friends just shows how at ease he will make you on your day and we are glad to call him our friend by the end of ours.&#010;&#010;His videography style is exceptional. We didn’t want the typical slow, romantic wedding video. We wanted something that captured our chaotic, energetic, and joyful personalities, and Chris delivered beyond our wildest dreams. The trailer video alone had everyone commenting that it was one of the best they’d ever seen. He captured the essence of our day perfectly, from the big moments to the smallest, most intimate details, preserving not just the events but the emotions, laughter, and energy that made our wedding uniquely ours.&#010;&#010;Chris didn’t just film our wedding, he created a cinematic experience that we’ll treasure forever. His charisma, uniqueness, nerve and talent transformed our wedding memories into something truly magical. We honestly can’t recommend him highly enough. ❤️ \n \n \n \n \n \n \n Verified by Trustindex Trustindex verified that these reviews were published on Diamond Film Weddings 's Google Business Profile. Learn more \n \n \n \n \n \n \n\n \n \n\n Feedback\n\n \n\n \n\n \n\n \n \n\n \n\n \n \n\n \n\n \n \n \n \n \n\n \n \n \n \n \n \n \n \n \n \n WEDDING VIDEOGRAPHER \n\n About \n\n Films \n\n FAQs \n\n News \n\n Testimonials/Reviews \n\n Photography & Filming Packages \n\n Destination Weddings \n\n Privacy Policy \n\n Contact \n\n \n\n \n\n \n\n \n\n \n \n POPULAR LOCATIONS \n\n Bath \n\n Bristol \n\n Cornwall \n\n Cotswolds \n\n Devon \n\n Dorset \n\n Somerset \n\n Wiltshire \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Coombe Lodge \n\n Clevedon Hall \n\n Crowcombe Court \n\n Dairy House Farm Barn \n\n Deer Park Country House \n\n Elmhay Park Orchardleigh \n\n Hornsbury Mill \n\n Holbrook Manor \n\n Old Oak Farm \n\n \n\n \n\n \n\n \n \n WEDDING VENUES \n\n Orchardleigh House \n\n Pennard House \n\n Quantock Lakes \n\n Rockbeare Manor \n\n St Audries Park \n\n The Great Barn \n\n Upton Barn & Walled Garden \n\n Waterside Country Barn \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n \n \n\n \n \n\n \n \n\n \n \n\n \n \n Chat with me \n\n Recommended Suppliers \n\n \n\n \n\n \n \n Facebook Instagram Google Reviews Google Reviews TikTok Email Email YouTube \n\n \n\n \n\n \n \n \n \n\n \n\n \n\n \n \n \n\n \n\n \n\n \n\n \n\n \n\n \n \n \n \n \n Copyright © 2026 Diamond Film Weddings | All Rights Reserved",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:16:23.294Z"
+        },
+        {
+          "id": "doc-e7bbe4e1-3dbc-4189-bd23-fd3b076c1618",
+          "name": "https://www.easezensolutions.com/pricing",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "Website source (website) indexed from https://www.easezensolutions.com/pricing",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:15:01.313Z"
+        },
+        {
+          "id": "doc-8fe73b2e-3f65-4d31-8d93-6838ef1e4b0b",
+          "name": "https://www.easezensolutions.com/about",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "Website source (website) indexed from https://www.easezensolutions.com/about",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:15:00.887Z"
+        },
+        {
+          "id": "doc-ee0f23ae-d204-4411-80b5-529219c71e8f",
+          "name": "https://www.easezensolutions.com/docs",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "Website source (website) indexed from https://www.easezensolutions.com/docs",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:15:00.402Z"
+        },
+        {
+          "id": "doc-34619548-a484-4093-b857-dad2d13281ba",
+          "name": "EaseZen Solutions — Agentic Automation & Software Engineering",
+          "sourceType": "url",
+          "size": "8 KB",
+          "contentSnippet": "EaseZen Solutions — Agentic Automation & Software Engineering \n \n \n \n\n \n Home Our Story Solutions Process Case Studies Industries Contact \n Book a Call \n Agentic automation · Web & SaaS · Digital transformation \n We don&#x27;t automate tasks. We deploy agents that run your business.\n EaseZen builds agentic AI systems — and the full web, SaaS, and software stack they live inside — for businesses ready to stop managing work and start deploying it.\n Book Your Free AI Readiness Session See the results \n \n \n \n Reading signals... \n \n Reasoning... \n \n Calling your tools... \n \n Executing... \n\n \n 89% Risk Model Accuracy \n \n 3.2× Faster Decisions \n \n $340K Annual Savings Delivered \n \n 99.7% Platform Uptime \n\n Why EaseZen exists\n Most software solves the wrong problem. \n Generic platforms. Cookie-cutter apps. Solutions built for demos, not operations. We built EaseZen to solve the deep, unglamorous operational gaps other agencies won&#x27;t touch — with the same engineering rigor we&#x27;d want if it were our own business.\n\n Real problems Practical solutions Lasting impact \n\n ⚙ Legacy Systems → Agent-Powered \n Automate Decide Escalate \n \n Throughput \n \n \n \n\n Efficiency \n \n \n\n Our story\n Built by practitioners. For problems worth solving. \n Before EaseZen existed, Qasim and Kashif spent years inside companies as solution experts — building automation pipelines and consulting on digital transformation across industries. They kept seeing the same pattern: businesses sold generic platforms built for demos, not for how their operations actually worked. In 2021, they started EaseZen with a narrower mandate — take on the operational problems too specific or too unglamorous for most agencies to touch, and build the right answer, properly, every time.\n What started as two engineers is now a team of 25–30 shipping AI-native systems across three countries — still measured the same way it was on day one: by whether the problem actually got solved.\n\n 2021 Founded \n 25–30 Engineers \n 3 Countries served \n 7+ Strategic partners \n\n \n \n 2021 Founded in Pakistan by two practitioners with a mandate to solve overlooked problems.\n\n \n 2023 First strategic partnerships formalized — fintech, manufacturing, retail.\n\n \n 2024 Team scaled to 25–30 engineers across full-stack, AI, and automation.\n\n \n 2026 US operations launching, deepening the partner network further.\n\n What we build\n Agents first. A complete system around them.\n Automation is the core — but an agent needs somewhere to live, data to act on, and an interface your team and customers actually trust.\n\n \n Agentic automation\n Autonomous agents that reason, decide, and execute inside your real workflows — not scripts triggered on a timer.\n Multi-agent orchestration for complex, multi-step operations\n Tool-using agents acting inside your CRM, ERP, inbox, and data layer\n Human-in-the-loop escalation for edge cases\n \n \n Web & product\n Full-stack platforms and mobile apps that expose your agentic systems to customers and internal teams.\n Next.js, React, and Flutter builds designed for scale\n Interfaces built around what the agent is doing\n \n \n Intelligent software & SaaS\n Custom SaaS platforms and ERP integrations — the operational backbone your agents run inside of.\n Microsoft Dynamics 365 and custom ERP builds\n Internal tools and data infrastructure your agents can trust\n \n\n How we solve it, not just build it\n We don&#x27;t follow a process. We chase the problem until it&#x27;s gone.\n Every engagement starts with your actual pain point — not a template you get bolted onto.\n\n \n \n 01. Find where it actually hurts\n We sit with the people doing the manual work — not just leadership — until we can point to the exact hour it disappears.\n\n \n 02. Design the fix, not a feature\n A clickable prototype of the actual fix, validated with the team who&#x27;ll live in it — before a line of code ships.\n\n \n 03. Build in the open\n Two-week cycles, every demo measured against the problem we started with — not a generic sprint report.\n\n \n 04. Pressure-test it against reality\n Run against your real data and real edge cases — not a clean demo environment that hides what would actually break.\n\n \n 05. Stay until it sticks\n 30 days of hypercare after launch. We&#x27;re accountable for the outcome, not just the handoff.\n\n Case studies\n Real businesses. Real results. \n We partner with forward-thinking companies to build agentic AI solutions that drive measurable impact.\n\n MANUFACTURING ETHBAT\n Manufacturing ERP + RPA\n $340K\n saved annually in operational costs\n\n FINTECH BranchX\n Fintech AI Platform\n 3.2×\n faster automated lending decisions\n\n RETAIL Raybyza Group\n Retail Store + Web\n 2.8M\n AI-orchestrated decisions/month\n\n 40+ custom agentic systems shipped. Most live under NDA — let&#x27;s whiteboard yours.\n\n Explore your use case \n\n Where we operate\n Built for problems that are actually complex.\n Don&#x27;t see your industry below? We build for the problem, not the category.\n\n Retail & E-Commerce\n Agentic inventory and AI-personalized discovery.\n\n Financial Services\n Predictive risk scoring and lending intelligence.\n\n Manufacturing\n ERP automation and RPA-driven procurement.\n\n Healthcare & MedTech\n Intelligent document and clinical workflow automation.\n\n Logistics & Supply Chain\n Automated coordination across vendors and stock.\n\n Legal & Compliance\n Document intelligence and automated client intake.\n\n EdTech & Learning\n AI-powered adaptive platforms for training at scale.\n\n Real Estate\n Automated deal discovery and portfolio intelligence.\n\n Engagement models\n Flexible engagement. Same commitment.\n Choose the model that fits your goals — we&#x27;ll bring the right team, process, and ownership to make it work.\n\n \n Fixed-Bid Project\n Best for tightly scoped MVPs. Fixed scope, timeline, and predictable investment.\n\n \n Time & Materials\n Best for evolving roadmaps. Bi-weekly sprints where you directly steer priorities.\n\n MOST POPULAR \n Dedicated AI Squad\n Best for enterprises. A dedicated multidisciplinary pod embedded directly inside your roadmap.\n\n \n \n \n Live Booking Open · 3 Architect Slots Left This Week \n From bottleneck to autonomous systems in 60 minutes. \n Book a confidential, high-impact AI Readiness & Architecture session. No slides, no junior salespeople — you will brainstorm directly with Senior AI Engineers who design and deploy production systems.\n \n Custom Architecture Blueprint\n A bespoke system topology mapping your data sources to autonomous agent pipelines.\n\n \n Bottleneck & Latency Audit\n Precise audit of manual workflows ready for 3x–10x operational velocity gains.\n\n \n Fixed-Scope Roadmap & Cost Model\n Transparent milestones, timeline, and predictable investment with zero surprise overages.\n\n MK HQ AZ \n ★★★★★ 5.0 \n From 45+ enterprise AI & software builds \n\n Direct Founder Line: easezensolutionz@gmail.com \n\n Quick Architecture Request Live 30-Min Calendar \n What is your primary focus? Agentic AI Workflows Full-Stack Web & SaaS Enterprise LLM & RAG Legacy Modernization \n\n Your Name / Company \n Work Email \n\n Target Timeline Immediately (Next 2 weeks) Within 1 Month Exploring & Scoping for Q2/Q3 \n Key Problem or Workflow to Automate (Optional) \n Request Free AI Readiness Session Mutual NDA included · Zero sales pitch · 100% Free architecture plan \n \n\n Home Solutions Case Studies Contact \n \n\n © 2026 EaseZen Solutions. All rights reserved. Smarter Systems. Bigger Dreams.",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:14:59.659Z"
+        },
+        {
+          "id": "doc-076971c5-fc96-4d15-a88e-71a3cf27fb17",
+          "name": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:14:16.348Z"
+        },
+        {
+          "id": "doc-a5ffe387-3e11-40db-8195-3093b3b6bdf9",
+          "name": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:14:16.071Z"
+        },
+        {
+          "id": "doc-0af823c1-a59d-4903-a9f9-e4679b122f6d",
+          "name": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:14:15.764Z"
+        },
+        {
+          "id": "doc-4bc1b459-5b9d-48c8-bb85-7a08703a9d83",
+          "name": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:14:15.390Z"
+        },
+        {
+          "id": "doc-a4bcf3a6-0a50-4b94-9304-6da2171cee9f",
+          "name": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "sourceType": "url",
+          "size": "1 KB",
+          "contentSnippet": "H&Z Hub | Bridal Makeup & Wedding Planner in Bahria Town Phase 8",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T11:14:15.050Z"
+        },
+        {
+          "id": "doc-fd89cc59-93f8-480f-87ba-e5e038ff6eed",
+          "name": "Muhammad Irfan (Mern Stack Developer).pdf",
+          "sourceType": "file",
+          "size": "135 KB",
+          "contentSnippet": "\u0000W \u0000L \u0000W \u0000b \u0000b \u0001B \u0001x \u0000b \u0003T \u0000b \u00023 \u0000W \u0002D \u0002D \u0002D \u0002D \u0003T \u0005P \u0002D \u0003T \u0005P \u0002j \u0003c \u0002j \u0002D \u0003C \u0005S \u0003T \u0005O \u0002D \u0003T \u0003T \u0002D \u00023 \u0005S \u0002D \u0003T \u0005P \u0003C \u0005O \u0002D \u0003T \u0005P \u0003C \u0005O \u0005O \u00023 \u0000L \u0000D \u0002D \u00023 \u0005S \u00023 \u0002D \u0005P \u0003C \u0005O \u0000b \u0002D \u0003C \u0003C \u0005P \u0003C \u0005O \u0000b \u0002e \u0003c \u0001x \u0003C \u0000W \u0003T \u0003C \u0002D \u0003C \u0005S \u0002j \u0000W \u0000D \u0005O \u0002j \u0003C \u0002D \u0005O \u0001x \u0003C \u0003T \u0002j \u0002D \u0005O \u0001x \u0003C \u0003T \u0003T \u0002D \u0002j \u0002D \u0002D \u0003T \u0005S \u0002D \u00023 \u0003c \u0003T \u0001x \u0003C \u0003T \u0002D \u0002j \u0003T \u0005S \u0000b \u0001x \u0003C \u0005O \u0001B \u0002D \u0001x \u0003C \u0005O \u0002t \u00023 \u0001x \u0003T \u0001x \u0003T \u0002D \u0002j \u0003T \u0000W \u0002D \u0001B \u0003C \u0003C \u0005S \u0003T \u0005O \u0003T \u0003c \u0003T \u0003C \u0005O \u0002D \u0002D \u0005O \u0003C \u0003T \u0002j \u0002D \u0003T \u0005S \u0002D \u0003C \u0003C \u0002D \u0000W \u0002D \u0003C \u0002j \u0005O \u0002j \u0005O \u0002D \u0003T \u0005O \u0001x \u0000b \u0000L \u0000L \u0002e \u00023 \u0002D \u0002j \u0005P \u0002t \u0003T \u0003T \u0003C \u0005S \u0005P \u0002D \u00023 \u0005P \u0002e \u0002t \u0003T \u0003T \u0003C \u0005S \u0002j \u0003T \u0002t \u0003c \u0005P \u0002e \u0001x \u0001B \u0000b \u0001B \u0000b \u0001x \u0000b \u0000b \u0000L \u0000b \u0000b \u0003C \u0002D \u0002D \u0003c \u0003T \u0003C \u0002D \u0002t \u0001x \u0003T \u0005P \u0003T \u0002D \u00023 \u0005O \u0001x \u0003C \u0003T \u0003c \u0002j \u0001x \u0002D \u0003C \u0002D \u0003T \u0000b \u0002t \u0003T \u0002t \u0002D \u0002t \u0001x \u0003T \u0005P \u0003T \u0002D \u00023 \u0005O \u0001x \u0003C \u0003T \u0003c \u0002j \u0003c \u0003T \u0000W \u0002D \u0002D \u0002D \u0002D \u0003T \u0005P \u0003C \u0002D \u0003T \u0005P \u00023 \u0002D \u0005P \u0002t \u0003T \u0003T \u0003C \u0005S \u0002e \u0003T \u0002e \u0005P \u0002D \u0002D \u0005P \u0000b \u0003T \u0002t \u0000D \u0003T \u0003c \u0003T \u0000L \u0003C \u0003T \u0003c \u0003T \u0000b \u0001x \u0003C \u0003T \u0002D \u0001x \u0001B \u0000b \u0000L \u0002t \u0003T \u0002D \u0003T \u0002D \u00023 \u0002e \u0003c \u0003C \u0003T \u0005O \u0003c \u0003T \u0002D \u0000b \u0001x \u0002e \u0003C \u0003T \u0003c \u0003T \u0002D \u0003T \u0002j \u0002D \u0002D \u0003T \u0005O \u0003T \u0002t \u0003c \u0003T \u0002t \u0002D \u0003T \u0003T \u00023 \u0002D \u0003C \u0002D \u00023 \u0002D \u0003C \u0003C \u0003T \u0002e \u00023 \u0005O \u00023 \u0002D \u0003T \u0005O \u00023 \u0002D \u0003c \u0003C \u0002D \u0003C \u0005P \u0000D \u0003c \u0003T \u0003c \u0002D \u0002D \u0003T \u00023 \u0002D \u0003T \u0002e \u0003C \u0003C \u0003C \u0003c \u0003T \u0002D \u0002D \u0003T \u0003C \u0005S \u0003c \u0002t \u0003C \u0002D \u00023 \u0002D \u0003C \u0005O \u0003C \u0003c \u0002D \u0002D \u00023 \u0002j \u0002D \u0003C \u0005O \u0003c \u0002j \u0002D \u0003T \u0002j \u0005O \u0003C \u0003T \u0002j \u0002D \u0002D \u0003T \u0005O \u00023 \u0003c \u0003T \u0003T \u0002D \u00023 \u0002D \u00023 \u0002D \u0002D \u0003T \u0003C \u0005P \u0000W \u0002D \u0002D \u0002D \u00023 \u0002D \u00023 \u0003C \u0003C \u0003T \u0002D \u0003T \u0002t \u0003C \u0002t \u0002e \u0003T \u0003C \u0002D \u00023 \u0003T \u0003T \u0002D \u00023 \u0002D \u0005O \u0002j \u0002D \u00023 \u0002D \u0003T \u0002D \u0003c \u0003T \u0003C \u00023 \u0003c \u0003T \u0003T \u0002D \u00023 \u0001x \u0000W \u0000b \u0002D \u0002D \u0003T \u0003C \u0005O \u0003c \u0003C \u0002e \u00023 \u0003C \u0002t \u00023 \u0003C \u0002D \u0000L \u0002t \u0003T \u0003C \u0005O \u0000L \u0003c \u00023 \u0002D \u00023 \u0002j \u0002D \u0002D \u0003T \u0005O \u00023 \u0002D \u0002D \u0003T \u0002e \u0003T \u0003C \u00023 \u0003C \u0002t \u0002D \u00023 \u0003c \u0002D \u00023 \u0003C \u0005P \u0002D \u0002t \u0003T \u0005S \u0002D \u0003T \u0005P \u0003C \u0005O \u00023 \u0002D \u0005P \u0003C \u0005O \u0001x \u0003C \u0003T \u0002j \u0002D \u0003C \u0003C \u0005O \u0000W \u0002D \u0002D \u00023 \u0001x \u0005O \u0003C \u0003T \u0002j \u0002D \u0000L \u0003c \u0003C \u0003T \u0002D \u0002D \u0003T \u0002j \u0002D \u0002D \u0003T \u0003C \u0003T \u0002D \u0000L \u0002D \u0000W \u0002D \u0000D \u0003c \u0003T \u0002e \u0003c \u0003C \u0003T \u0003T \u0002D \u0003T \u0002j \u0003T \u0002e \u0002e \u0003C \u0002D \u0003T \u0002D \u0003C \u0003c \u0003T \u0003T \u0002t \u0002D \u0003C \u0002D \u00023 \u00023 \u0003C \u0002t \u00023 \u0003C \u0005O \u0002D \u0003T \u0002D \u0003T \u0002D \u0003T \u0003T \u0002j \u0005O \u0002e \u0003C \u0005O \u00023 \u0002j \u0002D \u0003T \u0002D \u0002e \u0002D \u0003T \u0003C \u0005P \u0002D \u0002D \u0003T \u0002D \u00023 \u0002D \u0003T \u0002D \u0003c \u00023 \u0003T \u0002D \u0003C \u0003T \u0002t \u0002D \u0002D \u0003T \u0003C \u0005O \u0002D \u0003c \u0003C \u0002t \u0003T \u0002e \u0003T \u0003C \u0005O \u0003c \u0003T \u0002D \u0002D \u0003T \u0005O \u00023 \u0002D \u0003c \u00023 \u0003T \u0002j \u0002j \u0002j \u0005P \u0000W \u0002D \u0002D \u0002D \u00023 \u0000b \u0001x \u00023 \u0002D \u0005P \u0003C \u0005O \u0000b \u0002D \u0003C \u0003C \u0003T \u0002t \u0003c \u0003T \u0002t \u0002D \u0003T \u0003T \u0005O \u0001x \u0003C \u0001B \u0005O \u0001x \u0003C \u0003T \u0002j \u0002D \u0005O \u00023 \u0002D \u00023 \u0003c \u00023 \u0003C \u0005P \u0002D \u0002t \u0003T \u0005S \u0002D \u0003T \u0005P \u0003C \u0005O \u00023 \u0002D \u0005P \u0003C \u0005O \u0001x \u0003C \u0005O \u0001x \u0003C \u0003T \u0002j \u0002D \u0005O \u0002D \u0002D \u0003T \u0003C \u0005O \u0001x \u0005O \u0002D \u0002D \u0002D \u0003C \u0005O \u0005O \u0002D \u0002t \u0003T \u0003C \u0005O \u0000W \u0002D \u0002D \u0002D \u0003T \u0001x \u0005O \u0003C \u0003T \u0002D \u0005O \u0002D \u0003C \u0002D \u0003C \u0005S \u0001x \u0002D \u0002D \u00023 \u0002D \u0003C \u0003c \u0002D \u00023 \u0002D \u0002D \u0000W \u0002D \u0000D \u0003c \u0003T \u0002D \u0002D \u00023 \u0003T \u0003T \u0002t \u0003T \u0002e \u00023 \u0003C \u0002j \u0003T \u0003C \u0005O \u0002j \u0002D \u0002D \u0003T \u0002j \u0003C \u0005O \u00023 \u0002D \u0003C \u0003c \u0002D \u0003C \u0003T \u00023 \u0003T \u0002D \u0002j \u0003c \u0003C \u0002D \u0003C \u0003C \u0005O \u0002t \u0002D \u0003T \u0002t \u0005O \u0002D \u0003T \u0002D \u0003C \u0005O \u0003C \u0005O \u00023 \u0002D \u0005O \u0003T \u0002t \u0002D \u0003C \u0003c \u0003T \u0003C \u0003C \u0003T \u0002D \u0002D \u00023 \u0002D \u0003c \u0003C \u0002j \u0001B \u0002D \u00023 \u0002D \u0005P \u00023 \u00023 \u0002D \u00023 \u0002D \u00023 \u0003C \u0003c \u0003C \u0003C \u0005O \u0001x \u0000W \u0000b \u0002D \u00023 \u0002D \u0003T \u0005O \u00023 \u0002D \u0002D \u00023 \u00023 \u0002D \u0002e \u0002D \u00023 \u0002j \u0002D \u0003T \u0002e \u0003T \u0002D \u0003C \u0003T \u0002D \u0003C \u0005P \u0000W \u0002D \u0002D \u0002D \u00023 \u00023 \u00023 \u0003C \u0002t \u00023 \u0003T \u0002t \u0003c \u0003T \u0002t \u0002D \u0003T \u0003T \u0002e \u0002j \u0002j \u0002D \u00023 \u0003C \u0005O \u0003c \u0003C \u0002j \u0002D \u0005O \u00023 \u0003T \u0003C \u0005P \u0002D \u0002t \u0003T \u0005S \u0002D \u0003T \u0005O \u00023 \u0000L \u0005O \u00023 \u0002D \u0005P \u0003C \u0005O \u0000b \u0002D \u0003C \u0003C \u0005O \u0002j \u0000W \u0000D \u0005O \u0001x \u0003C \u0005O \u0001B \u0002D \u0005O \u0002D \u0005O \u0005O \u0002D \u0002D \u0002D \u0002D \u0000D \u0003C \u0001x \u0002D \u0002D \u00023 \u0003c \u0003T \u0002j \u0000D \u0003c \u0003C \u0002D \u0003C \u0003C \u0002j \u0002D \u0002D \u0003T \u0001x \u0003T \u0002e \u0002D \u0002t \u0003T \u0005S \u0002D \u0003T \u0005O \u0003T \u0002D \u0005O \u0003c \u0002D \u0005O \u0000D \u0003c \u0005O \u0003c \u0003C \u0003T \u00023 \u0005O \u0002D \u0003T \u0003c \u0002D \u0005O \u0002D \u0003T \u0005O \u0003C \u0002D \u0002D \u0003C \u0000W \u0002D \u0002D \u0002D \u00023 \u0003c \u0002D \u0002D \u0003T \u0002t \u00023 \u0005O \u0001x \u0003T \u0002D \u0005O \u00023 \u0002D \u00023 \u0003T \u0003C \u0003C \u0002t \u0002j \u00023 \u0001x \u0002D \u0003C \u0005P \u0000D \u0003c \u0003T \u0003C \u0002D \u0003C \u00023 \u0002j \u0002e \u0003C \u0003T \u0002t \u0002D \u0003T \u0002D \u0003T \u00023 \u0003C \u0003c \u0003T \u0003c \u0003T \u0005O \u0002D \u0003T \u00023 \u0003T \u0005O \u00023 \u0000b \u0003C \u0002D \u0003c \u0002D \u0003T \u0002j \u0005P \u0002D \u0002D \u0003T \u0002D \u00023 \u0000b \u0002D \u0003c \u0003c \u00023 \u0003T \u0002t \u0002D \u0002D \u0002D \u00023 \u00023 \u0003T \u0005O \u00023 \u0002D \u00023 \u0002D \u0002e \u0002D \u0003T \u0002t \u0003c \u0003C \u0003T \u00023 \u0003C \u0003T \u0003T \u0002D \u0002j \u0002D \u0002D \u0003T \u00023 \u0002D \u0003T \u0003c \u0002D \u0002t \u0002j \u0005P \u0000b \u0000b \u0000L \u0000b \u0001x \u0001B \u0000b \u0000L \u0001I \u0001r \u0001I \u0000u \u0001I \u0001I \u0001I \u0000i \u0001I \u0001y \u0001I \u00005 \u0001I \u0000Y \u0001I \u0000S \u0000y \u0001I \u0001I \u0000O \u0000y \u0001I \u0000Y \u0000y \u0001I \u0000S \u0000S \u0001I \u0000y \u0001I \u0001I \u0000y \u00002 \u0000S \u0001I \u0000i \u0000y \u0001I \u0001I \u0001y \u0001I \u0000h \u0000L \u0000S \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0001I \u0001I \u0001I \u0000y \u0001I \u0000y \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0000y \u0001I \u0000S \u0000L \u0001I \u0000y \u0001I \u0001I \u0000O \u0000y \u0000y \u0000y \u0001I \u0000y \u0001I \u0001I \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0001I \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0001I \u0000y \u00002 \u0000S \u0001I \u0000y \u0001I \u0000i \u0000y \u0001I \u0001I \u0001I \u0000h \u0000L \u0000S \u0001I \u0001I \u0000y \u0001I \u0000S \u0001I \u0000y \u0001I \u0000S \u0000S \u00005 \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0000S \u0000A \u0001I \u0000y \u0001I \u0000y \u0001I \u00012 \u0000y \u0000y \u0000y \u0001I \u0000O \u00005 \u0001I \u0001I \u0001I \u0000S \u0000y \u0001I \u0001I \u0000y \u0001I \u00012 \u0001I \u0000y \u0001I \u0000y \u0001I \u0001I \u0000y \u0000y \u0001I \u0001I \u0001I \u0000y \u0001I \u0000S \u0001I \u0000y \u0000y \u0001I \u0000y \u0001I \u0001I \u0001I \u0001I \u0000y \u0000y \u0001I \u0000y \u0001I \u0000y \u0000y \u0001I \u0001I \u0000y \u0000y \u0001I \u0000y \u0000y \u0000y \u0001I \u0000y \u0001I \u0001I \u0001I \u0001I \u0000y \u0001I \u0001I \u0001I \u0001I \u0000Y \u0001I \u00012 \u0001I \u0001I \u0000y \u0001I \u0000y \u0001I \u0000y \u0001I \u0000y \u0001I \u0001I \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0001I \u0000y \u0001I \u0000y \u0001I \u0000Y \u0001I \u0000S \u0000y \u0001I \u0001I \u0000O \u0000y \u0001I \u0001I \u0001I \u0001I \u0000h \u0001I \u0001I \u0001I \u0001I \u0000b \u0000W \u0000L \u0001B \u0000S \u0001I \u0001I \u0000S \u0001I \u0001y \u0001I \u0000y \u0000y \u0001I \u0001I \u0001I \u0000S \u0001I \u0000y \u0001I \u0000Y \u0001I \u0000y \u0000y \u0000y \u0001I \u0001y \u0001I \u0001I \u00014 \u0001I \u0000y \u0001I \u0000S \u0001I \u0001y \u0001I \u0000S \u0001I \u0000O \u0000y \u0000y \u0001I \u0001y \u0001I \u0001I \u00014 \u0001I \u0000y \u0000y \u0001I \u0001y \u0001I \u0001I \u0000L \u0001I \u0000S \u0001I \u0000O \u0000y \u0000y \u0001I \u0001y \u0001I \u0000b \u00023 \u0003c \u0002D \u0005S \u0001B \u0002D \u0002D \u0002j \u0001x \u0003T \u0002e \u0002D \u0000W \u0002D \u0003c \u0003T \u0000W \u0002D \u0002D \u0002D \u0003T \u0002t \u0002D \u0003C \u0002e \u0002D \u0002D \u0002D \u0002D \u0003c \u00023 \u0002j \u00023 \u0003c \u0003T \u0002D \u00023 \u0002D \u0003T \u0003C \u0005O \u0003c \u00023 \u0002j \u0000L \u0005O \u0000b \u0001x \u00023 \u0003c \u0003C \u0002D \u0003C \u0003C \u0002j \u0002D \u0002D \u0003T \u0003C \u0003C \u0003T \u0002D \u0003C \u0005P \u0002D \u00023 \u0002D \u0003T \u0005P \u0003C \u0005O \u0002D \u0003T \u0005P \u0003C \u0005O \u00023 \u0002D \u0005P \u0003C \u0005O \u0000b \u0002D \u0003C \u0003C \u0005P \u0003C \u0005O \u0002j \u0000W \u0000D \u0005O \u00023 \u0001x \u0003C \u0003T \u0002j \u0002D \u0005O \u0003T \u0002t \u0002D \u0002D \u0002D \u0002D \u0000b \u0001x \u0003C \u0005O \u0003c \u0003T \u0002t \u0002D \u0003T \u0003T \u00023 \u00023 \u0002D \u0002D \u0003T \u0005P",
+          "status": "indexed",
+          "updatedAt": "2026-11-25T09:29:11.543Z"
+        }
+      ]
     }
   ],
   "analytics": [
@@ -223,6 +402,18 @@
       "fallbackRate": 0,
       "costUsd": 0,
       "updatedAt": "2026-11-13T15:10:47.130Z"
+    },
+    {
+      "id": "24a3b323-cbd6-4d17-b57c-6a11c7cdb528",
+      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "totalSessions30d": 4,
+      "containmentRate": 0,
+      "handoffCount": 0,
+      "avgCsat": 0,
+      "totalMessages": 4,
+      "fallbackRate": 0,
+      "costUsd": 0,
+      "updatedAt": "2026-11-25T09:26:23.346Z"
     }
   ],
   "flows": [
@@ -1163,27 +1354,825 @@
           "publishedAt": "2026-11-13T15:10:47.130Z"
         }
       ]
-    }
-  ],
-  "botExtras": {
-    "eff6278c-ab29-4d97-aa15-436bc4010914": {
-      "knowledgeDocs": [
+    },
+    {
+      "id": "7a356a01-ac56-47db-a634-d6be4226e5fa",
+      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "name": "Main Conversation Flow",
+      "description": "Primary autonomous conversation workflow for My Bot.",
+      "isDefault": true,
+      "currentVersion": 2,
+      "nodes": [
         {
-          "id": "doc-0d4dd9d2-aede-4649-8ba1-74206e669d01",
-          "name": "QA FAQ",
-          "sourceType": "text",
-          "size": "1 KB",
-          "contentSnippet": "AgentOS Studio supports Webchat, Zendesk, WhatsApp, and Slack",
-          "status": "indexed",
-          "updatedAt": "2026-11-24T17:37:28.956Z"
+          "id": "node-1795606344398",
+          "type": "standardNode",
+          "position": {
+            "x": 100,
+            "y": 150
+          },
+          "data": {
+            "label": "Send Message",
+            "category": "flow",
+            "description": "Output rich markdown text, instructions, or welcome notes",
+            "isEntry": false,
+            "isAutonomous": false,
+            "learningExperiences": [],
+            "cards": [
+              {
+                "id": "card-1795606344397-175",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              }
+            ]
+          },
+          "measured": {
+            "width": 320,
+            "height": 170
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795606348009",
+          "type": "standardNode",
+          "position": {
+            "x": 707.6946856343243,
+            "y": 1167.6418026934375
+          },
+          "data": {
+            "label": "Standard node",
+            "category": "flow",
+            "description": "Standard workflow step with cards",
+            "isEntry": false,
+            "isAutonomous": false,
+            "learningExperiences": [],
+            "cards": [
+              {
+                "id": "card-1795606348009-641",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1795606644507-41",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1795606679185-461",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              }
+            ]
+          },
+          "measured": {
+            "width": 320,
+            "height": 299
+          },
+          "selected": false,
+          "dragging": false
+        },
+        {
+          "id": "node-1795606650909",
+          "type": "standardNode",
+          "position": {
+            "x": 1054.1578499986101,
+            "y": 1094.2914391061604
+          },
+          "data": {
+            "label": "Standard node",
+            "category": "flow",
+            "description": "Standard workflow step with cards",
+            "isEntry": false,
+            "isAutonomous": false,
+            "learningExperiences": [],
+            "cards": [
+              {
+                "id": "card-1795606650908-722",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1795606659644-173",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              }
+            ]
+          },
+          "measured": {
+            "width": 320,
+            "height": 235
+          },
+          "selected": false
+        },
+        {
+          "id": "node-1795606701544-6646",
+          "type": "standardNode",
+          "position": {
+            "x": 804.8209357950373,
+            "y": 965.1295070561843
+          },
+          "data": {
+            "label": "Standard node (Duplicate)",
+            "category": "flow",
+            "description": "Standard workflow step with cards",
+            "isEntry": false,
+            "isAutonomous": false,
+            "learningExperiences": [],
+            "cards": [
+              {
+                "id": "card-1795606701545-0-7225",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1795606701545-1-2512",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1795606701545-2-2710",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              }
+            ],
+            "isDuplicate": true,
+            "duplicatedFromNodeId": "node-1795606348009"
+          },
+          "measured": {
+            "width": 320,
+            "height": 299
+          },
+          "selected": true,
+          "dragging": false
         }
       ],
-      "settings": {
-        "defaultProvider": "openai",
-        "personaTone": "Friendly & Helpful (Customer Support)",
-        "safetyGuardrails": "Do not disclose confidential pricing formulas. Never provide financial or legal advice. If unsure, offer to escalate to a human agent.",
-        "sessionTimeoutMinutes": 30
-      }
+      "edges": [],
+      "variables": [
+        {
+          "id": "var-user-query",
+          "name": "user_query",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Latest message received from the user"
+        },
+        {
+          "id": "var-user-email",
+          "name": "user_email",
+          "scope": "user",
+          "type": "string",
+          "value": "",
+          "description": "Verified customer email address"
+        },
+        {
+          "id": "var-ai-summary",
+          "name": "ai_resolution_summary",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Generated resolution or handoff summary"
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-11-25T07:28:11.706Z",
+      "updatedAt": "2026-11-25T11:38:26.374Z",
+      "versions": [
+        {
+          "id": "e0b7e2eb-efa5-491e-91b8-6dd6d9e8208e",
+          "flowId": "7a356a01-ac56-47db-a634-d6be4226e5fa",
+          "versionNumber": 2,
+          "label": "v1.2.0",
+          "author": "Workspace Owner",
+          "notes": "Published from Studio Canvas",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "entryNode",
+              "position": {
+                "x": 100,
+                "y": 656
+              },
+              "data": {
+                "label": "Start Trigger",
+                "isEntry": true,
+                "cards": [],
+                "category": "flow",
+                "description": "Conversation entry point"
+              },
+              "measured": {
+                "width": 320,
+                "height": 107
+              },
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "node-ai",
+              "type": "autonomousNode",
+              "position": {
+                "x": 1260,
+                "y": 426
+              },
+              "data": {
+                "label": "Autonomous AI Agent",
+                "cards": [
+                  {
+                    "id": "card-1795594069761-178",
+                    "type": "capture_input",
+                    "title": "Capture Input",
+                    "enabled": true,
+                    "config": {
+                      "inputType": "text",
+                      "variableName": "userInput",
+                      "promptMessage": "What is your response?",
+                      "errorMessage": "Invalid format. Please try again."
+                    }
+                  }
+                ],
+                "category": "ai",
+                "instructions": "You are an intelligent AgentOS AI assistant. Answer inquiries politely and utilize available tools and knowledge bases to resolve customer issues. and should be the exact "
+              },
+              "measured": {
+                "width": 320,
+                "height": 332
+              },
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "node-1795593991120",
+              "type": "autonomousNode",
+              "position": {
+                "x": 680,
+                "y": 80
+              },
+              "data": {
+                "label": "Autonomous node",
+                "cards": [
+                  {
+                    "id": "card-1795593991120-633",
+                    "type": "ai_agent",
+                    "title": "Knowledge Agent Q&A",
+                    "enabled": true,
+                    "config": {
+                      "systemPrompt": "You are an intelligent AgentOS AI assistant. Answer inquiries politely and utilize available tools and knowledge bases to resolve customer issues.",
+                      "model": "gpt-4o-mini",
+                      "temperature": 0.3
+                    }
+                  },
+                  {
+                    "id": "card-1795593991121-341",
+                    "type": "single_choice",
+                    "title": "Single Choice Menu",
+                    "enabled": true,
+                    "config": {
+                      "question": "Please choose an option:",
+                      "choices": [
+                        {
+                          "id": "opt-1",
+                          "label": "Option 1",
+                          "value": "opt_1"
+                        },
+                        {
+                          "id": "opt-2",
+                          "label": "Option 2",
+                          "value": "opt_2"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "card-1795594064363-261",
+                    "type": "capture_input",
+                    "title": "Capture Input",
+                    "enabled": true,
+                    "config": {
+                      "inputType": "text",
+                      "variableName": "userInput",
+                      "promptMessage": "What is your response?",
+                      "errorMessage": "Invalid format. Please try again."
+                    }
+                  }
+                ],
+                "category": "ai",
+                "description": "Autonomous reasoning engine with instructions, KBs & Tools",
+                "isEntry": false,
+                "isAutonomous": true,
+                "instructions": "You are an intelligent AgentOS AI assistant. Answer inquiries politely and utilize available tools and knowledge bases to resolve customer issues.",
+                "knowledgeBases": [
+                  "k1",
+                  "k2"
+                ],
+                "learningExperiences": [
+                  {
+                    "id": "lx-1795593991121-1",
+                    "userQuery": "Can I deploy AgentOS on on-premise Kubernetes clusters?",
+                    "feedback": "positive",
+                    "correction": "Accurately referenced Enterprise SLA document.",
+                    "date": "Today, 11:20 AM"
+                  }
+                ]
+              },
+              "measured": {
+                "width": 320,
+                "height": 460
+              },
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "node-1795594007968",
+              "type": "standardNode",
+              "position": {
+                "x": 680,
+                "y": 792
+              },
+              "data": {
+                "label": "Standard node",
+                "cards": [
+                  {
+                    "id": "card-1795594007967-689",
+                    "type": "text_message",
+                    "title": "Send Message",
+                    "enabled": true,
+                    "config": {
+                      "message": "Type your message text here...",
+                      "typingDelayMs": 500
+                    }
+                  }
+                ],
+                "category": "flow",
+                "description": "Standard workflow step with cards",
+                "isEntry": false,
+                "isAutonomous": false,
+                "learningExperiences": []
+              },
+              "measured": {
+                "width": 320,
+                "height": 170
+              },
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "node-1795594199020",
+              "type": "autonomousNode",
+              "position": {
+                "x": 680,
+                "y": 1172
+              },
+              "data": {
+                "label": "Autonomous node",
+                "cards": [
+                  {
+                    "id": "card-1795594226825-414",
+                    "type": "capture_input",
+                    "title": "Capture Input",
+                    "enabled": true,
+                    "config": {
+                      "inputType": "text",
+                      "variableName": "userInput",
+                      "promptMessage": "What is your response?",
+                      "errorMessage": "Invalid format. Please try again."
+                    }
+                  }
+                ],
+                "category": "ai",
+                "description": "Autonomous reasoning engine with instructions, KBs & Tools",
+                "isEntry": false,
+                "isAutonomous": true,
+                "instructions": "You are an intelligent AgentOS AI assistant. Answer inquiries politely and utilize available tools and knowledge bases to resolve customer issues. and should be the exact i want",
+                "knowledgeBases": [
+                  "k1",
+                  "k2"
+                ],
+                "learningExperiences": [
+                  {
+                    "id": "lx-1795594199020-1",
+                    "userQuery": "Can I deploy AgentOS on on-premise Kubernetes clusters?",
+                    "feedback": "positive",
+                    "correction": "Accurately referenced Enterprise SLA document.",
+                    "date": "Today, 11:20 AM"
+                  }
+                ],
+                "autonomousTransitions": [
+                  {
+                    "id": "tr-1795597180229",
+                    "condition": ""
+                  }
+                ]
+              },
+              "measured": {
+                "width": 320,
+                "height": 420
+              },
+              "selected": false,
+              "dragging": false
+            },
+            {
+              "id": "node-1795597109473-3637",
+              "type": "autonomousNode",
+              "position": {
+                "x": 1260,
+                "y": 826
+              },
+              "data": {
+                "label": "Autonomous (Duplicate)",
+                "cards": [
+                  {
+                    "id": "card-1795597109473-0-9413",
+                    "type": "capture_input",
+                    "title": "Capture Input",
+                    "enabled": true,
+                    "config": {
+                      "inputType": "text",
+                      "variableName": "userInput",
+                      "promptMessage": "What is your response?",
+                      "errorMessage": "Invalid format. Please try again."
+                    }
+                  }
+                ],
+                "category": "ai",
+                "description": "Autonomous reasoning engine with instructions, KBs & Tools",
+                "isEntry": false,
+                "isAutonomous": true,
+                "instructions": "You are an intelligent AgentOS AI assistant. Answer inquiries politely and utilize available tools and knowledge bases to resolve customer issues. and should be the exact i want",
+                "knowledgeBases": [
+                  "k1",
+                  "k2"
+                ],
+                "learningExperiences": [
+                  {
+                    "id": "lx-1795597109473-0-8551",
+                    "userQuery": "Can I deploy AgentOS on on-premise Kubernetes clusters?",
+                    "feedback": "positive",
+                    "correction": "Accurately referenced Enterprise SLA document.",
+                    "date": "Today, 11:20 AM"
+                  }
+                ],
+                "isDuplicate": true,
+                "duplicatedFromNodeId": "node-1795594199020"
+              },
+              "measured": {
+                "width": 320,
+                "height": 376
+              },
+              "selected": false,
+              "dragging": false
+            }
+          ],
+          "edges": [
+            {
+              "type": "default",
+              "animated": true,
+              "source": "node-start",
+              "target": "node-1795593991120",
+              "style": {
+                "stroke": "#38BDF8",
+                "strokeWidth": 2
+              },
+              "id": "xy-edge__node-start-node-1795593991120",
+              "selected": false
+            },
+            {
+              "type": "default",
+              "animated": true,
+              "source": "node-start",
+              "target": "node-1795594007968",
+              "style": {
+                "stroke": "#38BDF8",
+                "strokeWidth": 2
+              },
+              "id": "xy-edge__node-start-node-1795594007968",
+              "selected": false
+            },
+            {
+              "type": "default",
+              "animated": true,
+              "source": "node-1795594007968",
+              "target": "node-ai",
+              "style": {
+                "stroke": "#38BDF8",
+                "strokeWidth": 2
+              },
+              "id": "xy-edge__node-1795594007968-node-ai",
+              "selected": false
+            },
+            {
+              "type": "default",
+              "animated": true,
+              "source": "node-1795594199020",
+              "sourceHandle": "transition-tr-1795597180229",
+              "target": "node-1795597109473-3637",
+              "style": {
+                "stroke": "#38BDF8",
+                "strokeWidth": 2
+              },
+              "id": "xy-edge__node-1795594199020transition-tr-1795597180229-node-1795597109473-3637",
+              "selected": false
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-11-25T09:13:15.742Z"
+        },
+        {
+          "id": "fca65455-aadf-40c5-b688-3719052d7071",
+          "flowId": "7a356a01-ac56-47db-a634-d6be4226e5fa",
+          "versionNumber": 1,
+          "label": "v1.0.0 - Initial Architecture",
+          "author": "Admin User",
+          "notes": "Provisioned initial conversation flow.",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "entryNode",
+              "position": {
+                "x": 80,
+                "y": 180
+              },
+              "data": {
+                "label": "Start Trigger",
+                "isEntry": true,
+                "category": "flow",
+                "description": "Conversation entry point",
+                "cards": []
+              }
+            },
+            {
+              "id": "node-welcome",
+              "type": "standardNode",
+              "position": {
+                "x": 500,
+                "y": 180
+              },
+              "data": {
+                "label": "Welcome Greeting",
+                "category": "flow",
+                "cards": [
+                  {
+                    "id": "card-welcome-msg",
+                    "type": "text_message",
+                    "title": "Send Welcome",
+                    "enabled": true,
+                    "config": {
+                      "message": "Hello! I'm My Bot. How can I assist you today?",
+                      "typingDelayMs": 400
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "node-ai",
+              "type": "autonomousNode",
+              "position": {
+                "x": 920,
+                "y": 180
+              },
+              "data": {
+                "label": "Autonomous AI Agent",
+                "category": "ai",
+                "instructions": "You are My Bot, a helpful and accurate AI assistant. Answer questions clearly and concisely.",
+                "cards": []
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-1",
+              "source": "node-start",
+              "target": "node-welcome",
+              "type": "customEdge",
+              "animated": true
+            },
+            {
+              "id": "e-2",
+              "source": "node-welcome",
+              "target": "node-ai",
+              "type": "customEdge",
+              "animated": true
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-11-25T07:28:11.706Z"
+        }
+      ]
     }
-  }
+  ],
+  "transcripts": [
+    {
+      "id": "wc-530212c4-f6c0-423b-802d-5025d0263b5e",
+      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "channel": "webchat",
+      "user": "Visitor",
+      "status": "Resolved",
+      "sentiment": "Positive",
+      "startedAt": "2026-11-25T09:26:23.346Z",
+      "updatedAt": "2026-11-25T09:26:23.346Z",
+      "variables": {
+        "user.lastMessage": "hello",
+        "userMessage": "hello",
+        "lastMessage": "hello",
+        "input": "hello",
+        "__history": [
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "sender": "user",
+          "text": "hello",
+          "timestamp": "2026-11-25T09:26:23.346Z"
+        }
+      ]
+    },
+    {
+      "id": "wc-d3801608-b31c-47d0-811b-71cfb406812f",
+      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "channel": "webchat",
+      "user": "Visitor",
+      "status": "Resolved",
+      "sentiment": "Positive",
+      "startedAt": "2026-11-25T09:18:56.127Z",
+      "updatedAt": "2026-11-25T09:18:56.127Z",
+      "variables": {
+        "user.lastMessage": "hello",
+        "userMessage": "hello",
+        "lastMessage": "hello",
+        "input": "hello",
+        "__history": [
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "sender": "user",
+          "text": "hello",
+          "timestamp": "2026-11-25T09:18:56.127Z"
+        }
+      ]
+    },
+    {
+      "id": "wc-8e646178-21d1-4a40-89a6-37d66d3bf889",
+      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "channel": "webchat",
+      "user": "Visitor",
+      "status": "Resolved",
+      "sentiment": "Positive",
+      "startedAt": "2026-11-25T09:18:43.242Z",
+      "updatedAt": "2026-11-25T09:18:43.242Z",
+      "variables": {
+        "user.lastMessage": "hey",
+        "userMessage": "hey",
+        "lastMessage": "hey",
+        "input": "hey",
+        "__history": [
+          {
+            "role": "user",
+            "content": "hey"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "sender": "user",
+          "text": "hey",
+          "timestamp": "2026-11-25T09:18:43.242Z"
+        }
+      ]
+    },
+    {
+      "id": "wc-52f6d9a3-1d52-4234-9365-4e4dabb36ea9",
+      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+      "channel": "webchat",
+      "user": "Visitor",
+      "status": "Resolved",
+      "sentiment": "Positive",
+      "startedAt": "2026-11-25T09:10:03.233Z",
+      "updatedAt": "2026-11-25T09:10:03.233Z",
+      "variables": {
+        "user.lastMessage": "hello",
+        "userMessage": "hello",
+        "lastMessage": "hello",
+        "input": "hello",
+        "__history": [
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      },
+      "messages": [
+        {
+          "sender": "user",
+          "text": "hello",
+          "timestamp": "2026-11-25T09:10:03.233Z"
+        }
+      ]
+    }
+  ]
 }

@@ -89,6 +89,24 @@
       "passwordChangedAt": "2026-11-13T14:58:09.989Z",
       "createdAt": "2026-11-13T14:58:09.989Z",
       "updatedAt": "2026-11-13T15:22:48.950Z"
+    },
+    {
+      "id": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "passwordHash": "$2b$12$BRGZl6vcx1SvINOO023m7.xq60pcvh8TpuuD8/bI3h.4C2EpAUC3K",
+      "name": "Admin User",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "Easezen Solutions",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-25T11:12:49.425Z",
+      "lastLoginIp": "::1",
+      "passwordChangedAt": "2026-11-25T07:24:25.616Z",
+      "createdAt": "2026-11-25T07:24:25.616Z",
+      "updatedAt": "2026-11-25T11:12:49.425Z"
     }
   ],
   "workspaces": [
@@ -145,6 +163,15 @@
       "billingCycle": "monthly",
       "createdAt": "2026-11-13T14:58:09.989Z",
       "updatedAt": "2026-11-13T14:58:09.989Z"
+    },
+    {
+      "id": "87bc5ce8-4847-47cd-8cd3-dd6873c4237e",
+      "name": "Easezen Solutions",
+      "slug": "easezen-solutions-5d6089ec",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-25T07:24:25.616Z",
+      "updatedAt": "2026-11-25T07:24:25.616Z"
     }
   ],
   "members": [
@@ -207,6 +234,16 @@
       "role": "OWNER",
       "status": "Active",
       "joinedDate": "2026-11-13T14:58:09.989Z"
+    },
+    {
+      "id": "68f9c8bf-c430-4eac-9821-bd43600f03a8",
+      "workspaceId": "87bc5ce8-4847-47cd-8cd3-dd6873c4237e",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "name": "Admin User",
+      "email": "admin@example.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-25T07:24:25.616Z"
     }
   ],
   "sessions": [
@@ -369,6 +406,54 @@
       "revokedAt": null,
       "revokedReason": null,
       "createdAt": "2026-11-13T15:22:48.963Z"
+    },
+    {
+      "id": "3d90a53f-cdf5-4cd0-9731-5247ef262718",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "fc7fe433b429b30216a7c1faedcfcd8c7166786e4b808d796d71e596ef4eee51",
+      "tokenFamily": "ecd9b7d3-f7db-4681-bd6c-e506fdbac125",
+      "userAgent": "PostmanRuntime/2.17.1",
+      "deviceName": "Desktop OS • Browser",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-25T07:24:25.620Z",
+      "expiresAt": "2026-12-25T07:24:25.619Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-25T07:24:25.620Z"
+    },
+    {
+      "id": "f1771d36-a28f-4de6-baab-0e14dab35c8a",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "4af03091f19e23ba9d8e1b2fa85ce82e2decc51fbb4a1d301d1837ff3f475b04",
+      "tokenFamily": "6c1d5cce-1be6-493c-a79d-c3c6f7d8d242",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-25T10:51:42.641Z",
+      "expiresAt": "2026-12-25T10:51:42.640Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-25T07:24:29.764Z"
+    },
+    {
+      "id": "a77c41e0-048c-4974-a79b-8812a61a08cb",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "3e207f00ece241208b5dddbcf85b62032f33c8c34df4f49dbbfdd7882ce83aed",
+      "tokenFamily": "36dccbad-ac89-4b53-86d2-8ef0720eb87d",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-25T11:32:06.166Z",
+      "expiresAt": "2026-12-25T11:32:06.166Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-25T11:12:49.431Z"
     }
   ],
   "resetTokens": [],
@@ -778,6 +863,104 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
       "metadata": null,
       "createdAt": "2026-11-13T15:22:48.958Z"
+    },
+    {
+      "id": "770ac062-ec16-42b4-8769-ada192982bb3",
+      "userId": null,
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T07:23:14.242Z"
+    },
+    {
+      "id": "8d1001c5-01fb-41ef-813c-0f247932296c",
+      "userId": null,
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T07:23:24.658Z"
+    },
+    {
+      "id": "94a6db8b-6f57-4902-9861-db078fd78aa4",
+      "userId": null,
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T07:23:36.979Z"
+    },
+    {
+      "id": "a4b4f48b-4927-4d49-943f-6289c7f71a44",
+      "userId": null,
+      "email": "admin@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T07:23:54.021Z"
+    },
+    {
+      "id": "23b7d59d-e9e5-4868-98c8-bbb621fe8fac",
+      "userId": null,
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T07:24:17.907Z"
+    },
+    {
+      "id": "3fbeb753-ce49-4f7f-a4c4-838260eface1",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "PostmanRuntime/2.17.1",
+      "metadata": {
+        "workspaceId": "87bc5ce8-4847-47cd-8cd3-dd6873c4237e",
+        "organization": "Easezen Solutions"
+      },
+      "createdAt": "2026-11-25T07:24:25.618Z"
+    },
+    {
+      "id": "aac72a03-45ac-485e-8ec2-a835bb78be7b",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T07:24:29.763Z"
+    },
+    {
+      "id": "e345291a-e1d2-4786-8cd3-1a81bb7ef3f0",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "87bc5ce8-4847-47cd-8cd3-dd6873c4237e",
+        "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
+        "name": "My Bot",
+        "templateId": "tpl-blank"
+      },
+      "createdAt": "2026-11-25T07:28:11.709Z"
+    },
+    {
+      "id": "cdae77a6-a452-46f5-9395-62e3e5aec172",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-25T11:12:49.428Z"
     }
   ]
 }
