@@ -313,7 +313,7 @@ export class BotsService {
       throw new BadRequestException('Please select a file to upload.');
     }
 
-    const extracted = this.extractTextFromBuffer(
+    const extracted = await this.extractTextFromBuffer(
       file.buffer,
       file.originalname,
       file.mimetype,
@@ -395,11 +395,11 @@ export class BotsService {
     });
   }
 
-  private extractTextFromBuffer(
+  private async extractTextFromBuffer(
     buffer: Buffer,
     filename: string,
     mimetype?: string,
-  ): string {
+  ): Promise<string> {
     const lower = filename.toLowerCase();
     if (lower.endsWith('.pdf') || mimetype === 'application/pdf') {
       return this.extractTextFromPdfBuffer(buffer);
@@ -543,11 +543,30 @@ export class BotsService {
       .replace(/&#39;/gi, "'");
   }
 
-  private extractTextFromPdfBuffer(buffer: Buffer): string {
+  private async extractTextFromPdfBuffer(buffer: Buffer): Promise<string> {
+    try {
+      const { PDFParse } = require('pdf-parse');
+      const parser = new PDFParse({ data: new Uint8Array(buffer) });
+      try {
+        const result = await parser.getText();
+        const parsedText = String(result?.text || '')
+          .replace(/[ \t]+\n/g, '\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
+        if (parsedText) {
+          return parsedText;
+        }
+      } finally {
+        await parser.destroy().catch(() => {});
+      }
+    } catch {
+      // Fall back to stream/operator parser below
+    }
+
     const rawLatin = buffer.toString('latin1');
     const chunks: string[] = [];
 
-    const streamRegex = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+    const streamRegex = /stream(?:\r\n|\r|\n)([\s\S]*?)(?:\r\n|\r|\n)?endstream/g;
     let match: RegExpExecArray | null;
     while ((match = streamRegex.exec(rawLatin)) !== null) {
       const streamBytes = Buffer.from(match[1], 'latin1');
@@ -840,6 +859,51 @@ export class BotsService {
     });
 
     return { deleted: true, integrationId };
+  }
+
+  async proxyHttpRequest(
+    user: AuthenticatedUser,
+    id: string,
+    payload: {
+      url: string;
+      method?: string;
+      headers?: Record<string, string>;
+      body?: string;
+    },
+  ) {
+    await this.workspacesService.authorizeBotAccess(user, id);
+    const rawUrl = String(payload?.url || '').trim();
+    if (!/^https?:\/\//i.test(rawUrl)) {
+      throw new BadRequestException('Only http:// and https:// URLs are supported.');
+    }
+    const parsedUrl = new URL(rawUrl);
+    const host = parsedUrl.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host.startsWith('169.254.') ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.')
+    ) {
+      throw new BadRequestException('Requests to private or loopback addresses are blocked.');
+    }
+
+    const method = (payload.method || 'GET').toUpperCase();
+    const init: RequestInit = {
+      method,
+      headers: payload.headers || {},
+    };
+    if (method !== 'GET' && method !== 'HEAD' && payload.body) {
+      init.body = payload.body;
+    }
+    const resp = await fetch(rawUrl, init);
+    const text = await resp.text();
+    return {
+      status: resp.status,
+      ok: resp.ok,
+      body: text,
+    };
   }
 
   async duplicate(user: AuthenticatedUser, id: string) {

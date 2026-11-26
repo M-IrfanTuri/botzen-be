@@ -422,12 +422,17 @@ export class EngineService {
         });
       }
 
-      // Follow matching exit condition edge if triggered
+      // Follow matching exit condition edge if triggered (match by ID or condition text)
       if (triggeredTransitionId) {
-        const matchedTransition = transitions.find((t) => t.id === triggeredTransitionId);
+        const needle = triggeredTransitionId.toLowerCase().trim();
+        const matchedTransition =
+          transitions.find((t) => t.id === triggeredTransitionId) ||
+          transitions.find((t) => t.condition.toLowerCase().trim() === needle) ||
+          (transitions.length === 1 ? transitions[0] : undefined);
+        const resolvedId = matchedTransition?.id || triggeredTransitionId;
         const transitionEdge =
           edges.find(
-            (e) => e.source === currentNode?.id && e.sourceHandle === `transition-${triggeredTransitionId}`,
+            (e) => e.source === currentNode?.id && e.sourceHandle === `transition-${resolvedId}`,
           ) ||
           (matchedTransition?.targetNodeId
             ? { target: matchedTransition.targetNodeId }

@@ -211,4 +211,20 @@ export class BotsController {
   ) {
     return this.botsService.removeIntegration(user, id, integrationId);
   }
+
+  @Post(':id/http-proxy')
+  @HttpCode(HttpStatus.OK)
+  proxyHttpRequest(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body()
+    body: {
+      url: string;
+      method?: string;
+      headers?: Record<string, string>;
+      body?: string;
+    },
+  ) {
+    return this.botsService.proxyHttpRequest(user, id, body);
+  }
 }
