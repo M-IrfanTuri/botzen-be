@@ -157,6 +157,9 @@ export class WebchatService implements OnModuleInit {
     const isLeft = cfg.launcherPosition === 'bottom-left';
     const side = isLeft ? 'left' : 'right';
     const primary = JSON.stringify(cfg.primaryColor || '#a53231');
+    const launcherStyle = cfg.launcherStyle === 'circle' ? 'circle' : 'pill';
+    const launcherLabel = JSON.stringify(cfg.launcherLabel || 'Chat with AI');
+    const showUnread = cfg.showUnreadBadge !== false;
 
     return `
 (function() {
@@ -166,6 +169,9 @@ export class WebchatService implements OnModuleInit {
   var botId = ${safeBotId};
   var host = ${safeHost};
   var primaryColor = ${primary};
+  var launcherStyle = ${JSON.stringify(launcherStyle)};
+  var launcherLabel = ${launcherLabel};
+  var showUnread = ${showUnread};
 
   function mountWidget() {
     if (!document.body) return;
@@ -188,36 +194,72 @@ export class WebchatService implements OnModuleInit {
     iframe.style.width = "${width}px";
     iframe.style.maxWidth = "calc(100vw - 32px)";
     iframe.style.height = "${height}px";
-    iframe.style.maxHeight = "calc(100vh - 100px)";
+    iframe.style.maxHeight = "calc(100vh - 104px)";
     iframe.style.border = "none";
     iframe.style.borderRadius = "16px";
-    iframe.style.boxShadow = "0 12px 40px rgba(0,0,0,0.22)";
-    iframe.style.display = "block";
+    iframe.style.boxShadow = "0 16px 48px rgba(0,0,0,0.24)";
+    iframe.style.display = "none";
+    iframe.style.transition = "opacity 0.2s ease, transform 0.2s ease";
 
     var toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
+    toggleBtn.className = "agentos-launcher-button";
     toggleBtn.setAttribute("aria-label", "Toggle chat widget");
-    toggleBtn.style.width = "52px";
     toggleBtn.style.height = "52px";
+    toggleBtn.style.minWidth = "52px";
+    toggleBtn.style.padding = launcherStyle === "pill" ? "0 18px" : "0";
     toggleBtn.style.borderRadius = "9999px";
     toggleBtn.style.border = "none";
     toggleBtn.style.background = primaryColor;
     toggleBtn.style.color = "#ffffff";
     toggleBtn.style.cursor = "pointer";
-    toggleBtn.style.display = "flex";
+    toggleBtn.style.display = "inline-flex";
     toggleBtn.style.alignItems = "center";
     toggleBtn.style.justifyContent = "center";
+    toggleBtn.style.gap = "8px";
+    toggleBtn.style.fontFamily = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+    toggleBtn.style.fontSize = "13px";
+    toggleBtn.style.fontWeight = "600";
     toggleBtn.style.boxShadow = "0 8px 24px rgba(0,0,0,0.22)";
-    toggleBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+    toggleBtn.style.position = "relative";
 
-    var isOpen = true;
-    toggleBtn.addEventListener("click", function() {
-      isOpen = !isOpen;
+    var badgeHtml = showUnread
+      ? '<span id="agentos-unread-dot" style="position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:9999px;background:#f43f5e;border:2px solid #ffffff;"></span>'
+      : '';
+    var chatIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+    var closeIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
+    function renderButton(open) {
+      if (open) {
+        toggleBtn.style.padding = "0";
+        toggleBtn.style.width = "52px";
+        toggleBtn.innerHTML = closeIcon;
+      } else {
+        toggleBtn.style.width = launcherStyle === "pill" ? "auto" : "52px";
+        toggleBtn.style.padding = launcherStyle === "pill" ? "0 18px" : "0";
+        toggleBtn.innerHTML = chatIcon + (launcherStyle === "pill" ? '<span>' + launcherLabel.replace(/</g, '&lt;') + '</span>' : '') + badgeHtml;
+      }
+    }
+
+    var isOpen = false;
+    renderButton(false);
+
+    function setOpen(next) {
+      isOpen = Boolean(next);
       iframe.style.display = isOpen ? "block" : "none";
-      toggleBtn.innerHTML = isOpen
-        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>'
-        : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+      if (isOpen) showUnread = false;
+      renderButton(isOpen);
+    }
+
+    toggleBtn.addEventListener("click", function() {
+      setOpen(!isOpen);
     });
+
+    window.agentosWebchat = {
+      open: function() { setOpen(true); },
+      close: function() { setOpen(false); },
+      toggle: function() { setOpen(!isOpen); }
+    };
 
     container.appendChild(iframe);
     container.appendChild(toggleBtn);
@@ -337,6 +379,9 @@ export class WebchatService implements OnModuleInit {
     const borderCol = isDark ? 'rgba(51, 65, 85, 0.7)' : 'rgba(0,0,0,0.08)';
     const inputBg = isDark ? 'rgba(30, 41, 59, 0.85)' : 'rgba(255, 255, 255, 0.95)';
     const primary = cfg.primaryColor || '#3B82F6';
+    const userBubble = cfg.userBubbleColor || primary;
+    const botBubble = cfg.botBubbleColor || (isDark ? '#1a2333' : '#ffffff');
+    const customCss = String(cfg.customCss || '').replace(/<\/style>/gi, '');
     const greeting = String(cfg.greetingMessage || 'Hello! How can I assist you today?').replace(/</g, '&lt;');
     const placeholder = String(cfg.composerPlaceholder || 'Type your message...').replace(/"/g, '&quot;');
     const botName = String(cfg.botName || 'AgentOS Assistant').replace(/</g, '&lt;');
@@ -514,13 +559,13 @@ export class WebchatService implements OnModuleInit {
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
     .bot .msg {
-      background: ${isDark ? '#1a2333' : '#ffffff'};
+      background: ${botBubble};
       color: ${fg};
       border: 1px solid ${borderCol};
       border-bottom-left-radius: 4px;
     }
     .user .msg {
-      background: ${primary};
+      background: ${userBubble};
       color: #ffffff;
       border-bottom-right-radius: 4px;
       align-self: flex-end;

@@ -2057,122 +2057,19 @@
       ]
     }
   ],
-  "transcripts": [
-    {
-      "id": "wc-530212c4-f6c0-423b-802d-5025d0263b5e",
-      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
-      "channel": "webchat",
-      "user": "Visitor",
-      "status": "Resolved",
-      "sentiment": "Positive",
-      "startedAt": "2026-11-25T09:26:23.346Z",
-      "updatedAt": "2026-11-25T09:26:23.346Z",
-      "variables": {
-        "user.lastMessage": "hello",
-        "userMessage": "hello",
-        "lastMessage": "hello",
-        "input": "hello",
-        "__history": [
-          {
-            "role": "user",
-            "content": "hello"
-          }
-        ]
-      },
-      "messages": [
+  "botExtras": {
+    "774499ea-c399-4156-9e43-678a780468e0": {
+      "knowledgeDocs": [
         {
-          "sender": "user",
-          "text": "hello",
-          "timestamp": "2026-11-25T09:26:23.346Z"
-        }
-      ]
-    },
-    {
-      "id": "wc-d3801608-b31c-47d0-811b-71cfb406812f",
-      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
-      "channel": "webchat",
-      "user": "Visitor",
-      "status": "Resolved",
-      "sentiment": "Positive",
-      "startedAt": "2026-11-25T09:18:56.127Z",
-      "updatedAt": "2026-11-25T09:18:56.127Z",
-      "variables": {
-        "user.lastMessage": "hello",
-        "userMessage": "hello",
-        "lastMessage": "hello",
-        "input": "hello",
-        "__history": [
-          {
-            "role": "user",
-            "content": "hello"
-          }
-        ]
-      },
-      "messages": [
-        {
-          "sender": "user",
-          "text": "hello",
-          "timestamp": "2026-11-25T09:18:56.127Z"
-        }
-      ]
-    },
-    {
-      "id": "wc-8e646178-21d1-4a40-89a6-37d66d3bf889",
-      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
-      "channel": "webchat",
-      "user": "Visitor",
-      "status": "Resolved",
-      "sentiment": "Positive",
-      "startedAt": "2026-11-25T09:18:43.242Z",
-      "updatedAt": "2026-11-25T09:18:43.242Z",
-      "variables": {
-        "user.lastMessage": "hey",
-        "userMessage": "hey",
-        "lastMessage": "hey",
-        "input": "hey",
-        "__history": [
-          {
-            "role": "user",
-            "content": "hey"
-          }
-        ]
-      },
-      "messages": [
-        {
-          "sender": "user",
-          "text": "hey",
-          "timestamp": "2026-11-25T09:18:43.242Z"
-        }
-      ]
-    },
-    {
-      "id": "wc-52f6d9a3-1d52-4234-9365-4e4dabb36ea9",
-      "botId": "b8d8d5d4-412d-4c02-acb0-a0d5c632f7a7",
-      "channel": "webchat",
-      "user": "Visitor",
-      "status": "Resolved",
-      "sentiment": "Positive",
-      "startedAt": "2026-11-25T09:10:03.233Z",
-      "updatedAt": "2026-11-25T09:10:03.233Z",
-      "variables": {
-        "user.lastMessage": "hello",
-        "userMessage": "hello",
-        "lastMessage": "hello",
-        "input": "hello",
-        "__history": [
-          {
-            "role": "user",
-            "content": "hello"
-          }
-        ]
-      },
-      "messages": [
-        {
-          "sender": "user",
-          "text": "hello",
-          "timestamp": "2026-11-25T09:10:03.233Z"
+          "id": "doc-5c5433d0-bf6a-48a2-996d-79c4c87371c6",
+          "name": "QA Secret FAQ",
+          "sourceType": "text",
+          "size": "1 KB",
+          "contentSnippet": "AgentOS QA Secret Code: 998877. Our QA support hours are Monday to Friday 9am-5pm EST.",
+          "status": "indexed",
+          "updatedAt": "2026-11-26T07:25:31.881Z"
         }
       ]
     }
-  ]
+  }
 }

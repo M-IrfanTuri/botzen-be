@@ -198,6 +198,7 @@ export class EngineService {
       context.variables['userMessage'] = userInput;
       context.variables['lastMessage'] = userInput;
       context.variables['input'] = userInput;
+      context.variables.__pendingUserInput = userInput;
       if (!Array.isArray(context.variables.__history)) {
         context.variables.__history = [];
       }
@@ -245,7 +246,8 @@ export class EngineService {
     const isAutonomousNode =
       currentNode.type === 'autonomousNode' || Boolean(currentNode.data?.isAutonomous);
     if (isAutonomousNode) {
-      if (userInput === undefined && depth > 0) {
+      const pendingInput = context.variables.__pendingUserInput;
+      if (userInput === undefined && pendingInput === undefined && depth > 0) {
         context.isWaitingForInput = true;
         outputs.push({
           type: 'wait_input',
@@ -254,7 +256,12 @@ export class EngineService {
         return { nextContext: context, outputs };
       }
 
-      const query = userInput || String(context.variables['user.lastMessage'] || 'Hello');
+      const query =
+        userInput ||
+        (pendingInput !== undefined
+          ? String(pendingInput)
+          : String(context.variables['user.lastMessage'] || 'Hello'));
+      delete context.variables.__pendingUserInput;
       const botRecord = context.botId
         ? await this.workspaceBotsRepo.findBotById(context.botId)
         : null;
