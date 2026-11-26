@@ -2058,16 +2058,16 @@
     }
   ],
   "botExtras": {
-    "774499ea-c399-4156-9e43-678a780468e0": {
+    "92378d15-3496-40fe-b583-3ae1cceec8c0": {
       "knowledgeDocs": [
         {
-          "id": "doc-5c5433d0-bf6a-48a2-996d-79c4c87371c6",
-          "name": "QA Secret FAQ",
+          "id": "doc-a1a85410-2358-429a-a96e-0e6d50df50c0",
+          "name": "QA Secret Code Info",
           "sourceType": "text",
           "size": "1 KB",
-          "contentSnippet": "AgentOS QA Secret Code: 998877. Our QA support hours are Monday to Friday 9am-5pm EST.",
+          "contentSnippet": "AgentOS QA Secret Code: 998877QA Secret Code InfoAgentOS QA Secret Code: 998877",
           "status": "indexed",
-          "updatedAt": "2026-11-26T07:25:31.881Z"
+          "updatedAt": "2026-11-26T09:59:49.976Z"
         }
       ]
     }

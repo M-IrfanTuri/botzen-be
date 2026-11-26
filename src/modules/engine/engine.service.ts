@@ -308,14 +308,15 @@ export class EngineService {
       const needsActionBlock = writableVars.length > 0 || enabledTools.length > 0 || transitions.length > 0;
       const actionInstructions = needsActionBlock
         ? [
-            'If you need to update variables, invoke a tool, or exit to a transition, append a single block at the very end of your reply:',
+            'ACTION & TRANSITION PROTOCOL (REQUIRED WHEN APPLICABLE):',
+            'When updating variables, invoking a tool, or when ANY exit condition below is satisfied, you MUST append this exact JSON block at the very end of your reply:',
             '<agent_actions>{"setVariables":{},"runTool":"","transitionId":""}</agent_actions>',
             writableVars.length > 0 ? `Writable variables: ${writableVars.join(', ')}` : '',
             enabledTools.length > 0
               ? `Available tools (pass card id in "runTool"): ${enabledTools.map((t) => `${t.id} (${t.title || t.type})`).join(', ')}`
               : '',
             transitions.length > 0
-              ? `Exit conditions (pass transition id in "transitionId" when met): ${transitions.map((t) => `${t.id}: "${t.condition}"`).join('; ')}`
+              ? `MANDATORY EXIT CONDITIONS — if ANY condition is met (e.g. answer is not in the Knowledge Base), you MUST set "transitionId" to its id:\n${transitions.map((t) => `- id="${t.id}": ${t.condition}`).join('\n')}`
               : '',
           ]
             .filter(Boolean)
