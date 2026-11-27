@@ -41,7 +41,17 @@ async function bootstrap() {
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
-    if (isPublicWebchat && (req.method === 'GET' || req.method === 'POST' || req.method === 'OPTIONS')) {
+    const isConfigPutPreflight =
+      reqPath.startsWith(`/${apiPrefix}/webchat/config`) &&
+      (req.method === 'PUT' ||
+        (req.method === 'OPTIONS' &&
+          String(req.headers['access-control-request-method'] || '').toUpperCase() === 'PUT'));
+
+    if (
+      isPublicWebchat &&
+      !isConfigPutPreflight &&
+      (req.method === 'GET' || req.method === 'POST' || req.method === 'OPTIONS')
+    ) {
       res.setHeader('Access-Control-Allow-Origin', '*');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
       res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
