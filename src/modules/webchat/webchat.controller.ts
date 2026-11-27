@@ -64,7 +64,7 @@ export class WebchatController {
     const host = this.resolveHost(req);
     const html = await this.webchatService.generateEmbedHtml(botId, host);
     res.removeHeader('X-Frame-Options');
-    res.setHeader('Content-Security-Policy', 'frame-ancestors *');
+    res.removeHeader('Content-Security-Policy');
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.send(html);
   }

@@ -31,9 +31,7 @@ async function bootstrap() {
       isEmbedRoute;
 
     res.setHeader('X-Content-Type-Options', 'nosniff');
-    if (isEmbedRoute) {
-      res.setHeader('Content-Security-Policy', 'frame-ancestors *');
-    } else {
+    if (!isEmbedRoute) {
       res.setHeader('X-Frame-Options', 'DENY');
     }
     res.setHeader('X-XSS-Protection', '0');
@@ -80,7 +78,7 @@ async function bootstrap() {
           return callback(null, true);
         }
       } catch {}
-      return callback(new Error(`CORS blocked for origin: ${origin}`), false);
+      return callback(null, false);
     },
     credentials: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
