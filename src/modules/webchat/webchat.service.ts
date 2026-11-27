@@ -987,7 +987,7 @@ export class WebchatService implements OnModuleInit {
       showTyping();
 
       try {
-        var r = await fetch('${host}/api/v1/webchat/message', {
+        var r = await fetch('/api/v1/webchat/message', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({ botId: '${botId}', sessionId: sid, message: txt })

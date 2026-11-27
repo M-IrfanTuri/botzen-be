@@ -17,7 +17,12 @@ async function bootstrap() {
     httpAdapter.disable('x-powered-by');
   }
   app.use((req: any, res: any, next: () => void) => {
-    const reqPath = typeof req.path === 'string' ? req.path : '';
+    const reqPath =
+      typeof req.originalUrl === 'string'
+        ? req.originalUrl.split('?')[0]
+        : typeof req.path === 'string'
+          ? req.path
+          : '';
     const isEmbedRoute = reqPath.includes('/webchat/embed/');
     const isPublicWebchat =
       reqPath.startsWith(`/${apiPrefix}/webchat/message`) ||
