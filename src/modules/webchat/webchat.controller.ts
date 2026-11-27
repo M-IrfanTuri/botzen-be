@@ -46,11 +46,12 @@ export class WebchatController {
   }
 
   @Public()
-  @Get('widget/:botId.js')
+  @Get('widget/:botId')
   @ApiOperation({ summary: 'Public embeddable JS widget for external websites' })
   async getWidgetScript(@Param('botId') botId: string, @Req() req: Request, @Res() res: Response) {
+    const cleanBotId = botId.replace(/\.js$/i, '');
     const host = this.resolveHost(req);
-    const js = await this.webchatService.generateWidgetJs(botId, host);
+    const js = await this.webchatService.generateWidgetJs(cleanBotId, host);
     res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
     res.send(js);
