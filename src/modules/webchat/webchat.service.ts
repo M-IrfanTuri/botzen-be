@@ -167,7 +167,14 @@ export class WebchatService implements OnModuleInit {
   window.AgentOSWidgetLoaded = true;
 
   var botId = ${safeBotId};
-  var host = ${safeHost};
+  var fallbackHost = ${safeHost};
+  var host = fallbackHost;
+  try {
+    var cs = document.currentScript || document.querySelector('script[src*="/api/v1/webchat/widget/"]');
+    if (cs && cs.src) {
+      host = new URL(cs.src, window.location.href).origin;
+    }
+  } catch (e) {}
   var primaryColor = ${primary};
   var launcherStyle = ${JSON.stringify(launcherStyle)};
   var launcherLabel = ${launcherLabel};
