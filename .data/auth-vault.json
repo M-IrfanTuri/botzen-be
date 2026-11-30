@@ -102,11 +102,47 @@
       "twoFactorEnabled": false,
       "failedLoginAttempts": 0,
       "lockedUntil": null,
-      "lastLoginAt": "2026-11-25T11:12:49.425Z",
+      "lastLoginAt": "2026-11-30T11:39:02.601Z",
       "lastLoginIp": "::1",
       "passwordChangedAt": "2026-11-25T07:24:25.616Z",
       "createdAt": "2026-11-25T07:24:25.616Z",
-      "updatedAt": "2026-11-25T11:12:49.425Z"
+      "updatedAt": "2026-11-30T11:39:02.601Z"
+    },
+    {
+      "id": "f48872af-17c5-43b1-a29e-95f4e54a5e32",
+      "email": "ishfaqsth@gmail.com",
+      "passwordHash": "$2b$12$mEj4jnYFGhkf2U/0SVcniO03ioZp5uflXmFi9x.DR4HQpuY6PhWrW",
+      "name": "Ishfaq Ahmed",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "Ishfaq & CO",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-30T08:05:18.704Z",
+      "lastLoginIp": null,
+      "passwordChangedAt": "2026-11-30T08:05:18.704Z",
+      "createdAt": "2026-11-30T08:05:18.704Z",
+      "updatedAt": "2026-11-30T08:05:18.704Z"
+    },
+    {
+      "id": "807f4196-c3f9-42d6-9244-f520bf0d5a3b",
+      "email": "ishfaqh@gmail.com",
+      "passwordHash": "$2b$12$vw6Rxopp4UTTx0wc4tfZJOrsneK03CyQwfeCkLHll1/RT0sNwRrmO",
+      "name": "Ishfaq Ahmed",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "Ishfaq & CO",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-11-30T09:02:06.453Z",
+      "lastLoginIp": null,
+      "passwordChangedAt": "2026-11-30T09:02:06.453Z",
+      "createdAt": "2026-11-30T09:02:06.453Z",
+      "updatedAt": "2026-11-30T09:02:06.453Z"
     }
   ],
   "workspaces": [
@@ -172,6 +208,33 @@
       "billingCycle": "monthly",
       "createdAt": "2026-11-25T07:24:25.616Z",
       "updatedAt": "2026-11-25T07:24:25.616Z"
+    },
+    {
+      "id": "e198a850-b014-48d8-8031-cdaf740ac12a",
+      "name": "Ishfaq & CO",
+      "slug": "ishfaq-co-9cb3375a",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-30T08:05:18.704Z",
+      "updatedAt": "2026-11-30T08:05:18.704Z"
+    },
+    {
+      "id": "db2715c6-9fd3-4e10-91c7-e6516bb55626",
+      "name": "Ishfaq & CO",
+      "slug": "ishfaq-co-ceeff4c6",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-30T09:02:06.453Z",
+      "updatedAt": "2026-11-30T09:02:06.453Z"
+    },
+    {
+      "id": "5f820bc8-ef52-43b8-b7d5-30eb603878ec",
+      "name": "My Workspace",
+      "slug": "my-workspace-mx3735xc",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-11-30T11:38:50.688Z",
+      "updatedAt": "2026-11-30T11:38:50.688Z"
     }
   ],
   "members": [
@@ -244,6 +307,34 @@
       "role": "OWNER",
       "status": "Active",
       "joinedDate": "2026-11-25T07:24:25.616Z"
+    },
+    {
+      "id": "065c4b3e-8493-40ac-a0f2-f0b0f892558b",
+      "workspaceId": "e198a850-b014-48d8-8031-cdaf740ac12a",
+      "userId": "f48872af-17c5-43b1-a29e-95f4e54a5e32",
+      "name": "Ishfaq Ahmed",
+      "email": "ishfaqsth@gmail.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-30T08:05:18.704Z"
+    },
+    {
+      "id": "29a254ab-72ea-4731-9310-8186a7db678c",
+      "workspaceId": "db2715c6-9fd3-4e10-91c7-e6516bb55626",
+      "userId": "807f4196-c3f9-42d6-9244-f520bf0d5a3b",
+      "name": "Ishfaq Ahmed",
+      "email": "ishfaqh@gmail.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-30T09:02:06.453Z"
+    },
+    {
+      "id": "af35ddce-09bc-4643-93c1-3da4bedf14e0",
+      "workspaceId": "5f820bc8-ef52-43b8-b7d5-30eb603878ec",
+      "userId": "92c44dbe-0629-4ecd-a33e-7109632e6a5d",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-11-30T11:38:50.688Z"
     }
   ],
   "sessions": [
@@ -454,6 +545,102 @@
       "revokedAt": null,
       "revokedReason": null,
       "createdAt": "2026-11-25T11:12:49.431Z"
+    },
+    {
+      "id": "7f367487-d5c3-4724-b360-08838e726b04",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "be806282197ddfc8c1e469677b4e66faf9f6febdaf056a7fe9ffc959a7547a06",
+      "tokenFamily": "3f62fc0a-7efe-42e8-8dcb-82cc2690a120",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-30T11:16:39.963Z",
+      "expiresAt": "2026-12-30T11:16:39.963Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-30T06:43:32.994Z"
+    },
+    {
+      "id": "02ad82e6-c207-4733-a600-3d6153162782",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "0f0ce98db47364a76dde29420077b2713adc0dc7947139d7ce843fd1de97489e",
+      "tokenFamily": "b29ab3f3-62e3-4cbc-a989-cc9c0c82efee",
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "deviceName": "Android Device • Chrome",
+      "deviceType": "mobile",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-30T07:53:28.096Z",
+      "expiresAt": "2026-12-30T07:53:28.096Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-30T07:53:28.096Z"
+    },
+    {
+      "id": "4d204f12-0fc1-494e-bcb4-af0622a6517e",
+      "userId": "f48872af-17c5-43b1-a29e-95f4e54a5e32",
+      "refreshTokenHash": "945b3ee68718720498b7485d6221de85d4be700f665d1af5a15d3441dc6f6780",
+      "tokenFamily": "96e03da4-d330-49d8-88bd-c185b0225a11",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-30T13:03:26.853Z",
+      "expiresAt": "2026-12-30T13:03:26.853Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-30T08:05:18.709Z"
+    },
+    {
+      "id": "563629e5-b8c6-488d-8873-23fbed1406c8",
+      "userId": "807f4196-c3f9-42d6-9244-f520bf0d5a3b",
+      "refreshTokenHash": "069180f4f11d8db697646644e7bd28271247b69748e99cf835675a7f5f14bd73",
+      "tokenFamily": "3d098993-cea0-4cfb-91f6-48e169fa22be",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-30T09:02:06.456Z",
+      "expiresAt": "2026-12-30T09:02:06.456Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-30T09:02:06.456Z"
+    },
+    {
+      "id": "b77dd317-100f-4208-8870-2aad175f6b8f",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "747ddcedbeecfebcba412699795e296d03c6240ef39818430f0fea9dccc01494",
+      "tokenFamily": "27b0e2d3-fb14-48a2-913f-1463cb64b351",
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "deviceName": "Android Device • Chrome",
+      "deviceType": "mobile",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-30T11:32:49.886Z",
+      "expiresAt": "2026-12-30T11:32:49.886Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-30T11:32:49.886Z"
+    },
+    {
+      "id": "92cb627b-3c25-400e-bbdd-299ada4a5fe7",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "refreshTokenHash": "54f48b579a39532343ea4b381b709ba77fa073d5283bc55d282acdac5108df15",
+      "tokenFamily": "67d169d6-4c3b-4fc2-960c-8e762cf9af1e",
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "deviceName": "Android Device • Chrome",
+      "deviceType": "mobile",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-11-30T13:08:37.681Z",
+      "expiresAt": "2026-12-30T13:08:37.681Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-11-30T11:39:02.604Z"
     }
   ],
   "resetTokens": [],
@@ -961,6 +1148,162 @@
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
       "metadata": null,
       "createdAt": "2026-11-25T11:12:49.428Z"
+    },
+    {
+      "id": "aaa09c1e-5f0c-47be-a209-deb80646cc1e",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T06:43:32.993Z"
+    },
+    {
+      "id": "9a88724f-81b0-472e-a745-9311195e9867",
+      "userId": null,
+      "email": "ishfaqsth@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T07:18:30.565Z"
+    },
+    {
+      "id": "d8057829-f524-4122-b38e-ed1e2f0df205",
+      "userId": null,
+      "email": "ishfaqsth@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T07:18:49.277Z"
+    },
+    {
+      "id": "405f22ea-bbc3-4603-8c33-1bc0441e0875",
+      "userId": null,
+      "email": "ishfaqsth@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T07:18:54.889Z"
+    },
+    {
+      "id": "7875b936-15de-4f76-b079-d418aba21d60",
+      "userId": null,
+      "email": "ishfaqsth@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T07:18:56.938Z"
+    },
+    {
+      "id": "14519632-ef69-4416-b1bd-609372c85d7e",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T07:53:28.095Z"
+    },
+    {
+      "id": "d80bb642-570d-43dd-bef7-a1f0f1a8f12a",
+      "userId": null,
+      "email": "ishfaqsth@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T08:04:55.387Z"
+    },
+    {
+      "id": "3fe88da2-fbbe-4964-9351-69954aa50adb",
+      "userId": null,
+      "email": "ishfaqsth@gmail.com",
+      "event": "LOGIN_FAILED_UNKNOWN_EMAIL",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T08:05:09.070Z"
+    },
+    {
+      "id": "2a25736f-d26a-4415-b407-b4d0c3bc5d1b",
+      "userId": "f48872af-17c5-43b1-a29e-95f4e54a5e32",
+      "email": "ishfaqsth@gmail.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "e198a850-b014-48d8-8031-cdaf740ac12a",
+        "organization": "Ishfaq & CO"
+      },
+      "createdAt": "2026-11-30T08:05:18.707Z"
+    },
+    {
+      "id": "34814a9d-1329-425a-b6d1-60c0806104a7",
+      "userId": "807f4196-c3f9-42d6-9244-f520bf0d5a3b",
+      "email": "ishfaqh@gmail.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "db2715c6-9fd3-4e10-91c7-e6516bb55626",
+        "organization": "Ishfaq & CO"
+      },
+      "createdAt": "2026-11-30T09:02:06.455Z"
+    },
+    {
+      "id": "f143f821-4f83-4772-abea-8da727160306",
+      "userId": "807f4196-c3f9-42d6-9244-f520bf0d5a3b",
+      "email": "ishfaqh@gmail.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "db2715c6-9fd3-4e10-91c7-e6516bb55626",
+        "botId": "1f7935bc-feac-4760-a6cc-92c228689a1b",
+        "name": "test2",
+        "templateId": "tpl-blank"
+      },
+      "createdAt": "2026-11-30T09:02:13.932Z"
+    },
+    {
+      "id": "72814638-d59f-4008-af79-f9e66d05e7ba",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T11:32:49.884Z"
+    },
+    {
+      "id": "2337db2a-9c82-47ab-9627-c701116f4cd5",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-11-30T11:39:02.602Z"
+    },
+    {
+      "id": "f5a7ed16-93d9-4e13-968c-d8b38b61ed23",
+      "userId": "f48872af-17c5-43b1-a29e-95f4e54a5e32",
+      "email": "ishfaqsth@gmail.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "e198a850-b014-48d8-8031-cdaf740ac12a",
+        "botId": "5a312d98-7ba9-41dc-b13e-c2b205232e14",
+        "name": "test1",
+        "templateId": "tpl-blank"
+      },
+      "createdAt": "2026-11-30T12:02:33.274Z"
     }
   ]
 }

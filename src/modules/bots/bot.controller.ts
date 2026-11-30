@@ -227,4 +227,28 @@ export class BotsController {
   ) {
     return this.botsService.proxyHttpRequest(user, id, body);
   }
+
+  @Post(':id/http-ai-fill')
+  @HttpCode(HttpStatus.OK)
+  aiFillHttpRequest(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body()
+    body: {
+      instructions?: string;
+      url?: string;
+      urlMode?: 'ai' | 'manual';
+      method?: string;
+      methodMode?: 'ai' | 'manual';
+      headers?: string;
+      headersMode?: 'ai' | 'manual';
+      body?: string;
+      bodyMode?: 'ai' | 'manual';
+      forceThinking?: boolean;
+      thinkingReason?: string;
+      userMessage?: string;
+    },
+  ) {
+    return this.botsService.aiFillHttpRequest(user, id, body);
+  }
 }

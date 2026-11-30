@@ -306,14 +306,17 @@ export class EngineService {
         Array.isArray(currentNode.data?.autonomousTransitions) ? currentNode.data.autonomousTransitions : [];
 
       const needsActionBlock = writableVars.length > 0 || enabledTools.length > 0 || transitions.length > 0;
+      const toolDescriptions = enabledTools
+        .map((t) => this.describeToolForPrompt(t, context.variables))
+        .join('\n');
       const actionInstructions = needsActionBlock
         ? [
             'ACTION & TRANSITION PROTOCOL (REQUIRED WHEN APPLICABLE):',
             'When updating variables, invoking a tool, or when ANY exit condition below is satisfied, you MUST append this exact JSON block at the very end of your reply:',
-            '<agent_actions>{"setVariables":{},"runTool":"","transitionId":""}</agent_actions>',
+            '<agent_actions>{"setVariables":{},"runTool":"","toolArgs":{},"transitionId":""}</agent_actions>',
             writableVars.length > 0 ? `Writable variables: ${writableVars.join(', ')}` : '',
             enabledTools.length > 0
-              ? `Available tools (pass card id in "runTool"): ${enabledTools.map((t) => `${t.id} (${t.title || t.type})`).join(', ')}`
+              ? `Available tools (pass card id in "runTool" and any AI-decided inputs in "toolArgs"):\n${toolDescriptions}`
               : '',
             transitions.length > 0
               ? `MANDATORY EXIT CONDITIONS — if ANY condition is met (e.g. answer is not in the Knowledge Base), you MUST set "transitionId" to its id:\n${transitions.map((t) => `- id="${t.id}": ${t.condition}`).join('\n')}`
@@ -401,7 +404,30 @@ export class EngineService {
           if (typeof parsedActions?.runTool === 'string' && parsedActions.runTool) {
             const toolCard = enabledTools.find((t) => t.id === parsedActions.runTool);
             if (toolCard) {
-              await this.executeToolCard(toolCard, context);
+              const toolArgs =
+                parsedActions?.toolArgs && typeof parsedActions.toolArgs === 'object'
+                  ? parsedActions.toolArgs
+                  : {};
+              const toolResult = await this.executeToolCard(toolCard, context, toolArgs);
+              if (toolCard.type === 'http_request' && toolResult) {
+                try {
+                  const followUp = await this.aiService.runPrompt({
+                    systemPrompt: `${baseInstructions}\n\nYou just executed the HTTP Request tool "${toolCard.title || 'HTTP Request'}" and received this result:\n${toolResult}\n\nRespond to the user clearly using this result. Do not output <agent_actions>.`,
+                    userPrompt: query,
+                    provider: resolvedProvider,
+                    model: resolvedModel,
+                    providerKey: byok?.apiKey,
+                    baseUrl: byok?.baseUrl || undefined,
+                    organizationId: byok?.organizationId || undefined,
+                    temperature: resolvedTemp,
+                  });
+                  if (followUp && followUp.trim()) {
+                    replyText = followUp.replace(/<agent_actions>[\s\S]*?<\/agent_actions>/gi, '').trim();
+                  }
+                } catch (followUpErr: any) {
+                  this.logger.warn(`HTTP tool follow-up prompt failed: ${followUpErr?.message}`);
+                }
+              }
             }
           }
           if (typeof parsedActions?.transitionId === 'string' && parsedActions.transitionId) {
@@ -686,7 +712,110 @@ export class EngineService {
     return { nextContext: context, outputs };
   }
 
-  private async executeToolCard(card: Card, context: ExecutionContext): Promise<void> {
+  private describeToolForPrompt(tool: Card, variables: Record<string, any>): string {
+    if (tool.type !== 'http_request') {
+      return `- id="${tool.id}" (${tool.title || tool.type})`;
+    }
+    const cfg = tool.config || {};
+    const urlMode = cfg.urlMode || (cfg.url ? 'manual' : 'ai');
+    const methodMode = cfg.methodMode || 'ai';
+    const headersMode = cfg.headersMode || (cfg.headers ? 'manual' : 'ai');
+    const bodyMode = cfg.bodyMode || (cfg.body ? 'manual' : 'ai');
+    const parts: string[] = [`- id="${tool.id}" (HTTP Request: ${tool.title || 'HTTP Request'})`];
+    if (cfg.instructions) {
+      parts.push(`  Instructions: ${this.interpolateVariables(String(cfg.instructions), variables)}`);
+    }
+    parts.push(
+      urlMode === 'ai'
+        ? `  URL: LET AI DECIDE — pass "url" in toolArgs${cfg.url ? ` (hint: ${cfg.url})` : ''}`
+        : `  URL: MANUAL (fixed: ${this.interpolateVariables(String(cfg.url || ''), variables)})`,
+    );
+    parts.push(
+      methodMode === 'ai'
+        ? `  Method: LET AI DECIDE — pass "method" in toolArgs (default: ${cfg.method || 'GET'})`
+        : `  Method: MANUAL (fixed: ${cfg.method || 'GET'})`,
+    );
+    parts.push(
+      headersMode === 'ai'
+        ? `  Headers: LET AI DECIDE — optional JSON object in toolArgs.headers${cfg.headers ? ` (hint: ${cfg.headers})` : ''}`
+        : `  Headers: MANUAL (fixed)`,
+    );
+    parts.push(
+      bodyMode === 'ai'
+        ? `  Body: LET AI DECIDE — optional string/object in toolArgs.body${cfg.body ? ` (hint: ${cfg.body})` : ''}`
+        : `  Body: MANUAL (fixed)`,
+    );
+    if (cfg.forceThinking) {
+      parts.push(
+        `  Thinking: FORCE THINKING enabled${cfg.thinkingReason ? ` (reason: ${this.interpolateVariables(String(cfg.thinkingReason), variables)})` : ''}. Carefully verify inputs before invoking.`,
+      );
+    }
+    return parts.join('\n');
+  }
+
+  private isPrivateOrLoopbackUrl(rawUrl: string): boolean {
+    try {
+      const parsed = new URL(rawUrl);
+      const host = parsed.hostname.toLowerCase();
+      return (
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        host === '::1' ||
+        host.startsWith('169.254.') ||
+        host.startsWith('10.') ||
+        host.startsWith('192.168.')
+      );
+    } catch {
+      return true;
+    }
+  }
+
+  private async resolveHttpFieldsWithAi(
+    card: Card,
+    context: ExecutionContext,
+  ): Promise<{ url?: string; method?: string; headers?: any; body?: any }> {
+    const cfg = card.config || {};
+    const byok = context.workspaceId
+      ? await this.aiKeysService.getDecryptedProviderConfig(context.workspaceId)
+      : null;
+    const resolvedModel = byok?.selectedModel || 'gpt-4o-mini';
+    const resolvedProvider = this.aiService.inferProvider(resolvedModel, byok?.provider || 'openai');
+    const prompt = [
+      'Determine the HTTP request parameters based on the configuration and conversation context.',
+      'Return ONLY valid JSON with keys: {"url": "...", "method": "GET|POST|PUT|PATCH|DELETE", "headers": {}, "body": ""}',
+      cfg.instructions ? `Instructions: ${this.interpolateVariables(String(cfg.instructions), context.variables)}` : '',
+      cfg.url ? `URL hint: ${cfg.url}` : '',
+      cfg.method ? `Method hint: ${cfg.method}` : '',
+      cfg.headers ? `Headers hint: ${cfg.headers}` : '',
+      cfg.body ? `Body hint: ${cfg.body}` : '',
+      cfg.forceThinking && cfg.thinkingReason ? `Thinking reason: ${cfg.thinkingReason}` : '',
+      `Latest user message: ${String(context.variables['user.lastMessage'] || '')}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    try {
+      const raw = await this.aiService.runPrompt({
+        systemPrompt: 'You are an HTTP parameter resolver. Respond with strict JSON only.',
+        userPrompt: prompt,
+        provider: resolvedProvider,
+        model: resolvedModel,
+        providerKey: byok?.apiKey,
+        baseUrl: byok?.baseUrl || undefined,
+        organizationId: byok?.organizationId || undefined,
+        temperature: 0.1,
+      });
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      return jsonMatch ? JSON.parse(jsonMatch[0]) : {};
+    } catch {
+      return {};
+    }
+  }
+
+  private async executeToolCard(
+    card: Card,
+    context: ExecutionContext,
+    toolArgs?: Record<string, any>,
+  ): Promise<string | void> {
     try {
       if (card.type === 'execute_code' && card.config?.codeSnippet) {
         context.variables = this.executeJsSnippet(card.config.codeSnippet, context.variables);
@@ -702,25 +831,70 @@ export class EngineService {
         }
         return;
       }
-      if (card.type === 'http_request' && card.config?.url) {
-        const method = card.config.method || 'GET';
-        const url = this.interpolateVariables(String(card.config.url), context.variables);
+      if (card.type === 'http_request') {
+        const cfg = card.config || {};
+        // Standard node (no toolArgs passed from autonomous node): strictly manual fields
+        const isAutonomousCall = toolArgs !== undefined;
+        const urlMode = isAutonomousCall ? cfg.urlMode || 'ai' : 'manual';
+        const methodMode = isAutonomousCall ? cfg.methodMode || 'ai' : 'manual';
+        const headersMode = isAutonomousCall ? cfg.headersMode || 'ai' : 'manual';
+        const bodyMode = isAutonomousCall ? cfg.bodyMode || 'ai' : 'manual';
+
+        const resolvedArgs = isAutonomousCall ? toolArgs : undefined;
+
+        const rawUrl =
+          urlMode === 'ai' && resolvedArgs?.url
+            ? String(resolvedArgs.url)
+            : String(cfg.url || '');
+        const url = this.interpolateVariables(rawUrl, context.variables).trim();
+        if (!url || !/^https?:\/\//i.test(url)) {
+          this.logger.warn(`HTTP Request tool "${card.title || card.id}" skipped: invalid or missing URL "${url}"`);
+          return;
+        }
+        if (this.isPrivateOrLoopbackUrl(url)) {
+          this.logger.warn(`HTTP Request tool "${card.title || card.id}" blocked private/loopback URL "${url}"`);
+          return;
+        }
+
+        const method = String(
+          methodMode === 'ai' && resolvedArgs?.method
+            ? resolvedArgs.method
+            : cfg.method || 'GET',
+        ).toUpperCase();
+
         let headers: Record<string, string> = {};
-        if (card.config.headers) {
-          try {
-            headers = JSON.parse(this.interpolateVariables(String(card.config.headers), context.variables));
-          } catch {}
+        const rawHeaders =
+          headersMode === 'ai' && resolvedArgs?.headers !== undefined
+            ? resolvedArgs.headers
+            : cfg.headers;
+        if (rawHeaders) {
+          if (typeof rawHeaders === 'object' && !Array.isArray(rawHeaders)) {
+            for (const [k, v] of Object.entries(rawHeaders)) {
+              headers[k] = this.interpolateVariables(String(v), context.variables);
+            }
+          } else if (typeof rawHeaders === 'string') {
+            try {
+              headers = JSON.parse(this.interpolateVariables(rawHeaders, context.variables));
+            } catch {}
+          }
         }
+
         const init: RequestInit = { method, headers };
-        if (method !== 'GET' && card.config.body) {
-          init.body = this.interpolateVariables(String(card.config.body), context.variables);
+        const rawBody =
+          bodyMode === 'ai' && resolvedArgs?.body !== undefined
+            ? resolvedArgs.body
+            : cfg.body;
+        if (method !== 'GET' && method !== 'HEAD' && rawBody !== undefined && rawBody !== '') {
+          const bodyStr = typeof rawBody === 'string' ? rawBody : JSON.stringify(rawBody);
+          init.body = this.interpolateVariables(bodyStr, context.variables);
         }
+
         const resp = await fetch(url, init);
         const text = await resp.text();
-        const outVar = card.config.outputVariable || 'apiResponse';
+        const outVar = cfg.outputVariable || 'apiResponse';
         context.variables[outVar] = text;
         context.variables[`workflow.${outVar}`] = text;
-        return;
+        return `Status: ${resp.status} ${resp.ok ? 'OK' : 'ERROR'}\nBody: ${text.slice(0, 4000)}`;
       }
       if (card.type === 'integration_action') {
         const integrationId = card.config?.integrationId || 'zendesk';

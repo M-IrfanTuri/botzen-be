@@ -5,6 +5,8 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { AuthRepository } from '../auth/auth.repository';
+import { AiService } from '../ai/ai.service';
+import { AiKeysService } from '../ai-keys/ai-keys.service';
 import { WorkspacesService } from '../workspaces/workspaces.service';
 import {
   WorkspaceBotsRepository,
@@ -36,6 +38,8 @@ export class BotsService {
     private readonly authRepo: AuthRepository,
     private readonly workspacesService: WorkspacesService,
     private readonly workspaceBotsRepo: WorkspaceBotsRepository,
+    private readonly aiService: AiService,
+    private readonly aiKeysService: AiKeysService,
   ) {}
 
   getTemplates() {
@@ -904,6 +908,112 @@ export class BotsService {
       ok: resp.ok,
       body: text,
     };
+  }
+
+  async aiFillHttpRequest(
+    user: AuthenticatedUser,
+    id: string,
+    payload: {
+      instructions?: string;
+      url?: string;
+      urlMode?: 'ai' | 'manual';
+      method?: string;
+      methodMode?: 'ai' | 'manual';
+      headers?: string;
+      headersMode?: 'ai' | 'manual';
+      body?: string;
+      bodyMode?: 'ai' | 'manual';
+      forceThinking?: boolean;
+      thinkingReason?: string;
+      userMessage?: string;
+    },
+  ): Promise<{
+    url?: string;
+    method?: string;
+    headers?: string;
+    body?: string;
+  }> {
+    const auth = await this.workspacesService.authorizeBotAccess(user, id);
+    const byok = auth?.workspace?.id
+      ? await this.aiKeysService.getDecryptedProviderConfig(auth.workspace.id)
+      : null;
+
+    const resolvedModel = byok?.selectedModel || 'gpt-4o-mini';
+    const resolvedProvider = this.aiService.inferProvider(
+      resolvedModel,
+      byok?.provider || 'openai',
+    );
+
+    const urlMode = payload.urlMode || 'ai';
+    const methodMode = payload.methodMode || 'ai';
+    const headersMode = payload.headersMode || 'ai';
+    const bodyMode = payload.bodyMode || 'ai';
+
+    const promptLines = [
+      'Generate the HTTP Request configuration fields that are set to "ai" mode.',
+      'Return ONLY a strict JSON object with keys: {"url": string, "method": "GET"|"POST"|"PUT"|"PATCH"|"DELETE", "headers": object, "body": string|object}.',
+      'Only include valid HTTPS/HTTP URLs. For GET/HEAD requests, return an empty string "" for body.',
+      payload.instructions ? `Instructions: ${payload.instructions}` : '',
+      payload.userMessage ? `Latest user message: ${payload.userMessage}` : '',
+      `URL mode: ${urlMode}${payload.url ? ` | current/hint: ${payload.url}` : ''}`,
+      `Method mode: ${methodMode}${payload.method ? ` | current/hint: ${payload.method}` : ''}`,
+      `Headers mode: ${headersMode}${payload.headers ? ` | current/hint: ${payload.headers}` : ''}`,
+      `Body mode: ${bodyMode}${payload.body ? ` | current/hint: ${payload.body}` : ''}`,
+      payload.forceThinking
+        ? `Force thinking enabled.${payload.thinkingReason ? ` Reason: ${payload.thinkingReason}` : ''}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const raw = await this.aiService.runPrompt({
+      systemPrompt:
+        'You are an expert API integration assistant. Given instructions and hints, generate accurate HTTP request parameters. Respond with strict JSON only, no markdown fences.',
+      userPrompt: promptLines,
+      provider: resolvedProvider,
+      model: resolvedModel,
+      providerKey: byok?.apiKey,
+      baseUrl: byok?.baseUrl || undefined,
+      organizationId: byok?.organizationId || undefined,
+      temperature: 0.2,
+    });
+
+    const jsonMatch = raw.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new BadRequestException('AI did not return valid HTTP parameters.');
+    }
+
+    let parsed: Record<string, any> = {};
+    try {
+      parsed = JSON.parse(jsonMatch[0]);
+    } catch {
+      throw new BadRequestException('Failed to parse AI-generated HTTP parameters.');
+    }
+
+    const result: { url?: string; method?: string; headers?: string; body?: string } = {};
+    if (urlMode === 'ai' && typeof parsed.url === 'string' && parsed.url.trim()) {
+      result.url = parsed.url.trim();
+    }
+    if (methodMode === 'ai' && typeof parsed.method === 'string') {
+      const m = parsed.method.trim().toUpperCase();
+      if (['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(m)) {
+        result.method = m;
+      }
+    }
+    if (headersMode === 'ai' && parsed.headers !== undefined && parsed.headers !== null) {
+      result.headers =
+        typeof parsed.headers === 'string'
+          ? parsed.headers
+          : JSON.stringify(parsed.headers, null, 2);
+    }
+    if (bodyMode === 'ai' && parsed.body !== undefined && parsed.body !== null) {
+      result.body =
+        typeof parsed.body === 'string'
+          ? parsed.body
+          : JSON.stringify(parsed.body, null, 2);
+    }
+
+    return result;
   }
 
   async duplicate(user: AuthenticatedUser, id: string) {
