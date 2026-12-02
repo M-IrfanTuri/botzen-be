@@ -283,13 +283,13 @@ export async function executeLiveIntegrationAction(
             ticket: {
               subject: isHitl
                 ? `Live HITL Escalation (${params.department || 'Support Desk'})`
-                : params.subject || 'AgentOS Support Ticket',
+                : params.subject || 'botzen Support Ticket',
               priority: params.priority || configValues.defaultPriority || 'normal',
-              tags: isHitl ? ['agentos-hitl'] : ['agentos'],
+              tags: isHitl ? ['botzen-hitl'] : ['botzen'],
               comment: {
                 body: isHitl
-                  ? params.handoverNote || 'User requested human agent escalation from AgentOS.'
-                  : params.comment || 'Created from AgentOS conversation.',
+                  ? params.handoverNote || 'User requested human agent escalation from botzen.'
+                  : params.comment || 'Created from botzen conversation.',
               },
               ...(params.requesterEmail
                 ? {
@@ -389,7 +389,7 @@ export async function executeLiveIntegrationAction(
   if (integrationId === 'slack' && action === 'send_message') {
     const botToken = String(configValues.botToken || '').trim();
     const channel = String(params.channel || configValues.defaultChannel || '#general').trim();
-    const text = String(params.text || 'Notification from AgentOS').trim();
+    const text = String(params.text || 'Notification from botzen').trim();
     if (!botToken) {
       return { success: false, connected: false, message: 'Slack Bot Token is not configured.' };
     }
@@ -503,8 +503,8 @@ export async function executeLiveIntegrationAction(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          Subject: params.subject || 'AgentOS Support Case',
-          Description: params.description || 'Created from AgentOS conversation.',
+          Subject: params.subject || 'botzen Support Case',
+          Description: params.description || 'Created from botzen conversation.',
           Origin: 'Web',
         }),
       });

@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: 'agentos-be',
+      name: 'botzen-be',
       script: 'dist/main.js',
       instances: 'max', // Utilizes all available CPU cores on your VPS
       exec_mode: 'cluster',

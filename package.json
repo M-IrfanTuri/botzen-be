@@ -1,7 +1,7 @@
 {
-  "name": "agentos-be",
+  "name": "botzen-be",
   "version": "1.0.0",
-  "description": "AgentOS Enterprise Conversational AI & Multi-Agent Execution Backend",
+  "description": "botzen Enterprise Conversational AI & Multi-Agent Execution Backend",
   "private": true,
   "license": "Private",
   "scripts": {

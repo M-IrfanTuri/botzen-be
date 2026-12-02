@@ -177,7 +177,7 @@ export class FlowsService {
       ? await this.aiKeysService.getDecryptedProviderConfig(workspaceId)
       : null;
 
-    const systemPrompt = `You are AgentOS Studio Copilot. Convert the user's natural language request into a JSON workflow object containing "nodes" (array of ReactFlow nodes with id, type, position, data) and "edges" (array of ReactFlow edges with id, source, target). Return ONLY valid JSON.`;
+    const systemPrompt = `You are botzen Studio Copilot. Convert the user's natural language request into a JSON workflow object containing "nodes" (array of ReactFlow nodes with id, type, position, data) and "edges" (array of ReactFlow edges with id, source, target). Return ONLY valid JSON.`;
     try {
       const raw = await this.aiService.runPrompt({
         systemPrompt,

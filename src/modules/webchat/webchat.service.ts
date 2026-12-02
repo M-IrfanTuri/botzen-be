@@ -91,7 +91,7 @@ export class WebchatService implements OnModuleInit {
       this.configs[botId] = {
         id: crypto.randomUUID(),
         botId,
-        botName: 'AgentOS Assistant',
+        botName: 'botzen Assistant',
         botAvatar: '',
         botTagline: 'Next-Gen Autonomous Agent',
         greetingMessage: 'Hello! How can I assist you today?',
@@ -163,8 +163,8 @@ export class WebchatService implements OnModuleInit {
 
     return `
 (function() {
-  if (window.AgentOSWidgetLoaded) return;
-  window.AgentOSWidgetLoaded = true;
+  if (window.botzenWidgetLoaded) return;
+  window.botzenWidgetLoaded = true;
 
   var botId = ${safeBotId};
   var fallbackHost = ${safeHost};
@@ -184,7 +184,7 @@ export class WebchatService implements OnModuleInit {
     if (!document.body) return;
 
     var container = document.createElement("div");
-    container.id = "agentos-webchat-root";
+    container.id = "botzen-webchat-root";
     container.style.position = "fixed";
     container.style.bottom = "20px";
     container.style.${side} = "20px";
@@ -196,7 +196,7 @@ export class WebchatService implements OnModuleInit {
 
     var iframe = document.createElement("iframe");
     iframe.src = host + "/api/v1/webchat/embed/" + encodeURIComponent(botId);
-    iframe.title = "AgentOS Chat";
+    iframe.title = "botzen Chat";
     iframe.allow = "clipboard-write";
     iframe.style.width = "${width}px";
     iframe.style.maxWidth = "calc(100vw - 32px)";
@@ -210,7 +210,7 @@ export class WebchatService implements OnModuleInit {
 
     var toggleBtn = document.createElement("button");
     toggleBtn.type = "button";
-    toggleBtn.className = "agentos-launcher-button";
+    toggleBtn.className = "botzen-launcher-button";
     toggleBtn.setAttribute("aria-label", "Toggle chat widget");
     toggleBtn.style.height = "52px";
     toggleBtn.style.minWidth = "52px";
@@ -231,7 +231,7 @@ export class WebchatService implements OnModuleInit {
     toggleBtn.style.position = "relative";
 
     var badgeHtml = showUnread
-      ? '<span id="agentos-unread-dot" style="position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:9999px;background:#f43f5e;border:2px solid #ffffff;"></span>'
+      ? '<span id="botzen-unread-dot" style="position:absolute;top:-2px;right:-2px;width:12px;height:12px;border-radius:9999px;background:#f43f5e;border:2px solid #ffffff;"></span>'
       : '';
     var chatIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
     var closeIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
@@ -262,7 +262,7 @@ export class WebchatService implements OnModuleInit {
       setOpen(!isOpen);
     });
 
-    window.agentosWebchat = {
+    window.botzenWebchat = {
       open: function() { setOpen(true); },
       close: function() { setOpen(false); },
       toggle: function() { setOpen(!isOpen); }
@@ -391,7 +391,7 @@ export class WebchatService implements OnModuleInit {
     const customCss = String(cfg.customCss || '').replace(/<\/style>/gi, '');
     const greeting = String(cfg.greetingMessage || 'Hello! How can I assist you today?').replace(/</g, '&lt;');
     const placeholder = String(cfg.composerPlaceholder || 'Type your message...').replace(/"/g, '&quot;');
-    const botName = String(cfg.botName || 'AgentOS Assistant').replace(/</g, '&lt;');
+    const botName = String(cfg.botName || 'botzen Assistant').replace(/</g, '&lt;');
     const botTagline = String(cfg.botTagline || '').replace(/</g, '&lt;');
     const botAvatar = cfg.botAvatar || '';
 
@@ -885,7 +885,7 @@ export class WebchatService implements OnModuleInit {
         <svg viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
         </svg>
-        <span>by AgentOS</span>
+        <span>by botzen</span>
       </div>
     </div>
   </div>

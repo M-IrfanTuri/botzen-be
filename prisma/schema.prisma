@@ -1,5 +1,5 @@
 // ==========================================
-// Prisma Schema for AgentOS Enterprise
+// Prisma Schema for Botzen Enterprise
 // ==========================================
 
 generator client {
@@ -423,7 +423,7 @@ model WebhookEventLog {
 model WebchatConfig {
   id                  String   @id @default(uuid())
   botId               String   @unique
-  botName             String   @default("AgentOS Assistant")
+  botName             String   @default("botzen Assistant")
   botAvatar           String   @default("https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=160&q=80")
   botTagline          String   @default("Next-Gen Autonomous Agent")
   greetingMessage     String   @default("Hello! How can I assist you today?")

@@ -282,7 +282,7 @@ export class EngineService {
       const baseInstructions =
         currentNode.data?.instructions ||
         botRecord?.bot.instructions ||
-        'You are an intelligent AgentOS assistant. Answer inquiries clearly and concisely.';
+        'You are an intelligent botzen assistant. Answer inquiries clearly and concisely.';
       const personaTone = botRecord?.bot.settings?.personaTone;
       const safetyGuardrails = botRecord?.bot.settings?.safetyGuardrails;
       const learningRules = Array.isArray(currentNode.data?.learningExperiences)

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # ==============================================================
-# AgentOS Backend - Fresh VPS Initial Server Setup Script
+# botzen Backend - Fresh VPS Initial Server Setup Script
 # Tested on: Ubuntu 22.04 / 24.04 LTS, Debian 12
 # Run as root or with sudo
 # ==============================================================
 set -e
 
 echo "=========================================================="
-echo "🚀 Initializing AgentOS VPS Server Environment (No Docker)"
+echo "🚀 Initializing botzen VPS Server Environment (No Docker)"
 echo "=========================================================="
 
 # 1. Update OS packages
@@ -40,9 +40,9 @@ sudo systemctl enable postgresql
 sudo systemctl start postgresql
 
 # 5. Setup PostgreSQL Database & User
-DB_NAME="agentos"
-DB_USER="agentos_user"
-DB_PASS="agentos_secure_password_replace_me"
+DB_NAME="botzen"
+DB_USER="botzen_user"
+DB_PASS="botzen_secure_password_replace_me"
 
 echo "🔐 Configuring PostgreSQL user and database (${DB_NAME})..."
 sudo -u postgres psql -c "CREATE USER ${DB_USER} WITH PASSWORD '${DB_PASS}';" || true

@@ -1,4 +1,4 @@
-# AgentOS Backend (`agentos-be`)
+# botzen Backend (`botzen-be`)
 
 Production-ready, enterprise-grade conversational AI operating system and multi-agent execution engine built with **NestJS**, **Prisma**, **PostgreSQL**, **Redis**, and **Vercel AI SDK**.
 
@@ -22,7 +22,7 @@ Production-ready, enterprise-grade conversational AI operating system and multi-
 ## 📁 Project Structure
 
 ```
-agentos-be/
+botzen-be/
 ├── setup-vps.sh                # Initial 1-click VPS environment setup (Node, Postgres, Redis, PM2, Nginx)
 ├── deploy.sh                   # Fast zero-downtime deployment script (install, migrate, build, pm2 reload)
 ├── ecosystem.config.cjs        # PM2 cluster configuration for CPU core scaling & log rotation
@@ -56,7 +56,7 @@ chmod +x setup-vps.sh
 This automatically installs:
 * Node.js 22 LTS & pnpm
 * PM2 with auto-restart on server reboot
-* PostgreSQL (creates the `agentos` database and user)
+* PostgreSQL (creates the `botzen` database and user)
 * Redis Server (enabled as a system service)
 * Nginx and UFW firewall rules
 
@@ -89,7 +89,7 @@ This automatically runs `pnpm install`, applies Prisma migrations, compiles the 
 ## 🛠️ Useful VPS Commands
 
 * **Check process status**: `pm2 status`
-* **Stream live logs**: `pm2 logs agentos-be`
-* **Restart service**: `pm2 restart agentos-be`
-* **Inspect PostgreSQL**: `sudo -u postgres psql -d agentos`
+* **Stream live logs**: `pm2 logs botzen-be`
+* **Restart service**: `pm2 restart botzen-be`
+* **Inspect PostgreSQL**: `sudo -u postgres psql -d botzen`
 * **Check Redis**: `redis-cli ping`

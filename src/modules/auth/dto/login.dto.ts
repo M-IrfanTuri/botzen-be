@@ -11,7 +11,7 @@ import {
 
 export class LoginDto {
   @ApiProperty({
-    example: "alex.rivera@agentos.com",
+    example: "alex.rivera@botzen.com",
     description: "Normalized corporate email address",
   })
   @Transform(({ value }) =>

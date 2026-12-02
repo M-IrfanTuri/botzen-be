@@ -41,10 +41,10 @@ export class WebhooksController {
     @Body() payload: any,
     @Req() req: any,
     @Headers('x-hub-signature-256') hubSig?: string,
-    @Headers('x-agentos-signature') agentosSig?: string,
+    @Headers('x-botzen-signature') botzenSig?: string,
   ) {
     const ip = req.ip || req.connection?.remoteAddress || '127.0.0.1';
-    const sig = hubSig || agentosSig;
+    const sig = hubSig || botzenSig;
     return this.webhooksService.handleInbound(botId, payload, ip, sig);
   }
 

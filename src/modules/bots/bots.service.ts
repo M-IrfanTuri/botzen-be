@@ -166,7 +166,7 @@ export class BotsService {
       dto.description && dto.description.trim().length > 0
         ? dto.description.trim()
         : template?.description ||
-          'Autonomous AI agent powered by AgentOS Studio.';
+          'Autonomous AI agent powered by botzen Studio.';
 
     const slug = `${dto.name
       .toLowerCase()
@@ -360,7 +360,7 @@ export class BotsService {
     try {
       const response = await fetch(parsedUrl.toString(), {
         headers: {
-          'User-Agent': 'AgentOS-KnowledgeBot/1.0',
+          'User-Agent': 'botzen-KnowledgeBot/1.0',
           Accept: 'text/html,text/plain,application/json;q=0.9,*/*;q=0.8',
         },
         signal: AbortSignal.timeout(10000),

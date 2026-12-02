@@ -23,7 +23,7 @@ export class SaveFlowDto {
   @IsOptional()
   description?: string;
 
-  @ApiPropertyOptional({ example: 'You are an intelligent AgentOS AI assistant...' })
+  @ApiPropertyOptional({ example: 'You are an intelligent botzen AI assistant...' })
   @IsString()
   @IsOptional()
   instructions?: string;

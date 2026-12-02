@@ -5,7 +5,7 @@ import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 
 async function bootstrap() {
-  const logger = new Logger('AgentOS-Bootstrap');
+  const logger = new Logger('botzen-Bootstrap');
   const app = await NestFactory.create(AppModule);
 
   const port = process.env.PORT || 4000;
@@ -102,7 +102,7 @@ async function bootstrap() {
 
   // Swagger OpenAPI Documentation
   const swaggerConfig = new DocumentBuilder()
-    .setTitle('AgentOS Enterprise Engine API')
+    .setTitle('botzen Enterprise Engine API')
     .setDescription('Production Conversational AI Operating System & Multi-Agent Execution Engine')
     .setVersion('1.0.0')
     .addBearerAuth()
@@ -117,7 +117,7 @@ async function bootstrap() {
   await app.listen(port);
 
   logger.log(`=======================================================`);
-  logger.log(`🚀 AgentOS Backend running at: http://localhost:${port}/${apiPrefix}`);
+  logger.log(`🚀 botzen Backend running at: http://localhost:${port}/${apiPrefix}`);
   logger.log(`📚 Swagger OpenAPI Documentation: http://localhost:${port}/api/docs`);
   logger.log(`🔌 WebSocket Emulator Gateway ready on namespace: /emulator`);
   logger.log(`=======================================================`);

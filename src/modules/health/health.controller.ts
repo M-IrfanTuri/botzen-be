@@ -21,7 +21,7 @@ export class HealthController {
 
     return {
       status: databaseStatus === 'connected' ? 'ok' : 'degraded',
-      service: 'agentos-be',
+      service: 'botzen-be',
       database: databaseStatus,
       timestamp: new Date().toISOString(),
       uptimeSeconds: Math.floor(process.uptime()),
