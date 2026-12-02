@@ -134,6 +134,21 @@
       "webhookCallsCount": 0,
       "maxWebhookCalls": 100000,
       "updatedAt": "2026-11-30T09:02:13.919Z"
+    },
+    {
+      "id": "7757b0ee-4704-41c8-945d-bbe49e19acb7",
+      "workspaceId": "ba65ab50-c818-4757-9cdd-a17d3483ca08",
+      "monthlyActiveUsers": 1,
+      "maxMonthlyActiveUsers": 25000,
+      "aiTokensUsed": 0,
+      "maxAiTokens": 10000000,
+      "activeBotsCount": 1,
+      "maxBots": 10,
+      "knowledgeStorageBytes": 0,
+      "maxKnowledgeStorageBytes": 524288000,
+      "webhookCallsCount": 0,
+      "maxWebhookCalls": 100000,
+      "updatedAt": "2026-12-02T09:55:31.528Z"
     }
   ],
   "bots": [
@@ -352,6 +367,25 @@
           "updatedAt": "2026-11-30T12:03:11.122Z"
         }
       ]
+    },
+    {
+      "id": "735d6eff-4d17-4b1a-aac9-48a4c4278756",
+      "workspaceId": "ba65ab50-c818-4757-9cdd-a17d3483ca08",
+      "name": "test",
+      "slug": "test-mx5y9zye",
+      "description": "testing",
+      "status": "DRAFT",
+      "category": "CUSTOMER_SUPPORT",
+      "avatarColor": "from-[#a53231] to-[#8a2828]",
+      "avatarIcon": "Bot",
+      "version": "v1.0.0",
+      "channels": [
+        "webchat"
+      ],
+      "isAutonomous": true,
+      "instructions": null,
+      "createdAt": "2026-12-02T09:55:31.528Z",
+      "updatedAt": "2026-12-02T13:06:51.109Z"
     }
   ],
   "analytics": [
@@ -438,6 +472,18 @@
       "fallbackRate": 0,
       "costUsd": 0,
       "updatedAt": "2026-11-30T12:11:44.333Z"
+    },
+    {
+      "id": "1a79e20f-a384-40af-8ca1-c8bbd2caaeb0",
+      "botId": "735d6eff-4d17-4b1a-aac9-48a4c4278756",
+      "totalSessions30d": 1,
+      "containmentRate": 0,
+      "handoffCount": 0,
+      "avgCsat": 0,
+      "totalMessages": 3,
+      "fallbackRate": 0,
+      "costUsd": 0,
+      "updatedAt": "2026-12-02T10:06:26.014Z"
     }
   ],
   "flows": [
@@ -2620,27 +2666,344 @@
           "publishedAt": "2026-11-30T12:02:33.268Z"
         }
       ]
+    },
+    {
+      "id": "b8b47567-062e-4aff-b0b2-f6d3e8ffa8a5",
+      "botId": "735d6eff-4d17-4b1a-aac9-48a4c4278756",
+      "name": "Main Conversation Flow",
+      "description": "Primary autonomous conversation workflow for test.",
+      "isDefault": true,
+      "currentVersion": 1,
+      "nodes": [
+        {
+          "id": "node-start",
+          "type": "entryNode",
+          "position": {
+            "x": 100,
+            "y": 410
+          },
+          "data": {
+            "label": "Start Trigger",
+            "isEntry": true,
+            "cards": [],
+            "category": "flow",
+            "description": "Conversation entry point"
+          },
+          "measured": {
+            "width": 320,
+            "height": 106
+          },
+          "selected": false
+        },
+        {
+          "id": "node-ai",
+          "type": "autonomousNode",
+          "position": {
+            "x": 1260,
+            "y": 410
+          },
+          "data": {
+            "label": "Autonomous AI Agent",
+            "cards": [],
+            "category": "ai",
+            "knowledgeBases": [
+              "__all__"
+            ],
+            "instructions": "You are test, a helpful and accurate AI assistant. Answer questions clearly and concisely."
+          },
+          "measured": {
+            "width": 320,
+            "height": 333
+          },
+          "selected": false,
+          "dragging": false
+        },
+        {
+          "id": "node-1796212670785",
+          "type": "standardNode",
+          "position": {
+            "x": 814.3526806873023,
+            "y": -254.4916702606559
+          },
+          "data": {
+            "label": "Standard node",
+            "cards": [
+              {
+                "id": "card-1796212670783-531",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1796212697108-153",
+                "type": "text_message",
+                "title": "Send Message",
+                "enabled": true,
+                "config": {
+                  "message": "Type your message text here...",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1796212700523-43",
+                "type": "audio_message",
+                "title": "Send Audio",
+                "enabled": true,
+                "config": {
+                  "audioUrl": "",
+                  "mediaTitle": "",
+                  "caption": "",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1796212804192-860",
+                "type": "file_message",
+                "title": "Send File",
+                "enabled": true,
+                "config": {
+                  "fileUrl": "",
+                  "fileName": "",
+                  "fileSize": "",
+                  "caption": "",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1796212815742-32",
+                "type": "image_message",
+                "title": "Send Image",
+                "enabled": true,
+                "config": {
+                  "imageUrl": "",
+                  "caption": "",
+                  "altText": "",
+                  "typingDelayMs": 500
+                }
+              },
+              {
+                "id": "card-1796213377451-766",
+                "type": "capture_input",
+                "title": "Capture Input",
+                "enabled": true,
+                "config": {
+                  "inputType": "number",
+                  "variableName": "userInput",
+                  "promptMessage": "What is your response?",
+                  "errorMessage": "Invalid format. Please try again."
+                }
+              }
+            ],
+            "category": "flow",
+            "description": "Standard workflow step with cards",
+            "isEntry": false,
+            "isAutonomous": false,
+            "learningExperiences": []
+          },
+          "measured": {
+            "width": 320,
+            "height": 492
+          },
+          "selected": true,
+          "dragging": false
+        }
+      ],
+      "edges": [
+        {
+          "type": "default",
+          "animated": true,
+          "source": "node-start",
+          "target": "node-ai",
+          "style": {
+            "stroke": "#38BDF8",
+            "strokeWidth": 2
+          },
+          "id": "xy-edge__node-start-node-ai",
+          "selected": false
+        },
+        {
+          "type": "default",
+          "animated": true,
+          "source": "node-1796212670785",
+          "sourceHandle": "cond-card-1796216316805-401-true",
+          "target": "node-ai",
+          "style": {
+            "stroke": "#38BDF8",
+            "strokeWidth": 2
+          },
+          "id": "xy-edge__node-1796212670785cond-card-1796216316805-401-true-node-ai",
+          "selected": false
+        }
+      ],
+      "variables": [
+        {
+          "id": "var-user-query",
+          "name": "user_query",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Latest message received from the user"
+        },
+        {
+          "id": "var-user-email",
+          "name": "user_email",
+          "scope": "user",
+          "type": "string",
+          "value": "",
+          "description": "Verified customer email address"
+        },
+        {
+          "id": "var-ai-summary",
+          "name": "ai_resolution_summary",
+          "scope": "conversation",
+          "type": "string",
+          "value": "",
+          "description": "Generated resolution or handoff summary"
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 0.9
+      },
+      "createdAt": "2026-12-02T09:55:31.528Z",
+      "updatedAt": "2026-12-02T13:06:51.109Z",
+      "versions": [
+        {
+          "id": "04e9044b-2d07-49fa-af34-111caa2c49d1",
+          "flowId": "b8b47567-062e-4aff-b0b2-f6d3e8ffa8a5",
+          "versionNumber": 1,
+          "label": "v1.0.0 - Initial Architecture",
+          "author": "Irfi",
+          "notes": "Provisioned initial conversation flow.",
+          "nodes": [
+            {
+              "id": "node-start",
+              "type": "entryNode",
+              "position": {
+                "x": 80,
+                "y": 180
+              },
+              "data": {
+                "label": "Start Trigger",
+                "isEntry": true,
+                "category": "flow",
+                "description": "Conversation entry point",
+                "cards": []
+              }
+            },
+            {
+              "id": "node-welcome",
+              "type": "standardNode",
+              "position": {
+                "x": 500,
+                "y": 180
+              },
+              "data": {
+                "label": "Welcome Greeting",
+                "category": "flow",
+                "cards": [
+                  {
+                    "id": "card-welcome-msg",
+                    "type": "text_message",
+                    "title": "Send Welcome",
+                    "enabled": true,
+                    "config": {
+                      "message": "Hello! I'm test. How can I assist you today?",
+                      "typingDelayMs": 400
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "node-ai",
+              "type": "autonomousNode",
+              "position": {
+                "x": 920,
+                "y": 180
+              },
+              "data": {
+                "label": "Autonomous AI Agent",
+                "category": "ai",
+                "knowledgeBases": [
+                  "__all__"
+                ],
+                "instructions": "You are test, a helpful and accurate AI assistant. Answer questions clearly and concisely.",
+                "cards": []
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e-1",
+              "source": "node-start",
+              "target": "node-welcome",
+              "type": "customEdge",
+              "animated": true
+            },
+            {
+              "id": "e-2",
+              "source": "node-welcome",
+              "target": "node-ai",
+              "type": "customEdge",
+              "animated": true
+            }
+          ],
+          "variables": [
+            {
+              "id": "var-user-query",
+              "name": "user_query",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Latest message received from the user"
+            },
+            {
+              "id": "var-user-email",
+              "name": "user_email",
+              "scope": "user",
+              "type": "string",
+              "value": "",
+              "description": "Verified customer email address"
+            },
+            {
+              "id": "var-ai-summary",
+              "name": "ai_resolution_summary",
+              "scope": "conversation",
+              "type": "string",
+              "value": "",
+              "description": "Generated resolution or handoff summary"
+            }
+          ],
+          "publishedAt": "2026-12-02T09:55:31.528Z"
+        }
+      ]
     }
   ],
   "transcripts": [
     {
-      "id": "emu-3",
-      "botId": "5a312d98-7ba9-41dc-b13e-c2b205232e14",
+      "id": "emu-2",
+      "botId": "735d6eff-4d17-4b1a-aac9-48a4c4278756",
       "channel": "webchat",
       "user": "Visitor",
       "status": "Resolved",
       "sentiment": "Positive",
-      "startedAt": "2026-11-30T12:11:44.333Z",
-      "updatedAt": "2026-11-30T12:11:44.333Z",
+      "startedAt": "2026-12-02T10:06:26.014Z",
+      "updatedAt": "2026-12-02T10:06:26.014Z",
       "variables": {
-        "user.lastMessage": "Greet the user warmly and briefly ask how you can help them today.",
-        "userMessage": "Greet the user warmly and briefly ask how you can help them today.",
-        "lastMessage": "Greet the user warmly and briefly ask how you can help them today.",
-        "input": "Greet the user warmly and briefly ask how you can help them today.",
+        "user.lastMessage": "hrllo",
+        "userMessage": "hrllo",
+        "lastMessage": "hrllo",
+        "input": "hrllo",
         "__history": [
           {
             "role": "user",
-            "content": "Greet the user warmly and briefly ask how you can help them today."
+            "content": "hrllo"
           },
           {
             "role": "assistant",
@@ -2651,13 +3014,18 @@
       "messages": [
         {
           "sender": "user",
-          "text": "Greet the user warmly and briefly ask how you can help them today.",
-          "timestamp": "2026-11-30T12:11:44.333Z"
+          "text": "hrllo",
+          "timestamp": "2026-12-02T10:06:26.014Z"
+        },
+        {
+          "sender": "bot",
+          "text": "Hello! I'm test. How can I assist you today?",
+          "timestamp": "2026-12-02T10:06:26.014Z"
         },
         {
           "sender": "bot",
           "text": "No API key configured for provider \"openai\". Add a BYOK key in Settings -> AI Keys or set OPENAI_API_KEY.",
-          "timestamp": "2026-11-30T12:11:44.333Z"
+          "timestamp": "2026-12-02T10:06:26.014Z"
         }
       ]
     }

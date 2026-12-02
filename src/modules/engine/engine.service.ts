@@ -46,9 +46,11 @@ export interface ExecutionContext {
 
 export interface StepOutput {
   type: 'message' | 'choice' | 'wait_input' | 'done' | 'highlight_node';
+  messageType?: string;
   nodeId: string;
   cardId?: string;
   content?: string;
+  payload?: Record<string, any>;
   choices?: any[];
   variables?: Record<string, any>;
 }
@@ -232,9 +234,69 @@ export class EngineService {
     // If waiting for input and user replied:
     if (context.isWaitingForInput && userInput !== undefined) {
       if (context.waitingCard) {
-        const targetVar = context.waitingCard.config?.variableName || context.waitingCard.config?.targetVariable;
+        const cfg = context.waitingCard.config || {};
+        const inputType = cfg.inputType;
+        const trimmed = String(userInput).trim();
+        let validationError: string | null = null;
+        let parsedValue: any = trimmed;
+
+        if (inputType === 'number') {
+          if (!/^-?\d+(\.\d+)?$/.test(trimmed)) {
+            validationError = cfg.errorMessage || 'Please enter numeric input only.';
+          } else {
+            const num = Number(trimmed);
+            if (cfg.minValue !== undefined && num < Number(cfg.minValue)) {
+              validationError = cfg.errorMessage || `Value must be at least ${cfg.minValue}.`;
+            } else if (cfg.maxValue !== undefined && num > Number(cfg.maxValue)) {
+              validationError = cfg.errorMessage || `Value must be at most ${cfg.maxValue}.`;
+            } else {
+              parsedValue = num;
+            }
+          }
+        } else if (inputType === 'phone') {
+          const validChars = /^\+?[\d\s\-().]+$/.test(trimmed);
+          const digits = trimmed.replace(/\D/g, '');
+          if (!validChars || digits.length < 7 || digits.length > 15) {
+            validationError = cfg.errorMessage || 'Please enter a valid phone number (7–15 digits).';
+          }
+        } else if (inputType === 'email') {
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+            validationError = cfg.errorMessage || 'Please enter a valid email address.';
+          }
+        } else if (inputType === 'multiple_choice') {
+          parsedValue = trimmed
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+        }
+
+        if (validationError) {
+          outputs.push({
+            type: 'message',
+            nodeId: currentNode.id,
+            cardId: context.waitingCard.id,
+            content: validationError,
+          });
+          outputs.push({
+            type: 'wait_input',
+            nodeId: currentNode.id,
+            cardId: context.waitingCard.id,
+            payload: {
+              inputType: inputType || 'text',
+              choices: cfg.choices,
+              dateTimeMode: cfg.dateTimeMode,
+              acceptedFileTypes: cfg.acceptedFileTypes,
+              maxFileSizeMb: cfg.maxFileSizeMb,
+              minValue: cfg.minValue,
+              maxValue: cfg.maxValue,
+            },
+          });
+          return { nextContext: context, outputs };
+        }
+
+        const targetVar = cfg.variableName || cfg.targetVariable;
         if (targetVar) {
-          context.variables[targetVar] = userInput;
+          context.variables[targetVar] = parsedValue;
         }
         context.cardIndex++;
       }
@@ -508,6 +570,65 @@ export class EngineService {
           break;
         }
 
+        case 'image_message':
+        case 'audio_message':
+        case 'video_message':
+        case 'file_message':
+        case 'location_message': {
+          const messageType = card.type.replace('_message', '');
+          const rawUrl =
+            card.type === 'image_message'
+              ? card.config?.imageUrl
+              : card.type === 'audio_message'
+                ? card.config?.audioUrl
+                : card.type === 'video_message'
+                  ? card.config?.videoUrl
+                  : card.type === 'file_message'
+                    ? card.config?.fileUrl
+                    : undefined;
+          const caption = card.config?.caption
+            ? this.interpolateVariables(String(card.config.caption), context.variables)
+            : '';
+          outputs.push({
+            type: 'message',
+            messageType,
+            nodeId: currentNode.id,
+            cardId: card.id,
+            content: caption,
+            payload: {
+              kind: messageType,
+              url: rawUrl ? this.interpolateVariables(String(rawUrl), context.variables) : undefined,
+              caption: caption || undefined,
+              altText: card.config?.altText
+                ? this.interpolateVariables(String(card.config.altText), context.variables)
+                : undefined,
+              title: card.config?.mediaTitle
+                ? this.interpolateVariables(String(card.config.mediaTitle), context.variables)
+                : undefined,
+              fileName: card.config?.fileName
+                ? this.interpolateVariables(String(card.config.fileName), context.variables)
+                : undefined,
+              fileSize: card.config?.fileSize || undefined,
+              latitude:
+                card.config?.latitude !== undefined
+                  ? this.interpolateVariables(String(card.config.latitude), context.variables)
+                  : undefined,
+              longitude:
+                card.config?.longitude !== undefined
+                  ? this.interpolateVariables(String(card.config.longitude), context.variables)
+                  : undefined,
+              locationName: card.config?.locationName
+                ? this.interpolateVariables(String(card.config.locationName), context.variables)
+                : undefined,
+              address: card.config?.address
+                ? this.interpolateVariables(String(card.config.address), context.variables)
+                : undefined,
+            },
+          });
+          context.cardIndex++;
+          break;
+        }
+
         case 'capture_input': {
           if (card.config?.promptMessage) {
             outputs.push({
@@ -523,6 +644,15 @@ export class EngineService {
             type: 'wait_input',
             nodeId: currentNode.id,
             cardId: card.id,
+            payload: {
+              inputType: card.config?.inputType || 'text',
+              choices: card.config?.choices,
+              dateTimeMode: card.config?.dateTimeMode,
+              acceptedFileTypes: card.config?.acceptedFileTypes,
+              maxFileSizeMb: card.config?.maxFileSizeMb,
+              minValue: card.config?.minValue,
+              maxValue: card.config?.maxValue,
+            },
           });
           return { nextContext: context, outputs };
         }
@@ -569,8 +699,248 @@ export class EngineService {
         case 'condition_branch': {
           const cond = card.config?.conditionExpr;
           const passed = cond ? this.evaluateCondition(cond, context.variables) : true;
-          const targetNodeId = passed ? card.config?.trueTargetNodeId : card.config?.falseTargetNodeId;
-          
+          const handleId = passed ? `cond-${card.id}-true` : `cond-${card.id}-false`;
+          const wiredEdge = edges.find(
+            (e) => e.source === currentNode.id && e.sourceHandle === handleId,
+          );
+          const targetNodeId =
+            wiredEdge?.target ||
+            (passed ? card.config?.trueTargetNodeId : card.config?.falseTargetNodeId);
+
+          if (targetNodeId && nodeMap.has(targetNodeId)) {
+            context.currentNodeId = targetNodeId;
+            context.cardIndex = 0;
+            const next = await this.step(nodes, edges, context, undefined, depth + 1);
+            return {
+              nextContext: next.nextContext,
+              outputs: [...outputs, ...next.outputs],
+            };
+          }
+          context.cardIndex++;
+          break;
+        }
+
+        case 'intent_router': {
+          const intents: Array<{
+            id: string;
+            name: string;
+            description?: string;
+            examples?: string[];
+            targetNodeId?: string;
+          }> = Array.isArray(card.config?.intents) ? card.config.intents : [];
+          const userText = String(
+            context.variables['user.lastMessage'] ||
+              context.variables.lastMessage ||
+              context.variables.userMessage ||
+              '',
+          )
+            .toLowerCase()
+            .trim();
+          const userTokens = new Set(userText.split(/[^a-z0-9]+/).filter(Boolean));
+
+          let bestIntent: (typeof intents)[number] | null = null;
+          let bestScore = 0;
+
+          for (const intent of intents) {
+            let score = 0;
+            const phrases = [
+              ...(intent.examples || []),
+              intent.name || '',
+              intent.description || '',
+            ]
+              .map((p) => String(p).toLowerCase().trim())
+              .filter(Boolean);
+
+            for (const phrase of phrases) {
+              if (!phrase || !userText) continue;
+              if (userText.includes(phrase)) {
+                score = Math.max(score, 1);
+              } else {
+                const tokens = phrase.split(/[^a-z0-9]+/).filter(Boolean);
+                if (tokens.length > 0) {
+                  const hits = tokens.filter((t) => userTokens.has(t)).length;
+                  score = Math.max(score, hits / tokens.length);
+                }
+              }
+            }
+
+            if (score > bestScore) {
+              bestScore = score;
+              bestIntent = intent;
+            }
+          }
+
+          const threshold = Number(card.config?.confidenceThreshold ?? 0.3);
+          const matched = bestScore >= threshold ? bestIntent : null;
+          const outVar = String(card.config?.outputVariable || 'detectedIntent').trim();
+          if (outVar) {
+            context.variables[outVar] = matched ? matched.name : 'fallback';
+          }
+
+          const handleId = matched
+            ? `intent-${matched.id}`
+            : `intent-${card.id}-fallback`;
+          const wiredEdge = edges.find(
+            (e) => e.source === currentNode.id && e.sourceHandle === handleId,
+          );
+          const targetNodeId =
+            wiredEdge?.target ||
+            (matched ? matched.targetNodeId : card.config?.fallbackTargetNodeId);
+
+          if (targetNodeId && nodeMap.has(targetNodeId)) {
+            context.currentNodeId = targetNodeId;
+            context.cardIndex = 0;
+            const next = await this.step(nodes, edges, context, undefined, depth + 1);
+            return {
+              nextContext: next.nextContext,
+              outputs: [...outputs, ...next.outputs],
+            };
+          }
+          context.cardIndex++;
+          break;
+        }
+
+        case 'ai_generate_text': {
+          const userPrompt = this.interpolateVariables(
+            String(card.config?.promptMessage || 'Generate a helpful response.'),
+            context.variables,
+          );
+          const systemPrompt = this.interpolateVariables(
+            String(card.config?.systemPrompt || 'You are a helpful, concise AI assistant.'),
+            context.variables,
+          );
+          const requestedModel = card.config?.model || 'gpt-4o-mini';
+          const inferredProvider = this.aiService.inferProvider(requestedModel, card.config?.provider);
+          const byok = context.workspaceId
+            ? await this.aiKeysService.getDecryptedProviderConfig(
+                context.workspaceId,
+                inferredProvider,
+              )
+            : null;
+          let response = '';
+          try {
+            response = await this.aiService.runPrompt({
+              systemPrompt,
+              userPrompt,
+              provider: inferredProvider || byok?.provider,
+              model: requestedModel || byok?.selectedModel || 'gpt-4o-mini',
+              providerKey: byok?.apiKey,
+              baseUrl: byok?.baseUrl || undefined,
+              organizationId: byok?.organizationId || undefined,
+              temperature: card.config?.temperature ?? 0.7,
+            });
+          } catch (err: any) {
+            this.logger.warn(`AI Generate Text card failed: ${err?.message}`);
+            response = err?.message || 'Unable to generate AI text.';
+          }
+
+          const outVar = String(card.config?.outputVariable || 'generatedText').trim();
+          if (outVar) {
+            context.variables[outVar] = response;
+          }
+          if (card.config?.sendToUser !== false) {
+            outputs.push({
+              type: 'message',
+              nodeId: currentNode.id,
+              cardId: card.id,
+              content: response,
+            });
+          }
+          context.cardIndex++;
+          break;
+        }
+
+        case 'ai_transition': {
+          const transitions: Array<{
+            id: string;
+            label: string;
+            condition?: string;
+            targetNodeId?: string;
+          }> = Array.isArray(card.config?.transitions) ? card.config.transitions : [];
+          const userText = String(
+            context.variables['user.lastMessage'] ||
+              context.variables.lastMessage ||
+              context.variables.userMessage ||
+              '',
+          ).trim();
+
+          let chosen: (typeof transitions)[number] | null = null;
+
+          if (transitions.length > 0) {
+            const requestedModel = card.config?.model || 'gpt-4o-mini';
+            const inferredProvider = this.aiService.inferProvider(requestedModel, card.config?.provider);
+            const byok = context.workspaceId
+              ? await this.aiKeysService.getDecryptedProviderConfig(
+                  context.workspaceId,
+                  inferredProvider,
+                )
+              : null;
+
+            const numbered = transitions
+              .map((t, idx) => `${idx + 1}. ${t.label}: ${t.condition || t.label}`)
+              .join('\n');
+            const sysPrompt = [
+              card.config?.instructions ||
+                'Decide which conversation transition condition best matches the user message and context.',
+              'Reply with ONLY the single matching number (1..N), or 0 if none match.',
+            ].join('\n');
+
+            if (byok?.apiKey) {
+              try {
+                const rawDecision = await this.aiService.runPrompt({
+                  systemPrompt: sysPrompt,
+                  userPrompt: `User message: ${userText}\n\nAvailable transitions:\n${numbered}\n\nBest matching number:`,
+                  provider: inferredProvider || byok.provider,
+                  model: requestedModel || byok.selectedModel || 'gpt-4o-mini',
+                  providerKey: byok.apiKey,
+                  baseUrl: byok.baseUrl || undefined,
+                  organizationId: byok.organizationId || undefined,
+                  temperature: card.config?.temperature ?? 0.1,
+                });
+                const matchNum = rawDecision.match(/\d+/);
+                const idx = matchNum ? Number(matchNum[0]) - 1 : -1;
+                if (idx >= 0 && idx < transitions.length) {
+                  chosen = transitions[idx];
+                }
+              } catch (err: any) {
+                this.logger.warn(`AI Transition LLM call failed, falling back to heuristic: ${err?.message}`);
+              }
+            }
+
+            if (!chosen && userText) {
+              const tokens = new Set(userText.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+              let bestScore = 0;
+              for (const t of transitions) {
+                const words = `${t.label} ${t.condition || ''}`
+                  .toLowerCase()
+                  .split(/[^a-z0-9]+/)
+                  .filter((w) => w.length > 2);
+                const hits = words.filter((w) => tokens.has(w)).length;
+                const score = words.length > 0 ? hits / words.length : 0;
+                if (score > bestScore) {
+                  bestScore = score;
+                  chosen = t;
+                }
+              }
+              if (bestScore === 0) chosen = null;
+            }
+          }
+
+          const outVar = String(card.config?.outputVariable || 'aiTransition').trim();
+          if (outVar) {
+            context.variables[outVar] = chosen ? chosen.label : 'fallback';
+          }
+
+          const handleId = chosen
+            ? `aitrans-${chosen.id}`
+            : `aitrans-${card.id}-fallback`;
+          const wiredEdge = edges.find(
+            (e) => e.source === currentNode.id && e.sourceHandle === handleId,
+          );
+          const targetNodeId =
+            wiredEdge?.target ||
+            (chosen ? chosen.targetNodeId : card.config?.fallbackTargetNodeId);
+
           if (targetNodeId && nodeMap.has(targetNodeId)) {
             context.currentNodeId = targetNodeId;
             context.cardIndex = 0;

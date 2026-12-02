@@ -100,13 +100,13 @@
       "organization": "Easezen Solutions",
       "emailVerified": true,
       "twoFactorEnabled": false,
-      "failedLoginAttempts": 0,
+      "failedLoginAttempts": 3,
       "lockedUntil": null,
       "lastLoginAt": "2026-11-30T11:39:02.601Z",
       "lastLoginIp": "::1",
       "passwordChangedAt": "2026-11-25T07:24:25.616Z",
       "createdAt": "2026-11-25T07:24:25.616Z",
-      "updatedAt": "2026-11-30T11:39:02.601Z"
+      "updatedAt": "2026-12-02T09:51:34.178Z"
     },
     {
       "id": "f48872af-17c5-43b1-a29e-95f4e54a5e32",
@@ -143,6 +143,24 @@
       "passwordChangedAt": "2026-11-30T09:02:06.453Z",
       "createdAt": "2026-11-30T09:02:06.453Z",
       "updatedAt": "2026-11-30T09:02:06.453Z"
+    },
+    {
+      "id": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "email": "admin123@example.com",
+      "passwordHash": "$2b$12$GPQatJWxWaZ2TkjLIVVLreEg/pOPDFwB4qLmZtWfTapRGdtQ1G37i",
+      "name": "Irfi",
+      "avatarUrl": null,
+      "role": "Workspace Owner",
+      "organization": "Testing",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "failedLoginAttempts": 0,
+      "lockedUntil": null,
+      "lastLoginAt": "2026-12-02T09:52:56.449Z",
+      "lastLoginIp": "::1",
+      "passwordChangedAt": "2026-12-02T09:52:35.484Z",
+      "createdAt": "2026-12-02T09:52:35.484Z",
+      "updatedAt": "2026-12-02T09:52:56.449Z"
     }
   ],
   "workspaces": [
@@ -235,6 +253,24 @@
       "billingCycle": "monthly",
       "createdAt": "2026-11-30T11:38:50.688Z",
       "updatedAt": "2026-11-30T11:38:50.688Z"
+    },
+    {
+      "id": "fe3f87af-46ea-4dcb-9970-42754546d1b9",
+      "name": "My Workspace",
+      "slug": "my-workspace-mx5y3m8g",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-12-02T09:50:33.809Z",
+      "updatedAt": "2026-12-02T09:50:33.809Z"
+    },
+    {
+      "id": "ba65ab50-c818-4757-9cdd-a17d3483ca08",
+      "name": "Testing",
+      "slug": "testing-82b2bd23",
+      "plan": "Pro Growth",
+      "billingCycle": "monthly",
+      "createdAt": "2026-12-02T09:52:35.484Z",
+      "updatedAt": "2026-12-02T09:52:35.484Z"
     }
   ],
   "members": [
@@ -335,6 +371,24 @@
       "role": "OWNER",
       "status": "Active",
       "joinedDate": "2026-11-30T11:38:50.688Z"
+    },
+    {
+      "id": "0b8518f0-fbc9-4aa6-80b1-2a444cb79970",
+      "workspaceId": "fe3f87af-46ea-4dcb-9970-42754546d1b9",
+      "userId": "dec61dfa-2a50-4681-8fa8-5394a0e38f84",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-12-02T09:50:33.809Z"
+    },
+    {
+      "id": "97b22039-4459-46c8-8846-845394fd48bf",
+      "workspaceId": "ba65ab50-c818-4757-9cdd-a17d3483ca08",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "name": "Irfi",
+      "email": "admin123@example.com",
+      "role": "OWNER",
+      "status": "Active",
+      "joinedDate": "2026-12-02T09:52:35.484Z"
     }
   ],
   "sessions": [
@@ -641,6 +695,38 @@
       "revokedAt": null,
       "revokedReason": null,
       "createdAt": "2026-11-30T11:39:02.604Z"
+    },
+    {
+      "id": "a2a4b4fa-7422-4042-b75b-d5e5b62db3b3",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "refreshTokenHash": "4e96d8d0c2e8d05c3f6ad73b8b54f212b713e6aabe6085114a65f08b90eab43a",
+      "tokenFamily": "f88d482a-df15-4f32-bf0c-e611b942e1e6",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-12-02T09:52:35.491Z",
+      "expiresAt": "2027-01-01T09:52:35.490Z",
+      "revokedAt": "2026-12-02T09:52:41.369Z",
+      "revokedReason": "User logged out",
+      "createdAt": "2026-12-02T09:52:35.491Z"
+    },
+    {
+      "id": "0becbde9-022f-41e2-82ad-7cbbe0aef0cd",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "refreshTokenHash": "27a66030b98c6b5219747eae207b7ce8fd95730b43bde53b0d35044429aba739",
+      "tokenFamily": "d14ddb68-648c-45de-9d70-529e75ad4835",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows PC • Chrome",
+      "deviceType": "desktop",
+      "ipAddress": "::1",
+      "rememberMe": true,
+      "lastActiveAt": "2026-12-02T12:58:11.685Z",
+      "expiresAt": "2027-01-01T12:58:11.685Z",
+      "revokedAt": null,
+      "revokedReason": null,
+      "createdAt": "2026-12-02T09:52:56.455Z"
     }
   ],
   "resetTokens": [],
@@ -1304,6 +1390,95 @@
         "templateId": "tpl-blank"
       },
       "createdAt": "2026-11-30T12:02:33.274Z"
+    },
+    {
+      "id": "7a9225cf-df10-4fff-b3af-8098acdc199f",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_BAD_PASSWORD",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": {
+        "attempts": 1,
+        "locked": false
+      },
+      "createdAt": "2026-12-02T09:35:07.373Z"
+    },
+    {
+      "id": "9dd7b648-0093-4718-bc39-2510adba0dd5",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_BAD_PASSWORD",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": {
+        "attempts": 2,
+        "locked": false
+      },
+      "createdAt": "2026-12-02T09:50:55.152Z"
+    },
+    {
+      "id": "653c31c0-310d-43a6-be8e-d1d19b573a98",
+      "userId": "192bbc16-c00b-41c5-843a-188d020a3d7a",
+      "email": "admin@example.com",
+      "event": "LOGIN_FAILED_BAD_PASSWORD",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": {
+        "attempts": 3,
+        "locked": false
+      },
+      "createdAt": "2026-12-02T09:51:34.180Z"
+    },
+    {
+      "id": "ecfa3f01-2016-41a1-84f9-e0544f271856",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "email": "admin123@example.com",
+      "event": "SIGNUP",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": {
+        "workspaceId": "ba65ab50-c818-4757-9cdd-a17d3483ca08",
+        "organization": "Testing"
+      },
+      "createdAt": "2026-12-02T09:52:35.487Z"
+    },
+    {
+      "id": "257cf399-37a9-4fcf-9cfd-5fd3bbcfa3ed",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "email": null,
+      "event": "LOGOUT",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "sessionId": "a2a4b4fa-7422-4042-b75b-d5e5b62db3b3"
+      },
+      "createdAt": "2026-12-02T09:52:41.378Z"
+    },
+    {
+      "id": "365544d0-2d20-400b-b7b0-b440960cc297",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "email": "admin123@example.com",
+      "event": "LOGIN_SUCCESS",
+      "ipAddress": "::1",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "metadata": null,
+      "createdAt": "2026-12-02T09:52:56.452Z"
+    },
+    {
+      "id": "2d404cdc-6711-45e5-8973-6992270d0205",
+      "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
+      "email": "admin123@example.com",
+      "event": "BOT_CREATED",
+      "ipAddress": null,
+      "userAgent": null,
+      "metadata": {
+        "workspaceId": "ba65ab50-c818-4757-9cdd-a17d3483ca08",
+        "botId": "735d6eff-4d17-4b1a-aac9-48a4c4278756",
+        "name": "test",
+        "templateId": "tpl-blank"
+      },
+      "createdAt": "2026-12-02T09:55:31.540Z"
     }
   ]
 }
