@@ -715,15 +715,15 @@
     {
       "id": "0becbde9-022f-41e2-82ad-7cbbe0aef0cd",
       "userId": "a9ebef7c-b742-49dc-93b1-b621b4d7e0f0",
-      "refreshTokenHash": "27a66030b98c6b5219747eae207b7ce8fd95730b43bde53b0d35044429aba739",
+      "refreshTokenHash": "bc7a959dcfe22523d3454366c81babf06865d427884f77de8995f582ba3949d9",
       "tokenFamily": "d14ddb68-648c-45de-9d70-529e75ad4835",
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
       "deviceName": "Windows PC • Chrome",
       "deviceType": "desktop",
       "ipAddress": "::1",
       "rememberMe": true,
-      "lastActiveAt": "2026-12-02T12:58:11.685Z",
-      "expiresAt": "2027-01-01T12:58:11.685Z",
+      "lastActiveAt": "2026-12-02T13:43:35.691Z",
+      "expiresAt": "2027-01-01T13:43:35.691Z",
       "revokedAt": null,
       "revokedReason": null,
       "createdAt": "2026-12-02T09:52:56.455Z"

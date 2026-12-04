@@ -857,12 +857,15 @@ export class EngineService {
             condition?: string;
             targetNodeId?: string;
           }> = Array.isArray(card.config?.transitions) ? card.config.transitions : [];
-          const userText = String(
-            context.variables['user.lastMessage'] ||
-              context.variables.lastMessage ||
-              context.variables.userMessage ||
-              '',
-          ).trim();
+          const rawSource = String(card.config?.textToCategorize || '{{user.lastMessage}}').trim();
+          const evaluatedText =
+            this.interpolateVariables(rawSource, context.variables).trim() ||
+            String(
+              context.variables['user.lastMessage'] ||
+                context.variables.lastMessage ||
+                context.variables.userMessage ||
+                '',
+            ).trim();
 
           let chosen: (typeof transitions)[number] | null = null;
 
@@ -877,19 +880,34 @@ export class EngineService {
               : null;
 
             const numbered = transitions
-              .map((t, idx) => `${idx + 1}. ${t.label}: ${t.condition || t.label}`)
+              .map((t, idx) => `${idx + 1}. "${t.label}" — Condition: ${t.condition || t.label}`)
               .join('\n');
+            const historyLines =
+              card.config?.includeHistory !== false && Array.isArray(context.variables.__history)
+                ? context.variables.__history
+                    .slice(-6)
+                    .map((h: any) => `${h.role === 'user' ? 'User' : 'Assistant'}: ${h.content}`)
+                    .join('\n')
+                : '';
             const sysPrompt = [
               card.config?.instructions ||
-                'Decide which conversation transition condition best matches the user message and context.',
-              'Reply with ONLY the single matching number (1..N), or 0 if none match.',
+                'Evaluate the text to categorize carefully against each category condition and pick the single best matching transition.',
+              'Respond ONLY with valid JSON: {"categoryIndex": <number 1..N or 0 if none match>, "category": "<exact category label or none>", "reason": "<brief reason>"}',
             ].join('\n');
+            const evalPrompt = [
+              historyLines ? `Recent conversation:\n${historyLines}` : '',
+              `Text to categorize:\n"""\n${evaluatedText}\n"""`,
+              `Categories:\n${numbered}`,
+              'Return JSON now:',
+            ]
+              .filter(Boolean)
+              .join('\n\n');
 
             if (byok?.apiKey) {
               try {
                 const rawDecision = await this.aiService.runPrompt({
                   systemPrompt: sysPrompt,
-                  userPrompt: `User message: ${userText}\n\nAvailable transitions:\n${numbered}\n\nBest matching number:`,
+                  userPrompt: evalPrompt,
                   provider: inferredProvider || byok.provider,
                   model: requestedModel || byok.selectedModel || 'gpt-4o-mini',
                   providerKey: byok.apiKey,
@@ -897,18 +915,45 @@ export class EngineService {
                   organizationId: byok.organizationId || undefined,
                   temperature: card.config?.temperature ?? 0.1,
                 });
-                const matchNum = rawDecision.match(/\d+/);
-                const idx = matchNum ? Number(matchNum[0]) - 1 : -1;
-                if (idx >= 0 && idx < transitions.length) {
-                  chosen = transitions[idx];
+                const raw = rawDecision.trim();
+                try {
+                  const jsonMatch = raw.match(/\{[\s\S]*\}/);
+                  if (jsonMatch) {
+                    const parsed = JSON.parse(jsonMatch[0]);
+                    const idx = Number(parsed.categoryIndex) - 1;
+                    if (Number.isInteger(idx) && idx >= 0 && idx < transitions.length) {
+                      chosen = transitions[idx];
+                    } else if (typeof parsed.category === 'string') {
+                      chosen =
+                        transitions.find(
+                          (t) => t.label.toLowerCase() === parsed.category.toLowerCase(),
+                        ) || null;
+                    }
+                  }
+                } catch {
+                  // Fallback to label/number parsing
+                }
+                if (!chosen) {
+                  const exactByName = transitions.find((t) =>
+                    raw.toLowerCase().includes(t.label.toLowerCase()),
+                  );
+                  if (exactByName) {
+                    chosen = exactByName;
+                  } else {
+                    const matchNum = raw.match(/\d+/);
+                    const idx = matchNum ? Number(matchNum[0]) - 1 : -1;
+                    if (idx >= 0 && idx < transitions.length) {
+                      chosen = transitions[idx];
+                    }
+                  }
                 }
               } catch (err: any) {
                 this.logger.warn(`AI Transition LLM call failed, falling back to heuristic: ${err?.message}`);
               }
             }
 
-            if (!chosen && userText) {
-              const tokens = new Set(userText.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+            if (!chosen && evaluatedText) {
+              const tokens = new Set(evaluatedText.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
               let bestScore = 0;
               for (const t of transitions) {
                 const words = `${t.label} ${t.condition || ''}`

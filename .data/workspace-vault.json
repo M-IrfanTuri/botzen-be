@@ -2985,49 +2985,19 @@
       ]
     }
   ],
-  "transcripts": [
-    {
-      "id": "emu-2",
-      "botId": "735d6eff-4d17-4b1a-aac9-48a4c4278756",
-      "channel": "webchat",
-      "user": "Visitor",
-      "status": "Resolved",
-      "sentiment": "Positive",
-      "startedAt": "2026-12-02T10:06:26.014Z",
-      "updatedAt": "2026-12-02T10:06:26.014Z",
-      "variables": {
-        "user.lastMessage": "hrllo",
-        "userMessage": "hrllo",
-        "lastMessage": "hrllo",
-        "input": "hrllo",
-        "__history": [
-          {
-            "role": "user",
-            "content": "hrllo"
-          },
-          {
-            "role": "assistant",
-            "content": "No API key configured for provider \"openai\". Add a BYOK key in Settings -> AI Keys or set OPENAI_API_KEY."
-          }
-        ]
-      },
-      "messages": [
+  "botExtras": {
+    "212bc9f2-b47c-47cb-91fd-35a405225e01": {
+      "knowledgeDocs": [
         {
-          "sender": "user",
-          "text": "hrllo",
-          "timestamp": "2026-12-02T10:06:26.014Z"
-        },
-        {
-          "sender": "bot",
-          "text": "Hello! I'm test. How can I assist you today?",
-          "timestamp": "2026-12-02T10:06:26.014Z"
-        },
-        {
-          "sender": "bot",
-          "text": "No API key configured for provider \"openai\". Add a BYOK key in Settings -> AI Keys or set OPENAI_API_KEY.",
-          "timestamp": "2026-12-02T10:06:26.014Z"
+          "id": "doc-e19b2c69-2be0-42f2-993a-6ad0043d139f",
+          "name": "Muhammad Irfan (Mern Stack Developer).pdf",
+          "sourceType": "file",
+          "size": "135 KB",
+          "contentSnippet": "MUHAMMAD IRFAN\nFull Stack Developer with 2 years of experience building production-ready web applications, including\nCRM, ERP and business management systems. Skilled in React.js, Next.js, Node.js, Express.js, MongoDB,\nand PostgreSQL, with experience in REST APIs, authentication and deployment.\nFULL STACK DEVELOPER\nFront End Developer (React.JS | Next.JS)\nLanguages: JavaScript, TypeScript\nFrontend: React.js, Next.js, HTML5, Tailwind CSS\nBackend: Node.js, Express.js, RESTful APIs\nDatabases: MongoDB, Mongoose, PostgreSQL, Prisma\nState Management: Redux Toolkit\nAPIs & Integration: REST APIs, OpenAI APIs, Third Party API Integration\nDevOps & Tools: Git, GitHub Actions, Vercel , Hostinger\nUI & Animation: Responsive Design, Figma, Framer Motion, GSAP\nTECHNICAL SKILLS\nSUMMARY\n0300-0960121\nirfandev4466@gmail.com\nhttps://www.linkedin.com/in/irfi/\nhttps://github.com/irfan-1254\nPROFESSIONAL EXPERIENCE\nEaseZen Solutions Tech Pvt. Limited, Pakistan | Aug 2025 – Present\nEcho Glitch Tech Pvt. Limited, Pakistan | May 2024 – Aug 2025\nFull Stack Developer (React.Js | Next.JS | Node.JS)\nhttps://irfan-portfolio-pink.vercel.app/\nEthBat | Full-Stack Construction ERP System\nPROJECTS\nArchitected a full-stack, multi-role ERP for construction project management, with JWT authentication\nand role-based access control for Admin, Moderator, and Manpower users.\nBuilt procurement and inventory workflows across multiple projects: purchase orders, supplier ledgers,\nrunning balance tracking, stock management, and automated reorder alerts.\nDeveloped a manpower and payroll system with shift-based attendance, wage and overtime\ncalculations and automated PDF/Excel reports, plus financial dashboards (ApexCharts), Cloudinary\nmedia management, Nodemailer notifications and scheduled cron jobs.\nTech Stack : React.js, Node.js, Postgress, Deployed (VPS, Hostinger)\nCustomer Ticket Management System (CTMS) | Live Demo\nBuilt a full-stack ticketing platform for solar inverter support with role-based dashboards, real-time\nticket tracking, RMA workflows, and agent performance analytics.\nImplemented real-time updates with WebSockets, web push notifications, auto-reconnection, and live\naudit logging.\nDeveloped a REST API (Node.js, Express) with JWT authentication, Prisma ORM, PostgreSQL, and\nmedia uploads.\nTech Stack: React.js, Node.js, Prisma, PostgreSQL, WebSockets, PWA, Service Workers, JWT, Recharts,\nDeployement (VPS, Hostiner, NGINX)\n\n-- 1 of 2 --\n\nLesko Loves AI: AI-Powered Local Resource Finder | Live Demo\nBuilt an AI-powered tool that finds local grants, government programs, and resources by location and\ncategory (business, health, veterans, jobs, and more), with results streamed live using OpenAI and\nGemini.\nAdded lead submission, PDF/Excel/Word export, and an embeddable iframe widget for partner sites.\nDeveloped an admin dashboard with JWT authentication for managing leads, usage, and analytics.\nTech Stack: React, Tailwind CSS, Node.js, Express, MongoDB, Prisma, OpenAI, Gemini, JWT, Vercel\nXenie Books (AI-Powered Accounting & Business Management Platform)\nTech Stack: React 19, Vite, Turborepo, Bun, Zustand, React Query, Framer Motion, Microservices\nDeveloped a Turborepo monorepo with Admin, Partner, and Vendor portals sharing UI and API libraries.\nBuilt sales and invoicing workflows with real-time tax/discount calculation, inventory validation,\nand IMEI/serial number tracking.\nImplemented Excel bulk upload with live preview and validation, and improved performance with Zustand\nstate management and React Query caching.\nFREELANCE PROJECTS\nH & Z Hub: Business Website | Live Demo\nTech Stack : React.js, Tailwind CSS, Framer Motion, EmailJS, WhatsApp, Botpress | VPS\nBuilt and deployed a responsive website for a bridal makeup, wedding planning, and SECP registration\nbusiness in Rawalpindi.\nIntegrated a Botpress AI chatbot to answer customer questions about services and bookings, plus\nEmailJS and WhatsApp for inquiries.\nConfigured VPS hosting, domain, DNS, and SSL, and implemented local SEO (meta tags, geo-tags,\ncanonical URLs) with Google Search Console.\nBuilt a multi-role learning platform with separate Admin, Instructor, and Student dashboards.\nDeveloped admin tools for course approval, payment management, user management, and\nanalytics, and instructor tools for creating lessons with the TinyMCE rich-text editor and tracking\nstudents and sales.\nImplemented the student portal for accessing purchased courses, tracking progress, and viewing\npurchase history.\nTech Stack : React.js , Node.js, Vercel Deploy , Mongo DB\nEDUCATION\nBS Computer Science | Capital University of Science and Technology, Islamabad | 2021 – 2025\nIntermediate (ICS) | Steps, Rawalpindi | 2018 – 2020\nMatriculation | Asif Public School, Rawalpindi | 2018\nEdu-Give: Online Learning Platform (LMS) | Live Demo\n\n-- 2 of 2 --",
+          "status": "indexed",
+          "updatedAt": "2026-12-03T08:02:08.384Z"
         }
       ]
     }
-  ]
+  }
 }
